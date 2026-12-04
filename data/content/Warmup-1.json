@@ -46,7 +46,7 @@
     "tests_added": [
       {"call": "monkey_trouble(False, True)", "expected": "False"}
     ],
-    "explain": "There are two monkeys, called a and b. For each one you are told whether it is smiling: `a_smile` is about monkey a, and `b_smile` is about monkey b. Each value is `True` (smiling) or `False` (not smiling).\n\nWe are in trouble in two situations: when both monkeys are smiling, and when neither of them is smiling. The function answers \"Are we in trouble?\" with `True` or `False`.\n\n**Worked example:** `monkey_trouble(True, False)` means monkey a is smiling and monkey b is not. Only one of them is smiling, which is neither of the two trouble situations, so the answer is `False`.",
+    "explain": "There are two monkeys, called a and b. You are told whether each monkey is smiling: `a_smile` is about monkey a, and `b_smile` is about monkey b. Each value is `True` (smiling) or `False` (not smiling).\n\nWe are in trouble in two situations: when both monkeys are smiling, and when neither of them is smiling. The function answers \"Are we in trouble?\" with `True` or `False`.\n\n**Worked example:** `monkey_trouble(True, False)` means monkey a is smiling and monkey b is not. Only one of them is smiling, which is neither of the two trouble situations, so the answer is `False`.",
     "functions": [
       {
         "name": "and",
@@ -114,7 +114,7 @@
       {
         "name": "variables",
         "text": "store a result under a name so you can use it again later.",
-        "example": "price = 20\ntax = 4\ntotal_cost = price + tax\nprint(total_cost)    # 24"
+        "example": "price = 20\ntip = 4\nbill = price + tip\nprint(bill)    # 24"
       },
       {
         "name": "if / else",
