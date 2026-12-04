@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Practice</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script>
+    // Apply the saved theme before the page is drawn (no white flash in dark mode).
+    const savedTheme = localStorage.getItem("theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.dataset.theme = savedTheme;
+  </script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span>Python Practice</span>
+      <button id="theme-toggle" class="icon-button" title="Switch light / dark mode" aria-label="Switch light / dark mode"></button>
+    </div>
+    <nav id="exercise-list"></nav>
+  </aside>
+
+  <main id="main">
+    <div class="content">
+      <p class="crumb" id="crumb"></p>
+      <h1 id="title"></h1>
+      <p class="statement" id="statement"></p>
+
+      <h2>Examples</h2>
+      <pre class="examples" id="examples"></pre>
+
+      <div class="help-buttons">
+        <button class="ghost" data-help="explain">Explain the problem</button>
+        <button class="ghost" data-help="functions">Functions you need</button>
+        <button class="ghost spoiler" data-help="approach">Explain with solution approach</button>
+        <button class="ghost spoiler" data-help="solution">Show solution</button>
+      </div>
+      <div id="help-panel" class="help-panel" hidden></div>
+
+      <div class="editor-head">
+        <h2>Your code</h2>
+        <span class="hint">Tab = 4 spaces · Ctrl+Enter = Run</span>
+      </div>
+      <div class="editor" id="editor">
+        <div class="gutter" id="gutter" aria-hidden="true"></div>
+        <div class="code-area">
+          <pre class="highlight" id="highlight" aria-hidden="true"></pre>
+          <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"
+                    aria-label="Code editor"></textarea>
+        </div>
+      </div>
+
+      <div class="run-row">
+        <button id="run" class="primary">Run</button>
+        <button id="reset" class="ghost small">Reset code</button>
+        <span id="run-status" class="run-status"></span>
+      </div>
+
+      <div id="output"></div>
+    </div>
+  </main>
+
+  <script src="/static/editor.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
