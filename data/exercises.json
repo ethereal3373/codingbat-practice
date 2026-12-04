@@ -1,0 +1,1629 @@
+{
+  "source": "https://codingbat.com/python",
+  "sections": [
+    {
+      "name": "Warmup-1",
+      "description": "Simple warmup problems to get started, no loops (solutions available)",
+      "exercises": [
+        {
+          "id": "p173401",
+          "name": "sleep_in",
+          "section": "Warmup-1",
+          "statement": "The parameter weekday is True if it is a weekday, and the parameter vacation is True if we are on vacation. We sleep in if it is not a weekday or we're on vacation. Return True if we sleep in.",
+          "signature": "def sleep_in(weekday, vacation):",
+          "examples": [
+            {
+              "call": "sleep_in(False, False)",
+              "expected": "True"
+            },
+            {
+              "call": "sleep_in(True, False)",
+              "expected": "False"
+            },
+            {
+              "call": "sleep_in(False, True)",
+              "expected": "True"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p173401"
+        },
+        {
+          "id": "p120546",
+          "name": "monkey_trouble",
+          "section": "Warmup-1",
+          "statement": "We have two monkeys, a and b, and the parameters a_smile and b_smile indicate if each is smiling. We are in trouble if they are both smiling or if neither of them is smiling. Return True if we are in trouble.",
+          "signature": "def monkey_trouble(a_smile, b_smile):",
+          "examples": [
+            {
+              "call": "monkey_trouble(True, True)",
+              "expected": "True"
+            },
+            {
+              "call": "monkey_trouble(False, False)",
+              "expected": "True"
+            },
+            {
+              "call": "monkey_trouble(True, False)",
+              "expected": "False"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p120546"
+        },
+        {
+          "id": "p141905",
+          "name": "sum_double",
+          "section": "Warmup-1",
+          "statement": "Given two int values, return their sum. Unless the two values are the same, then return double their sum.",
+          "signature": "def sum_double(a, b):",
+          "examples": [
+            {
+              "call": "sum_double(1, 2)",
+              "expected": "3"
+            },
+            {
+              "call": "sum_double(3, 2)",
+              "expected": "5"
+            },
+            {
+              "call": "sum_double(2, 2)",
+              "expected": "8"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p141905"
+        },
+        {
+          "id": "p197466",
+          "name": "diff21",
+          "section": "Warmup-1",
+          "statement": "Given an int n, return the absolute difference between n and 21, except return double the absolute difference if n is over 21.",
+          "signature": "def diff21(n):",
+          "examples": [
+            {
+              "call": "diff21(19)",
+              "expected": "2"
+            },
+            {
+              "call": "diff21(10)",
+              "expected": "11"
+            },
+            {
+              "call": "diff21(21)",
+              "expected": "0"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p197466"
+        },
+        {
+          "id": "p166884",
+          "name": "parrot_trouble",
+          "section": "Warmup-1",
+          "statement": "We have a loud talking parrot. The \"hour\" parameter is the current hour time in the range 0..23. We are in trouble if the parrot is talking and the hour is before 7 or after 20. Return True if we are in trouble.",
+          "signature": "def parrot_trouble(talking, hour):",
+          "examples": [
+            {
+              "call": "parrot_trouble(True, 6)",
+              "expected": "True"
+            },
+            {
+              "call": "parrot_trouble(True, 7)",
+              "expected": "False"
+            },
+            {
+              "call": "parrot_trouble(False, 6)",
+              "expected": "False"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p166884"
+        },
+        {
+          "id": "p124984",
+          "name": "makes10",
+          "section": "Warmup-1",
+          "statement": "Given 2 ints, a and b, return True if one if them is 10 or if their sum is 10.",
+          "signature": "def makes10(a, b):",
+          "examples": [
+            {
+              "call": "makes10(9, 10)",
+              "expected": "True"
+            },
+            {
+              "call": "makes10(9, 9)",
+              "expected": "False"
+            },
+            {
+              "call": "makes10(1, 9)",
+              "expected": "True"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p124984"
+        },
+        {
+          "id": "p124676",
+          "name": "near_hundred",
+          "section": "Warmup-1",
+          "statement": "Given an int n, return True if it is within 10 of 100 or 200. Note: abs(num) computes the absolute value of a number.",
+          "signature": "def near_hundred(n):",
+          "examples": [
+            {
+              "call": "near_hundred(93)",
+              "expected": "True"
+            },
+            {
+              "call": "near_hundred(90)",
+              "expected": "True"
+            },
+            {
+              "call": "near_hundred(89)",
+              "expected": "False"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p124676"
+        },
+        {
+          "id": "p162058",
+          "name": "pos_neg",
+          "section": "Warmup-1",
+          "statement": "Given 2 int values, return True if one is negative and one is positive. Except if the parameter \"negative\" is True, then return True only if both are negative.",
+          "signature": "def pos_neg(a, b, negative):",
+          "examples": [
+            {
+              "call": "pos_neg(1, -1, False)",
+              "expected": "True"
+            },
+            {
+              "call": "pos_neg(-1, 1, False)",
+              "expected": "True"
+            },
+            {
+              "call": "pos_neg(-4, -5, True)",
+              "expected": "True"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p162058"
+        },
+        {
+          "id": "p189441",
+          "name": "not_string",
+          "section": "Warmup-1",
+          "statement": "Given a string, return a new string where \"not \" has been added to the front. However, if the string already begins with \"not\", return the string unchanged.",
+          "signature": "def not_string(str):",
+          "examples": [
+            {
+              "call": "not_string('candy')",
+              "expected": "'not candy'"
+            },
+            {
+              "call": "not_string('x')",
+              "expected": "'not x'"
+            },
+            {
+              "call": "not_string('not bad')",
+              "expected": "'not bad'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p189441"
+        },
+        {
+          "id": "p149524",
+          "name": "missing_char",
+          "section": "Warmup-1",
+          "statement": "Given a non-empty string and an int n, return a new string where the char at index n has been removed. The value of n will be a valid index of a char in the original string (i.e. n will be in the range 0..len(str)-1 inclusive).",
+          "signature": "def missing_char(str, n):",
+          "examples": [
+            {
+              "call": "missing_char('kitten', 1)",
+              "expected": "'ktten'"
+            },
+            {
+              "call": "missing_char('kitten', 0)",
+              "expected": "'itten'"
+            },
+            {
+              "call": "missing_char('kitten', 4)",
+              "expected": "'kittn'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p149524"
+        },
+        {
+          "id": "p153599",
+          "name": "front_back",
+          "section": "Warmup-1",
+          "statement": "Given a string, return a new string where the first and last chars have been exchanged.",
+          "signature": "def front_back(str):",
+          "examples": [
+            {
+              "call": "front_back('code')",
+              "expected": "'eodc'"
+            },
+            {
+              "call": "front_back('a')",
+              "expected": "'a'"
+            },
+            {
+              "call": "front_back('ab')",
+              "expected": "'ba'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p153599"
+        },
+        {
+          "id": "p147920",
+          "name": "front3",
+          "section": "Warmup-1",
+          "statement": "Given a string, we'll say that the front is the first 3 chars of the string. If the string length is less than 3, the front is whatever is there. Return a new string which is 3 copies of the front.",
+          "signature": "def front3(str):",
+          "examples": [
+            {
+              "call": "front3('Java')",
+              "expected": "'JavJavJav'"
+            },
+            {
+              "call": "front3('Chocolate')",
+              "expected": "'ChoChoCho'"
+            },
+            {
+              "call": "front3('abc')",
+              "expected": "'abcabcabc'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p147920"
+        }
+      ]
+    },
+    {
+      "name": "Warmup-2",
+      "description": "Medium warmup string/list problems with loops  (solutions available)",
+      "exercises": [
+        {
+          "id": "p193507",
+          "name": "string_times",
+          "section": "Warmup-2",
+          "statement": "Given a string and a non-negative int n, return a larger string that is n copies of the original string.",
+          "signature": "def string_times(str, n):",
+          "examples": [
+            {
+              "call": "string_times('Hi', 2)",
+              "expected": "'HiHi'"
+            },
+            {
+              "call": "string_times('Hi', 3)",
+              "expected": "'HiHiHi'"
+            },
+            {
+              "call": "string_times('Hi', 1)",
+              "expected": "'Hi'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p193507"
+        },
+        {
+          "id": "p165097",
+          "name": "front_times",
+          "section": "Warmup-2",
+          "statement": "Given a string and a non-negative int n, we'll say that the front of the string is the first 3 chars, or whatever is there if the string is less than length 3. Return n copies of the front;",
+          "signature": "def front_times(str, n):",
+          "examples": [
+            {
+              "call": "front_times('Chocolate', 2)",
+              "expected": "'ChoCho'"
+            },
+            {
+              "call": "front_times('Chocolate', 3)",
+              "expected": "'ChoChoCho'"
+            },
+            {
+              "call": "front_times('Abc', 3)",
+              "expected": "'AbcAbcAbc'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p165097"
+        },
+        {
+          "id": "p113152",
+          "name": "string_bits",
+          "section": "Warmup-2",
+          "statement": "Given a string, return a new string made of every other char starting with the first, so \"Hello\" yields \"Hlo\".",
+          "signature": "def string_bits(str):",
+          "examples": [
+            {
+              "call": "string_bits('Hello')",
+              "expected": "'Hlo'"
+            },
+            {
+              "call": "string_bits('Hi')",
+              "expected": "'H'"
+            },
+            {
+              "call": "string_bits('Heeololeo')",
+              "expected": "'Hello'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p113152"
+        },
+        {
+          "id": "p118366",
+          "name": "string_splosion",
+          "section": "Warmup-2",
+          "statement": "Given a non-empty string like \"Code\" return a string like \"CCoCodCode\".",
+          "signature": "def string_splosion(str):",
+          "examples": [
+            {
+              "call": "string_splosion('Code')",
+              "expected": "'CCoCodCode'"
+            },
+            {
+              "call": "string_splosion('abc')",
+              "expected": "'aababc'"
+            },
+            {
+              "call": "string_splosion('ab')",
+              "expected": "'aab'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p118366"
+        },
+        {
+          "id": "p145834",
+          "name": "last2",
+          "section": "Warmup-2",
+          "statement": "Given a string, return the count of the number of times that a substring length 2 appears in the string and also as the last 2 chars of the string, so \"hixxxhi\" yields 1 (we won't count the end substring).",
+          "signature": "def last2(str):",
+          "examples": [
+            {
+              "call": "last2('hixxhi')",
+              "expected": "1"
+            },
+            {
+              "call": "last2('xaxxaxaxx')",
+              "expected": "1"
+            },
+            {
+              "call": "last2('axxxaaxx')",
+              "expected": "2"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p145834"
+        },
+        {
+          "id": "p166170",
+          "name": "array_count9",
+          "section": "Warmup-2",
+          "statement": "Given an array of ints, return the number of 9's in the array.",
+          "signature": "def array_count9(nums):",
+          "examples": [
+            {
+              "call": "array_count9([1, 2, 9])",
+              "expected": "1"
+            },
+            {
+              "call": "array_count9([1, 9, 9])",
+              "expected": "2"
+            },
+            {
+              "call": "array_count9([1, 9, 9, 3, 9])",
+              "expected": "3"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p166170"
+        },
+        {
+          "id": "p110166",
+          "name": "array_front9",
+          "section": "Warmup-2",
+          "statement": "Given an array of ints, return True if one of the first 4 elements in the array is a 9. The array length may be less than 4.",
+          "signature": "def array_front9(nums):",
+          "examples": [
+            {
+              "call": "array_front9([1, 2, 9, 3, 4])",
+              "expected": "True"
+            },
+            {
+              "call": "array_front9([1, 2, 3, 4, 9])",
+              "expected": "False"
+            },
+            {
+              "call": "array_front9([1, 2, 3, 4, 5])",
+              "expected": "False"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p110166"
+        },
+        {
+          "id": "p193604",
+          "name": "array123",
+          "section": "Warmup-2",
+          "statement": "Given an array of ints, return True if the sequence of numbers 1, 2, 3 appears in the array somewhere.",
+          "signature": "def array123(nums):",
+          "examples": [
+            {
+              "call": "array123([1, 1, 2, 3, 1])",
+              "expected": "True"
+            },
+            {
+              "call": "array123([1, 1, 2, 4, 1])",
+              "expected": "False"
+            },
+            {
+              "call": "array123([1, 1, 2, 1, 2, 3])",
+              "expected": "True"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p193604"
+        },
+        {
+          "id": "p182414",
+          "name": "string_match",
+          "section": "Warmup-2",
+          "statement": "Given 2 strings, a and b, return the number of the positions where they contain the same length 2 substring. So \"xxcaazz\" and \"xxbaaz\" yields 3, since the \"xx\", \"aa\", and \"az\" substrings appear in the same place in both strings.",
+          "signature": "def string_match(a, b):",
+          "examples": [
+            {
+              "call": "string_match('xxcaazz', 'xxbaaz')",
+              "expected": "3"
+            },
+            {
+              "call": "string_match('abc', 'abc')",
+              "expected": "2"
+            },
+            {
+              "call": "string_match('abc', 'axc')",
+              "expected": "0"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p182414"
+        }
+      ]
+    },
+    {
+      "name": "String-1",
+      "description": "Basic python string problems -- no loops. Use + to combine strings, len(str) is the number of  chars in a String, str[i:j] extracts the substring  starting at index i and running up to but not including index j.",
+      "exercises": [
+        {
+          "id": "p115413",
+          "name": "hello_name",
+          "section": "String-1",
+          "statement": "Given a string name, e.g. \"Bob\", return a greeting of the form \"Hello Bob!\".",
+          "signature": "def hello_name(name):",
+          "examples": [
+            {
+              "call": "hello_name('Bob')",
+              "expected": "'Hello Bob!'"
+            },
+            {
+              "call": "hello_name('Alice')",
+              "expected": "'Hello Alice!'"
+            },
+            {
+              "call": "hello_name('X')",
+              "expected": "'Hello X!'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p115413"
+        },
+        {
+          "id": "p182144",
+          "name": "make_abba",
+          "section": "String-1",
+          "statement": "Given two strings, a and b, return the result of putting them together in the order abba, e.g. \"Hi\" and \"Bye\" returns \"HiByeByeHi\".",
+          "signature": "def make_abba(a, b):",
+          "examples": [
+            {
+              "call": "make_abba('Hi', 'Bye')",
+              "expected": "'HiByeByeHi'"
+            },
+            {
+              "call": "make_abba('Yo', 'Alice')",
+              "expected": "'YoAliceAliceYo'"
+            },
+            {
+              "call": "make_abba('What', 'Up')",
+              "expected": "'WhatUpUpWhat'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p182144"
+        },
+        {
+          "id": "p132290",
+          "name": "make_tags",
+          "section": "String-1",
+          "statement": "The web is built with HTML strings like \"<i>Yay</i>\" which draws Yay as italic text. In this example, the \"i\" tag makes <i> and </i> which surround the word \"Yay\". Given tag and word strings, create the HTML string with tags around the word, e.g. \"<i>Yay</i>\".",
+          "signature": "def make_tags(tag, word):",
+          "examples": [
+            {
+              "call": "make_tags('i', 'Yay')",
+              "expected": "'<i>Yay</i>'"
+            },
+            {
+              "call": "make_tags('i', 'Hello')",
+              "expected": "'<i>Hello</i>'"
+            },
+            {
+              "call": "make_tags('cite', 'Yay')",
+              "expected": "'<cite>Yay</cite>'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p132290"
+        },
+        {
+          "id": "p129981",
+          "name": "make_out_word",
+          "section": "String-1",
+          "statement": "Given an \"out\" string length 4, such as \"<<>>\", and a word, return a new string where the word is in the middle of the out string, e.g. \"<<word>>\".",
+          "signature": "def make_out_word(out, word):",
+          "examples": [
+            {
+              "call": "make_out_word('<<>>', 'Yay')",
+              "expected": "'<<Yay>>'"
+            },
+            {
+              "call": "make_out_word('<<>>', 'WooHoo')",
+              "expected": "'<<WooHoo>>'"
+            },
+            {
+              "call": "make_out_word('[[]]', 'word')",
+              "expected": "'[[word]]'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p129981"
+        },
+        {
+          "id": "p148853",
+          "name": "extra_end",
+          "section": "String-1",
+          "statement": "Given a string, return a new string made of 3 copies of the last 2 chars of the original string. The string length will be at least 2.",
+          "signature": "def extra_end(str):",
+          "examples": [
+            {
+              "call": "extra_end('Hello')",
+              "expected": "'lololo'"
+            },
+            {
+              "call": "extra_end('ab')",
+              "expected": "'ababab'"
+            },
+            {
+              "call": "extra_end('Hi')",
+              "expected": "'HiHiHi'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p148853"
+        },
+        {
+          "id": "p184816",
+          "name": "first_two",
+          "section": "String-1",
+          "statement": "Given a string, return the string made of its first two chars, so the String \"Hello\" yields \"He\". If the string is shorter than length 2, return whatever there is, so \"X\" yields \"X\", and the empty string \"\" yields the empty string \"\".",
+          "signature": "def first_two(str):",
+          "examples": [
+            {
+              "call": "first_two('Hello')",
+              "expected": "'He'"
+            },
+            {
+              "call": "first_two('abcdefg')",
+              "expected": "'ab'"
+            },
+            {
+              "call": "first_two('ab')",
+              "expected": "'ab'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p184816"
+        },
+        {
+          "id": "p107010",
+          "name": "first_half",
+          "section": "String-1",
+          "statement": "Given a string of even length, return the first half. So the string \"WooHoo\" yields \"Woo\".",
+          "signature": "def first_half(str):",
+          "examples": [
+            {
+              "call": "first_half('WooHoo')",
+              "expected": "'Woo'"
+            },
+            {
+              "call": "first_half('HelloThere')",
+              "expected": "'Hello'"
+            },
+            {
+              "call": "first_half('abcdef')",
+              "expected": "'abc'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p107010"
+        },
+        {
+          "id": "p138533",
+          "name": "without_end",
+          "section": "String-1",
+          "statement": "Given a string, return a version without the first and last char, so \"Hello\" yields \"ell\". The string length will be at least 2.",
+          "signature": "def without_end(str):",
+          "examples": [
+            {
+              "call": "without_end('Hello')",
+              "expected": "'ell'"
+            },
+            {
+              "call": "without_end('java')",
+              "expected": "'av'"
+            },
+            {
+              "call": "without_end('coding')",
+              "expected": "'odin'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p138533"
+        },
+        {
+          "id": "p194053",
+          "name": "combo_string",
+          "section": "String-1",
+          "statement": "Given 2 strings, a and b, return a string of the form short+long+short, with the shorter string on the outside and the longer string on the inside. The strings will not be the same length, but they may be empty (length 0).",
+          "signature": "def combo_string(a, b):",
+          "examples": [
+            {
+              "call": "combo_string('Hello', 'hi')",
+              "expected": "'hiHellohi'"
+            },
+            {
+              "call": "combo_string('hi', 'Hello')",
+              "expected": "'hiHellohi'"
+            },
+            {
+              "call": "combo_string('aaa', 'b')",
+              "expected": "'baaab'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p194053"
+        },
+        {
+          "id": "p127703",
+          "name": "non_start",
+          "section": "String-1",
+          "statement": "Given 2 strings, return their concatenation, except omit the first char of each. The strings will be at least length 1.",
+          "signature": "def non_start(a, b):",
+          "examples": [
+            {
+              "call": "non_start('Hello', 'There')",
+              "expected": "'ellohere'"
+            },
+            {
+              "call": "non_start('java', 'code')",
+              "expected": "'avaode'"
+            },
+            {
+              "call": "non_start('shotl', 'java')",
+              "expected": "'hotlava'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p127703"
+        },
+        {
+          "id": "p160545",
+          "name": "left2",
+          "section": "String-1",
+          "statement": "Given a string, return a \"rotated left 2\" version where the first 2 chars are moved to the end. The string length will be at least 2.",
+          "signature": "def left2(str):",
+          "examples": [
+            {
+              "call": "left2('Hello')",
+              "expected": "'lloHe'"
+            },
+            {
+              "call": "left2('java')",
+              "expected": "'vaja'"
+            },
+            {
+              "call": "left2('Hi')",
+              "expected": "'Hi'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p160545"
+        }
+      ]
+    },
+    {
+      "name": "String-2",
+      "description": "Medium python string problems -- 1 loop.. Use + to combine strings, len(str) is the number of  chars in a String, str[i:j] extracts the substring  starting at index i and running up to but not including index j.",
+      "exercises": [
+        {
+          "id": "p170842",
+          "name": "double_char",
+          "section": "String-2",
+          "statement": "Given a string, return a string where for every char in the original, there are two chars.",
+          "signature": "def double_char(str):",
+          "examples": [
+            {
+              "call": "double_char('The')",
+              "expected": "'TThhee'"
+            },
+            {
+              "call": "double_char('AAbb')",
+              "expected": "'AAAAbbbb'"
+            },
+            {
+              "call": "double_char('Hi-There')",
+              "expected": "'HHii--TThheerree'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p170842"
+        },
+        {
+          "id": "p167246",
+          "name": "count_hi",
+          "section": "String-2",
+          "statement": "Return the number of times that the string \"hi\" appears anywhere in the given string.",
+          "signature": "def count_hi(str):",
+          "examples": [
+            {
+              "call": "count_hi('abc hi ho')",
+              "expected": "1"
+            },
+            {
+              "call": "count_hi('ABChi hi')",
+              "expected": "2"
+            },
+            {
+              "call": "count_hi('hihi')",
+              "expected": "2"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p167246"
+        },
+        {
+          "id": "p164876",
+          "name": "cat_dog",
+          "section": "String-2",
+          "statement": "Return True if the string \"cat\" and \"dog\" appear the same number of times in the given string.",
+          "signature": "def cat_dog(str):",
+          "examples": [
+            {
+              "call": "cat_dog('catdog')",
+              "expected": "True"
+            },
+            {
+              "call": "cat_dog('catcat')",
+              "expected": "False"
+            },
+            {
+              "call": "cat_dog('1cat1cadodog')",
+              "expected": "True"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p164876"
+        },
+        {
+          "id": "p186048",
+          "name": "count_code",
+          "section": "String-2",
+          "statement": "Return the number of times that the string \"code\" appears anywhere in the given string, except we'll accept any letter for the 'd', so \"cope\" and \"cooe\" count.",
+          "signature": "def count_code(str):",
+          "examples": [
+            {
+              "call": "count_code('aaacodebbb')",
+              "expected": "1"
+            },
+            {
+              "call": "count_code('codexxcode')",
+              "expected": "2"
+            },
+            {
+              "call": "count_code('cozexxcope')",
+              "expected": "2"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p186048"
+        },
+        {
+          "id": "p174314",
+          "name": "end_other",
+          "section": "String-2",
+          "statement": "Given two strings, return True if either of the strings appears at the very end of the other string, ignoring upper/lower case differences (in other words, the computation should not be \"case sensitive\"). Note: s.lower() returns the lowercase version of a string.",
+          "signature": "def end_other(a, b):",
+          "examples": [
+            {
+              "call": "end_other('Hiabc', 'abc')",
+              "expected": "True"
+            },
+            {
+              "call": "end_other('AbC', 'HiaBc')",
+              "expected": "True"
+            },
+            {
+              "call": "end_other('abc', 'abXabc')",
+              "expected": "True"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p174314"
+        },
+        {
+          "id": "p149391",
+          "name": "xyz_there",
+          "section": "String-2",
+          "statement": "Return True if the given string contains an appearance of \"xyz\" where the xyz is not directly preceeded by a period (.). So \"xxyz\" counts but \"x.xyz\" does not.",
+          "signature": "def xyz_there(str):",
+          "examples": [
+            {
+              "call": "xyz_there('abcxyz')",
+              "expected": "True"
+            },
+            {
+              "call": "xyz_there('abc.xyz')",
+              "expected": "False"
+            },
+            {
+              "call": "xyz_there('xyz.abc')",
+              "expected": "True"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p149391"
+        }
+      ]
+    },
+    {
+      "name": "List-1",
+      "description": "Basic python list problems -- no loops.. Use a[0], a[1], ... to access elements in a list, len(a) is the length.",
+      "exercises": [
+        {
+          "id": "p181624",
+          "name": "first_last6",
+          "section": "List-1",
+          "statement": "Given an array of ints, return True if 6 appears as either the first or last element in the array. The array will be length 1 or more.",
+          "signature": "def first_last6(nums):",
+          "examples": [
+            {
+              "call": "first_last6([1, 2, 6])",
+              "expected": "True"
+            },
+            {
+              "call": "first_last6([6, 1, 2, 3])",
+              "expected": "True"
+            },
+            {
+              "call": "first_last6([13, 6, 1, 2, 3])",
+              "expected": "False"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p181624"
+        },
+        {
+          "id": "p179078",
+          "name": "same_first_last",
+          "section": "List-1",
+          "statement": "Given an array of ints, return True if the array is length 1 or more, and the first element and the last element are equal.",
+          "signature": "def same_first_last(nums):",
+          "examples": [
+            {
+              "call": "same_first_last([1, 2, 3])",
+              "expected": "False"
+            },
+            {
+              "call": "same_first_last([1, 2, 3, 1])",
+              "expected": "True"
+            },
+            {
+              "call": "same_first_last([1, 2, 1])",
+              "expected": "True"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p179078"
+        },
+        {
+          "id": "p113659",
+          "name": "make_pi",
+          "section": "List-1",
+          "statement": "Return an int array length 3 containing the first 3 digits of pi, {3, 1, 4}.",
+          "signature": "def make_pi():",
+          "examples": [
+            {
+              "call": "make_pi()",
+              "expected": "[3, 1, 4]"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p113659"
+        },
+        {
+          "id": "p147755",
+          "name": "common_end",
+          "section": "List-1",
+          "statement": "Given 2 arrays of ints, a and b, return True if they have the same first element or they have the same last element. Both arrays will be length 1 or more.",
+          "signature": "def common_end(a, b):",
+          "examples": [
+            {
+              "call": "common_end([1, 2, 3], [7, 3])",
+              "expected": "True"
+            },
+            {
+              "call": "common_end([1, 2, 3], [7, 3, 2])",
+              "expected": "False"
+            },
+            {
+              "call": "common_end([1, 2, 3], [1, 3])",
+              "expected": "True"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p147755"
+        },
+        {
+          "id": "p191645",
+          "name": "sum3",
+          "section": "List-1",
+          "statement": "Given an array of ints length 3, return the sum of all the elements.",
+          "signature": "def sum3(nums):",
+          "examples": [
+            {
+              "call": "sum3([1, 2, 3])",
+              "expected": "6"
+            },
+            {
+              "call": "sum3([5, 11, 2])",
+              "expected": "18"
+            },
+            {
+              "call": "sum3([7, 0, 0])",
+              "expected": "7"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p191645"
+        },
+        {
+          "id": "p148661",
+          "name": "rotate_left3",
+          "section": "List-1",
+          "statement": "Given an array of ints length 3, return an array with the elements \"rotated left\" so {1, 2, 3} yields {2, 3, 1}.",
+          "signature": "def rotate_left3(nums):",
+          "examples": [
+            {
+              "call": "rotate_left3([1, 2, 3])",
+              "expected": "[2, 3, 1]"
+            },
+            {
+              "call": "rotate_left3([5, 11, 9])",
+              "expected": "[11, 9, 5]"
+            },
+            {
+              "call": "rotate_left3([7, 0, 0])",
+              "expected": "[0, 0, 7]"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p148661"
+        },
+        {
+          "id": "p192962",
+          "name": "reverse3",
+          "section": "List-1",
+          "statement": "Given an array of ints length 3, return a new array with the elements in reverse order, so {1, 2, 3} becomes {3, 2, 1}.",
+          "signature": "def reverse3(nums):",
+          "examples": [
+            {
+              "call": "reverse3([1, 2, 3])",
+              "expected": "[3, 2, 1]"
+            },
+            {
+              "call": "reverse3([5, 11, 9])",
+              "expected": "[9, 11, 5]"
+            },
+            {
+              "call": "reverse3([7, 0, 0])",
+              "expected": "[0, 0, 7]"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p192962"
+        },
+        {
+          "id": "p135290",
+          "name": "max_end3",
+          "section": "List-1",
+          "statement": "Given an array of ints length 3, figure out which is larger, the first or last element in the array, and set all the other elements to be that value. Return the changed array.",
+          "signature": "def max_end3(nums):",
+          "examples": [
+            {
+              "call": "max_end3([1, 2, 3])",
+              "expected": "[3, 3, 3]"
+            },
+            {
+              "call": "max_end3([11, 5, 9])",
+              "expected": "[11, 11, 11]"
+            },
+            {
+              "call": "max_end3([2, 11, 3])",
+              "expected": "[3, 3, 3]"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p135290"
+        },
+        {
+          "id": "p192589",
+          "name": "sum2",
+          "section": "List-1",
+          "statement": "Given an array of ints, return the sum of the first 2 elements in the array. If the array length is less than 2, just sum up the elements that exist, returning 0 if the array is length 0.",
+          "signature": "def sum2(nums):",
+          "examples": [
+            {
+              "call": "sum2([1, 2, 3])",
+              "expected": "3"
+            },
+            {
+              "call": "sum2([1, 1])",
+              "expected": "2"
+            },
+            {
+              "call": "sum2([1, 1, 1, 1])",
+              "expected": "2"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p192589"
+        },
+        {
+          "id": "p171011",
+          "name": "middle_way",
+          "section": "List-1",
+          "statement": "Given 2 int arrays, a and b, each length 3, return a new array length 2 containing their middle elements.",
+          "signature": "def middle_way(a, b):",
+          "examples": [
+            {
+              "call": "middle_way([1, 2, 3], [4, 5, 6])",
+              "expected": "[2, 5]"
+            },
+            {
+              "call": "middle_way([7, 7, 7], [3, 8, 0])",
+              "expected": "[7, 8]"
+            },
+            {
+              "call": "middle_way([5, 2, 9], [1, 4, 5])",
+              "expected": "[2, 4]"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p171011"
+        },
+        {
+          "id": "p124806",
+          "name": "make_ends",
+          "section": "List-1",
+          "statement": "Given an array of ints, return a new array length 2 containing the first and last elements from the original array. The original array will be length 1 or more.",
+          "signature": "def make_ends(nums):",
+          "examples": [
+            {
+              "call": "make_ends([1, 2, 3])",
+              "expected": "[1, 3]"
+            },
+            {
+              "call": "make_ends([1, 2, 3, 4])",
+              "expected": "[1, 4]"
+            },
+            {
+              "call": "make_ends([7, 4, 6, 2])",
+              "expected": "[7, 2]"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p124806"
+        },
+        {
+          "id": "p177892",
+          "name": "has23",
+          "section": "List-1",
+          "statement": "Given an int array length 2, return True if it contains a 2 or a 3.",
+          "signature": "def has23(nums):",
+          "examples": [
+            {
+              "call": "has23([2, 5])",
+              "expected": "True"
+            },
+            {
+              "call": "has23([4, 3])",
+              "expected": "True"
+            },
+            {
+              "call": "has23([4, 5])",
+              "expected": "False"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p177892"
+        }
+      ]
+    },
+    {
+      "name": "List-2",
+      "description": "Medium python list problems -- 1 loop.. Use a[0], a[1], ... to access elements in a list, len(a) is the length.",
+      "exercises": [
+        {
+          "id": "p189616",
+          "name": "count_evens",
+          "section": "List-2",
+          "statement": "Return the number of even ints in the given array. Note: the % \"mod\" operator computes the remainder, e.g. 5 % 2 is 1.",
+          "signature": "def count_evens(nums):",
+          "examples": [
+            {
+              "call": "count_evens([2, 1, 2, 3, 4])",
+              "expected": "3"
+            },
+            {
+              "call": "count_evens([2, 2, 0])",
+              "expected": "3"
+            },
+            {
+              "call": "count_evens([1, 3, 5])",
+              "expected": "0"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p189616"
+        },
+        {
+          "id": "p184853",
+          "name": "big_diff",
+          "section": "List-2",
+          "statement": "Given an array length 1 or more of ints, return the difference between the largest and smallest values in the array. Note: the built-in min(v1, v2) and max(v1, v2) functions return the smaller or larger of two values.",
+          "signature": "def big_diff(nums):",
+          "examples": [
+            {
+              "call": "big_diff([10, 3, 5, 6])",
+              "expected": "7"
+            },
+            {
+              "call": "big_diff([7, 2, 10, 9])",
+              "expected": "8"
+            },
+            {
+              "call": "big_diff([2, 10, 7, 2])",
+              "expected": "8"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p184853"
+        },
+        {
+          "id": "p126968",
+          "name": "centered_average",
+          "section": "List-2",
+          "statement": "Return the \"centered\" average of an array of ints, which we'll say is the mean average of the values, except ignoring the largest and smallest values in the array. If there are multiple copies of the smallest value, ignore just one copy, and likewise for the largest value. Use int division to produce the final average. You may assume that the array is length 3 or more.",
+          "signature": "def centered_average(nums):",
+          "examples": [
+            {
+              "call": "centered_average([1, 2, 3, 4, 100])",
+              "expected": "3"
+            },
+            {
+              "call": "centered_average([1, 1, 5, 5, 10, 8, 7])",
+              "expected": "5"
+            },
+            {
+              "call": "centered_average([-10, -4, -2, -4, -2, 0])",
+              "expected": "-3"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p126968"
+        },
+        {
+          "id": "p167025",
+          "name": "sum13",
+          "section": "List-2",
+          "statement": "Return the sum of the numbers in the array, returning 0 for an empty array. Except the number 13 is very unlucky, so it does not count and numbers that come immediately after a 13 also do not count.",
+          "signature": "def sum13(nums):",
+          "examples": [
+            {
+              "call": "sum13([1, 2, 2, 1])",
+              "expected": "6"
+            },
+            {
+              "call": "sum13([1, 1])",
+              "expected": "2"
+            },
+            {
+              "call": "sum13([1, 2, 2, 1, 13])",
+              "expected": "6"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p167025"
+        },
+        {
+          "id": "p108886",
+          "name": "sum67",
+          "section": "List-2",
+          "statement": "Return the sum of the numbers in the array, except ignore sections of numbers starting with a 6 and extending to the next 7 (every 6 will be followed by at least one 7). Return 0 for no numbers.",
+          "signature": "def sum67(nums):",
+          "examples": [
+            {
+              "call": "sum67([1, 2, 2])",
+              "expected": "5"
+            },
+            {
+              "call": "sum67([1, 2, 2, 6, 99, 99, 7])",
+              "expected": "5"
+            },
+            {
+              "call": "sum67([1, 1, 6, 7, 2])",
+              "expected": "4"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p108886"
+        },
+        {
+          "id": "p119308",
+          "name": "has22",
+          "section": "List-2",
+          "statement": "Given an array of ints, return True if the array contains a 2 next to a 2 somewhere.",
+          "signature": "def has22(nums):",
+          "examples": [
+            {
+              "call": "has22([1, 2, 2])",
+              "expected": "True"
+            },
+            {
+              "call": "has22([1, 2, 1, 2])",
+              "expected": "False"
+            },
+            {
+              "call": "has22([2, 1, 2])",
+              "expected": "False"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p119308"
+        }
+      ]
+    },
+    {
+      "name": "Logic-1",
+      "description": "Basic boolean logic puzzles -- if else and or not",
+      "exercises": [
+        {
+          "id": "p195669",
+          "name": "cigar_party",
+          "section": "Logic-1",
+          "statement": "When squirrels get together for a party, they like to have cigars. A squirrel party is successful when the number of cigars is between 40 and 60, inclusive. Unless it is the weekend, in which case there is no upper bound on the number of cigars. Return True if the party with the given values is successful, or False otherwise.",
+          "signature": "def cigar_party(cigars, is_weekend):",
+          "examples": [
+            {
+              "call": "cigar_party(30, False)",
+              "expected": "False"
+            },
+            {
+              "call": "cigar_party(50, False)",
+              "expected": "True"
+            },
+            {
+              "call": "cigar_party(70, True)",
+              "expected": "True"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p195669"
+        },
+        {
+          "id": "p129125",
+          "name": "date_fashion",
+          "section": "Logic-1",
+          "statement": "You and your date are trying to get a table at a restaurant. The parameter \"you\" is the stylishness of your clothes, in the range 0..10, and \"date\" is the stylishness of your date's clothes. The result getting the table is encoded as an int value with 0=no, 1=maybe, 2=yes. If either of you is very stylish, 8 or more, then the result is 2 (yes). With the exception that if either of you has style of 2 or less, then the result is 0 (no). Otherwise the result is 1 (maybe).",
+          "signature": "def date_fashion(you, date):",
+          "examples": [
+            {
+              "call": "date_fashion(5, 10)",
+              "expected": "2"
+            },
+            {
+              "call": "date_fashion(5, 2)",
+              "expected": "0"
+            },
+            {
+              "call": "date_fashion(5, 5)",
+              "expected": "1"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p129125"
+        },
+        {
+          "id": "p135815",
+          "name": "squirrel_play",
+          "section": "Logic-1",
+          "statement": "The squirrels in Palo Alto spend most of the day playing. In particular, they play if the temperature is between 60 and 90 (inclusive). Unless it is summer, then the upper limit is 100 instead of 90. Given an int temperature and a boolean is_summer, return True if the squirrels play and False otherwise.",
+          "signature": "def squirrel_play(temp, is_summer):",
+          "examples": [
+            {
+              "call": "squirrel_play(70, False)",
+              "expected": "True"
+            },
+            {
+              "call": "squirrel_play(95, False)",
+              "expected": "False"
+            },
+            {
+              "call": "squirrel_play(95, True)",
+              "expected": "True"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p135815"
+        },
+        {
+          "id": "p137202",
+          "name": "caught_speeding",
+          "section": "Logic-1",
+          "statement": "You are driving a little too fast, and a police officer stops you. Write code to compute the result, encoded as an int value: 0=no ticket, 1=small ticket, 2=big ticket. If speed is 60 or less, the result is 0. If speed is between 61 and 80 inclusive, the result is 1. If speed is 81 or more, the result is 2. Unless it is your birthday -- on that day, your speed can be 5 higher in all cases.",
+          "signature": "def caught_speeding(speed, is_birthday):",
+          "examples": [
+            {
+              "call": "caught_speeding(60, False)",
+              "expected": "0"
+            },
+            {
+              "call": "caught_speeding(65, False)",
+              "expected": "1"
+            },
+            {
+              "call": "caught_speeding(65, True)",
+              "expected": "0"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p137202"
+        },
+        {
+          "id": "p116620",
+          "name": "sorta_sum",
+          "section": "Logic-1",
+          "statement": "Given 2 ints, a and b, return their sum. However, sums in the range 10..19 inclusive, are forbidden, so in that case just return 20.",
+          "signature": "def sorta_sum(a, b):",
+          "examples": [
+            {
+              "call": "sorta_sum(3, 4)",
+              "expected": "7"
+            },
+            {
+              "call": "sorta_sum(9, 4)",
+              "expected": "20"
+            },
+            {
+              "call": "sorta_sum(10, 11)",
+              "expected": "21"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p116620"
+        },
+        {
+          "id": "p119867",
+          "name": "alarm_clock",
+          "section": "Logic-1",
+          "statement": "Given a day of the week encoded as 0=Sun, 1=Mon, 2=Tue, ...6=Sat, and a boolean indicating if we are on vacation, return a string of the form \"7:00\" indicating when the alarm clock should ring. Weekdays, the alarm should be \"7:00\" and on the weekend it should be \"10:00\". Unless we are on vacation -- then on weekdays it should be \"10:00\" and weekends it should be \"off\".",
+          "signature": "def alarm_clock(day, vacation):",
+          "examples": [
+            {
+              "call": "alarm_clock(1, False)",
+              "expected": "'7:00'"
+            },
+            {
+              "call": "alarm_clock(5, False)",
+              "expected": "'7:00'"
+            },
+            {
+              "call": "alarm_clock(0, False)",
+              "expected": "'10:00'"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p119867"
+        },
+        {
+          "id": "p100958",
+          "name": "love6",
+          "section": "Logic-1",
+          "statement": "The number 6 is a truly great number. Given two int values, a and b, return True if either one is 6. Or if their sum or difference is 6. Note: the function abs(num) computes the absolute value of a number.",
+          "signature": "def love6(a, b):",
+          "examples": [
+            {
+              "call": "love6(6, 4)",
+              "expected": "True"
+            },
+            {
+              "call": "love6(4, 5)",
+              "expected": "False"
+            },
+            {
+              "call": "love6(1, 5)",
+              "expected": "True"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p100958"
+        },
+        {
+          "id": "p158497",
+          "name": "in1to10",
+          "section": "Logic-1",
+          "statement": "Given a number n, return True if n is in the range 1..10, inclusive. Unless outside_mode is True, in which case return True if the number is less or equal to 1, or greater or equal to 10.",
+          "signature": "def in1to10(n, outside_mode):",
+          "examples": [
+            {
+              "call": "in1to10(5, False)",
+              "expected": "True"
+            },
+            {
+              "call": "in1to10(11, False)",
+              "expected": "False"
+            },
+            {
+              "call": "in1to10(11, True)",
+              "expected": "True"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p158497"
+        },
+        {
+          "id": "p165321",
+          "name": "near_ten",
+          "section": "Logic-1",
+          "statement": "Given a non-negative number \"num\", return True if num is within 2 of a multiple of 10. Note: (a % b) is the remainder of dividing a by b, so (7 % 5) is 2. See also: Introduction to Mod",
+          "signature": "def near_ten(num):",
+          "examples": [
+            {
+              "call": "near_ten(12)",
+              "expected": "True"
+            },
+            {
+              "call": "near_ten(17)",
+              "expected": "False"
+            },
+            {
+              "call": "near_ten(19)",
+              "expected": "True"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p165321"
+        }
+      ]
+    },
+    {
+      "name": "Logic-2",
+      "description": "Medium boolean logic puzzles -- if else and or not",
+      "exercises": [
+        {
+          "id": "p118406",
+          "name": "make_bricks",
+          "section": "Logic-2",
+          "statement": "We want to make a row of bricks that is goal inches long. We have a number of small bricks (1 inch each) and big bricks (5 inches each). Return True if it is possible to make the goal by choosing from the given bricks. This is a little harder than it looks and can be done without any loops. See also: Introduction to MakeBricks",
+          "signature": "def make_bricks(small, big, goal):",
+          "examples": [
+            {
+              "call": "make_bricks(3, 1, 8)",
+              "expected": "True"
+            },
+            {
+              "call": "make_bricks(3, 1, 9)",
+              "expected": "False"
+            },
+            {
+              "call": "make_bricks(3, 2, 10)",
+              "expected": "True"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p118406"
+        },
+        {
+          "id": "p143951",
+          "name": "lone_sum",
+          "section": "Logic-2",
+          "statement": "Given 3 int values, a b c, return their sum. However, if one of the values is the same as another of the values, it does not count towards the sum.",
+          "signature": "def lone_sum(a, b, c):",
+          "examples": [
+            {
+              "call": "lone_sum(1, 2, 3)",
+              "expected": "6"
+            },
+            {
+              "call": "lone_sum(3, 2, 3)",
+              "expected": "2"
+            },
+            {
+              "call": "lone_sum(3, 3, 3)",
+              "expected": "0"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p143951"
+        },
+        {
+          "id": "p107863",
+          "name": "lucky_sum",
+          "section": "Logic-2",
+          "statement": "Given 3 int values, a b c, return their sum. However, if one of the values is 13 then it does not count towards the sum and values to its right do not count. So for example, if b is 13, then both b and c do not count.",
+          "signature": "def lucky_sum(a, b, c):",
+          "examples": [
+            {
+              "call": "lucky_sum(1, 2, 3)",
+              "expected": "6"
+            },
+            {
+              "call": "lucky_sum(1, 2, 13)",
+              "expected": "3"
+            },
+            {
+              "call": "lucky_sum(1, 13, 3)",
+              "expected": "1"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p107863"
+        },
+        {
+          "id": "p100347",
+          "name": "no_teen_sum",
+          "section": "Logic-2",
+          "statement": "Given 3 int values, a b c, return their sum. However, if any of the values is a teen -- in the range 13..19 inclusive -- then that value counts as 0, except 15 and 16 do not count as a teens. Write a separate helper \"def fix_teen(n):\"that takes in an int value and returns that value fixed for the teen rule. In this way, you avoid repeating the teen code 3 times (i.e. \"decomposition\"). Define the helper below and at the same indent level as the main no_teen_sum().",
+          "signature": "def no_teen_sum(a, b, c):",
+          "examples": [
+            {
+              "call": "no_teen_sum(1, 2, 3)",
+              "expected": "6"
+            },
+            {
+              "call": "no_teen_sum(2, 13, 1)",
+              "expected": "3"
+            },
+            {
+              "call": "no_teen_sum(2, 1, 14)",
+              "expected": "3"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p100347"
+        },
+        {
+          "id": "p179960",
+          "name": "round_sum",
+          "section": "Logic-2",
+          "statement": "For this problem, we'll round an int value up to the next multiple of 10 if its rightmost digit is 5 or more, so 15 rounds up to 20. Alternately, round down to the previous multiple of 10 if its rightmost digit is less than 5, so 12 rounds down to 10. Given 3 ints, a b c, return the sum of their rounded values. To avoid code repetition, write a separate helper \"def round10(num):\" and call it 3 times. Write the helper entirely below and at the same indent level as round_sum().",
+          "signature": "def round_sum(a, b, c):",
+          "examples": [
+            {
+              "call": "round_sum(16, 17, 18)",
+              "expected": "60"
+            },
+            {
+              "call": "round_sum(12, 13, 14)",
+              "expected": "30"
+            },
+            {
+              "call": "round_sum(6, 4, 4)",
+              "expected": "10"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p179960"
+        },
+        {
+          "id": "p160533",
+          "name": "close_far",
+          "section": "Logic-2",
+          "statement": "Given three ints, a b c, return True if one of b or c is \"close\" (differing from a by at most 1), while the other is \"far\", differing from both other values by 2 or more. Note: abs(num) computes the absolute value of a number.",
+          "signature": "def close_far(a, b, c):",
+          "examples": [
+            {
+              "call": "close_far(1, 2, 10)",
+              "expected": "True"
+            },
+            {
+              "call": "close_far(1, 2, 3)",
+              "expected": "False"
+            },
+            {
+              "call": "close_far(4, 1, 3)",
+              "expected": "True"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p160533"
+        },
+        {
+          "id": "p190859",
+          "name": "make_chocolate",
+          "section": "Logic-2",
+          "statement": "We want make a package of goal kilos of chocolate. We have small bars (1 kilo each) and big bars (5 kilos each). Return the number of small bars to use, assuming we always use big bars before small bars. Return -1 if it can't be done.",
+          "signature": "def make_chocolate(small, big, goal):",
+          "examples": [
+            {
+              "call": "make_chocolate(4, 1, 9)",
+              "expected": "4"
+            },
+            {
+              "call": "make_chocolate(4, 1, 10)",
+              "expected": "-1"
+            },
+            {
+              "call": "make_chocolate(4, 1, 7)",
+              "expected": "2"
+            }
+          ],
+          "url": "https://codingbat.com/prob/p190859"
+        }
+      ]
+    }
+  ]
+}
