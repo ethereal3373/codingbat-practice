@@ -79,6 +79,7 @@ def open_window(browser):
         "--window-size=1280,860",
         "--no-first-run",
         "--no-default-browser-check",
+        "--disable-features=Translate",    # no "translate this page?" popup
     ])
 
 
