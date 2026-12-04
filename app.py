@@ -177,11 +177,11 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def send_file(self, path):
-        types = {".html": "text/html", ".css": "text/css", ".js": "text/javascript",
-                 ".svg": "image/svg+xml"}
+        types = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
+                 ".js": "text/javascript; charset=utf-8", ".ico": "image/x-icon"}
         body = path.read_bytes()
         self.send_response(200)
-        self.send_header("Content-Type", types.get(path.suffix, "application/octet-stream") + "; charset=utf-8")
+        self.send_header("Content-Type", types.get(path.suffix, "application/octet-stream"))
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
@@ -196,6 +196,9 @@ class Handler(BaseHTTPRequestHandler):
 
         if url.path == "/":
             return self.send_file(STATIC_DIR / "index.html")
+
+        if url.path == "/favicon.ico":
+            return self.send_file(STATIC_DIR / "icon.ico")
 
         if url.path.startswith("/static/"):
             # Only serve files that are really inside the static folder.
@@ -252,8 +255,13 @@ class Handler(BaseHTTPRequestHandler):
         self.send_json({"error": "not found"}, 404)
 
 
+def create_server():
+    """Make the web server (launch.pyw uses this too). Fails if the port is busy."""
+    return ThreadingHTTPServer((HOST, PORT), Handler)
+
+
 def main():
-    server = ThreadingHTTPServer((HOST, PORT), Handler)
+    server = create_server()
     address = f"http://{HOST}:{PORT}"
     print(f"Practice app running at {address}")
     print("Press Ctrl+C to stop it.")
