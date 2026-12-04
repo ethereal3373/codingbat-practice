@@ -1,4 +1,4 @@
-﻿/* ------------------------------------------------------------------
+/* ------------------------------------------------------------------
    editor.js - a small Python code editor, written for this app
    (no downloads, works offline).
 
