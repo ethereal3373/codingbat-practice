@@ -1,0 +1,743 @@
+{
+  "make_bricks": {
+    "tests_added": [
+      {
+        "call": "make_bricks(3, 2, 8)",
+        "expected": "True"
+      },
+      {
+        "call": "make_bricks(3, 2, 9)",
+        "expected": "False"
+      },
+      {
+        "call": "make_bricks(6, 1, 11)",
+        "expected": "True"
+      },
+      {
+        "call": "make_bricks(6, 0, 11)",
+        "expected": "False"
+      },
+      {
+        "call": "make_bricks(1, 4, 11)",
+        "expected": "True"
+      },
+      {
+        "call": "make_bricks(0, 3, 10)",
+        "expected": "True"
+      },
+      {
+        "call": "make_bricks(1, 4, 12)",
+        "expected": "False"
+      },
+      {
+        "call": "make_bricks(3, 1, 7)",
+        "expected": "True"
+      },
+      {
+        "call": "make_bricks(1, 1, 7)",
+        "expected": "False"
+      },
+      {
+        "call": "make_bricks(2, 1, 7)",
+        "expected": "True"
+      },
+      {
+        "call": "make_bricks(7, 1, 11)",
+        "expected": "True"
+      },
+      {
+        "call": "make_bricks(7, 1, 13)",
+        "expected": "False"
+      },
+      {
+        "call": "make_bricks(43, 1, 46)",
+        "expected": "True"
+      },
+      {
+        "call": "make_bricks(40, 1, 46)",
+        "expected": "False"
+      },
+      {
+        "call": "make_bricks(22, 2, 33)",
+        "expected": "False"
+      },
+      {
+        "call": "make_bricks(0, 2, 5)",
+        "expected": "True"
+      },
+      {
+        "call": "make_bricks(20, 0, 19)",
+        "expected": "True"
+      },
+      {
+        "call": "make_bricks(20, 0, 21)",
+        "expected": "False"
+      },
+      {
+        "call": "make_bricks(1000000, 1000, 1000100)",
+        "expected": "True"
+      },
+      {
+        "call": "make_bricks(2, 1000000, 100003)",
+        "expected": "False"
+      }
+    ],
+    "explain": "You want to build a row of bricks exactly `goal` inches long. You have `small` small bricks, each 1 inch long, and `big` big bricks, each 5 inches long. The answer is `True` if it is possible to pick some of your bricks so that the row is exactly `goal` inches. You don't have to place every brick you own.\n\n**Worked example:** `make_bricks(3, 1, 8)`: one big brick (5) plus three small ones (3) makes exactly 8, so the answer is `True`. `make_bricks(3, 1, 9)`: the longest possible row is 5 + 3 = 8, which is not enough, so the answer is `False`.",
+    "functions": [
+      {
+        "name": "//",
+        "text": "divides and keeps only the whole-number part: how many times one number fits completely into another.",
+        "example": "print(23 // 5)    # 4  (5 fits 4 whole times into 23)"
+      },
+      {
+        "name": "min()",
+        "text": "gives the smallest of the values you pass to it.",
+        "example": "boxes_needed = 7\nboxes_owned = 4\nprint(min(boxes_needed, boxes_owned))    # 4"
+      },
+      {
+        "name": "*  and  -",
+        "text": "multiply and subtract.",
+        "example": "print(3 * 5)    # 15\nprint(23 - 15)  # 8"
+      },
+      {
+        "name": "return a comparison",
+        "text": "a comparison is already `True` or `False`, so a function can return it directly.",
+        "example": "def fits(length, space):\n    return length <= space"
+      }
+    ],
+    "approach": [
+      "Big bricks cover the most length, so place as many big bricks as possible first, but never more than you own and never more than fit in the goal.",
+      "How many big bricks fit in the goal: `goal // 5`. How many you can place: `min(big, goal // 5)`.",
+      "The length still missing is `goal - big_used * 5`.",
+      "Small bricks can fill any missing length one inch at a time, so the answer is whether you have enough of them: return `remaining <= small`.",
+      "No loop needed: this is just arithmetic, so it's fast even for huge numbers."
+    ],
+    "solution": [
+      {
+        "code": "def make_bricks(small, big, goal):",
+        "note": "How many small bricks (1 inch), big bricks (5 inches), and the length we want."
+      },
+      {
+        "code": "    big_used = min(big, goal // 5)",
+        "note": "`goal // 5` is how many big bricks fit in the goal; we can't place more than we own, so take the smaller number."
+      },
+      {
+        "code": "    remaining = goal - big_used * 5",
+        "note": "The length that the big bricks didn't cover."
+      },
+      {
+        "code": "    return remaining <= small",
+        "note": "Small bricks can make any length, as long as we have enough of them."
+      }
+    ]
+  },
+  "lone_sum": {
+    "tests_added": [
+      {
+        "call": "lone_sum(9, 2, 2)",
+        "expected": "9"
+      },
+      {
+        "call": "lone_sum(2, 2, 9)",
+        "expected": "9"
+      },
+      {
+        "call": "lone_sum(2, 9, 2)",
+        "expected": "9"
+      },
+      {
+        "call": "lone_sum(2, 9, 3)",
+        "expected": "14"
+      },
+      {
+        "call": "lone_sum(4, 2, 3)",
+        "expected": "9"
+      },
+      {
+        "call": "lone_sum(1, 3, 1)",
+        "expected": "3"
+      },
+      {
+        "call": "lone_sum(0, 0, 0)",
+        "expected": "0"
+      }
+    ],
+    "explain": "You get three whole numbers, `a`, `b` and `c`. The answer is their sum, but a number that is equal to one of the other two numbers is left out. Only the numbers that are different from both others are added.\n\nIf all three are the same, they are all left out, and the answer is 0.\n\n**Worked example:** `lone_sum(3, 2, 3)`: the two 3s are equal, so both are left out. Only 2 is added, so the answer is `2`.",
+    "functions": [
+      {
+        "name": "!=",
+        "text": "checks whether two values are different. The result is `True` or `False`.",
+        "example": "print(4 != 5)    # True\nprint(4 != 4)    # False"
+      },
+      {
+        "name": "and",
+        "text": "joins conditions; `True` only if all of them are `True`.",
+        "example": "x = 3\nprint(x != 1 and x != 2)    # True"
+      },
+      {
+        "name": "several separate ifs",
+        "text": "a list of `if`s (not `elif`) checks every one of them, one after the other.",
+        "example": "bonus = 0\nif True:\n    bonus = bonus + 5\nif True:\n    bonus = bonus + 3\nprint(bonus)    # 8"
+      }
+    ],
+    "approach": [
+      "Start with `total = 0`.",
+      "Add `a` only if it is different from both others: `if a != b and a != c`.",
+      "Do the same for `b` (compare with `a` and `c`) and for `c` (compare with `a` and `b`). Use three separate `if`s, because each number is checked on its own.",
+      "Return `total`."
+    ],
+    "solution": [
+      {
+        "code": "def lone_sum(a, b, c):",
+        "note": "Three integers."
+      },
+      {
+        "code": "    total = 0",
+        "note": "Nothing added yet."
+      },
+      {
+        "code": "    if a != b and a != c:",
+        "note": "`a` is different from both others..."
+      },
+      {
+        "code": "        total = total + a",
+        "note": "...so it is added."
+      },
+      {
+        "code": "    if b != a and b != c:",
+        "note": "The same check for `b`."
+      },
+      {
+        "code": "        total = total + b",
+        "note": "Add `b`."
+      },
+      {
+        "code": "    if c != a and c != b:",
+        "note": "And for `c`."
+      },
+      {
+        "code": "        total = total + c",
+        "note": "Add `c`."
+      },
+      {
+        "code": "    return total",
+        "note": "The sum of the lone numbers."
+      }
+    ]
+  },
+  "lucky_sum": {
+    "tests_added": [
+      {
+        "call": "lucky_sum(13, 2, 3)",
+        "expected": "0"
+      },
+      {
+        "call": "lucky_sum(13, 2, 13)",
+        "expected": "0"
+      },
+      {
+        "call": "lucky_sum(13, 13, 2)",
+        "expected": "0"
+      },
+      {
+        "call": "lucky_sum(1, 13, 13)",
+        "expected": "1"
+      },
+      {
+        "call": "lucky_sum(9, 4, 13)",
+        "expected": "13"
+      },
+      {
+        "call": "lucky_sum(8, 13, 2)",
+        "expected": "8"
+      },
+      {
+        "call": "lucky_sum(7, 2, 1)",
+        "expected": "10"
+      },
+      {
+        "call": "lucky_sum(3, 3, 13)",
+        "expected": "6"
+      }
+    ],
+    "explain": "You get three whole numbers, `a`, `b` and `c`, in that order from left to right. The answer is their sum, but a 13 is unlucky: the 13 is left out, and so is every number to its right.\n\nSo a 13 in the first place leaves nothing (the answer is 0), and a 13 in the second place leaves only `a`.\n\n**Worked example:** `lucky_sum(1, 13, 3)`: `b` is 13, so `b` and `c` are both left out. Only 1 is left, so the answer is `1`.",
+    "functions": [
+      {
+        "name": "if ... return early",
+        "text": "check several cases one after the other; `return` ends the function at the first case that applies.",
+        "example": "def medal(place):\n    if place == 1:\n        return \"gold\"\n    if place == 2:\n        return \"silver\"\n    return \"none\""
+      },
+      {
+        "name": "==",
+        "text": "checks whether two values are equal.",
+        "example": "print(13 == 13)    # True"
+      },
+      {
+        "name": "+",
+        "text": "adds numbers.",
+        "example": "print(4 + 5 + 6)    # 15"
+      }
+    ],
+    "approach": [
+      "Check the numbers from left to right, because a 13 wipes out everything after it.",
+      "If `a == 13`, return 0.",
+      "Else if `b == 13`, only `a` survives: return `a`.",
+      "Else if `c == 13`, return `a + b`.",
+      "If there is no 13, return `a + b + c`."
+    ],
+    "solution": [
+      {
+        "code": "def lucky_sum(a, b, c):",
+        "note": "Three integers, from left to right."
+      },
+      {
+        "code": "    if a == 13:",
+        "note": "13 in first place..."
+      },
+      {
+        "code": "        return 0",
+        "note": "...leaves nothing."
+      },
+      {
+        "code": "    if b == 13:",
+        "note": "13 in second place (we know `a` is not 13)..."
+      },
+      {
+        "code": "        return a",
+        "note": "...leaves only `a`."
+      },
+      {
+        "code": "    if c == 13:",
+        "note": "13 in third place..."
+      },
+      {
+        "code": "        return a + b",
+        "note": "...leaves `a` and `b`."
+      },
+      {
+        "code": "    return a + b + c",
+        "note": "No 13 at all: the normal sum."
+      }
+    ]
+  },
+  "no_teen_sum": {
+    "tests_added": [
+      {
+        "call": "no_teen_sum(2, 1, 15)",
+        "expected": "18"
+      },
+      {
+        "call": "no_teen_sum(2, 1, 16)",
+        "expected": "19"
+      },
+      {
+        "call": "no_teen_sum(2, 1, 17)",
+        "expected": "3"
+      },
+      {
+        "call": "no_teen_sum(17, 1, 2)",
+        "expected": "3"
+      },
+      {
+        "call": "no_teen_sum(2, 15, 2)",
+        "expected": "19"
+      },
+      {
+        "call": "no_teen_sum(16, 17, 18)",
+        "expected": "16"
+      },
+      {
+        "call": "no_teen_sum(17, 18, 19)",
+        "expected": "0"
+      },
+      {
+        "call": "no_teen_sum(15, 16, 1)",
+        "expected": "32"
+      },
+      {
+        "call": "no_teen_sum(15, 15, 19)",
+        "expected": "30"
+      },
+      {
+        "call": "no_teen_sum(15, 19, 16)",
+        "expected": "31"
+      },
+      {
+        "call": "no_teen_sum(5, 17, 18)",
+        "expected": "5"
+      },
+      {
+        "call": "no_teen_sum(12, 13, 20)",
+        "expected": "32"
+      }
+    ],
+    "explain": "You get three whole numbers, `a`, `b` and `c`. The answer is their sum, but \"teen\" numbers count as 0. Here, a teen is a number from 13 to 19, except that 15 and 16 are NOT teens: they are added normally.\n\nSo 13, 14, 17, 18 and 19 count as 0. 12 and 20 are not teens either.\n\nThe problem also asks you to write a second, helper function called fix_teen(n), which takes one number and gives back either 0 (for a teen) or the number itself. Write it below the main function, at the same indentation.\n\n**Worked example:** `no_teen_sum(2, 13, 1)`: 13 is a teen, so it counts as 0. 2 + 0 + 1 = `3`.",
+    "functions": [
+      {
+        "name": "a helper function",
+        "text": "a small function that does one job, called from another function. It saves you writing the same code several times.",
+        "example": "def double(x):\n    return x * 2\n\ndef doubled_total(p, q):\n    return double(p) + double(q)\n\nprint(doubled_total(1, 4))    # 10"
+      },
+      {
+        "name": ">=  <=  !=  with and",
+        "text": "several checks joined with `and` must all be true.",
+        "example": "n = 7\nprint(n >= 1 and n <= 9 and n != 5)    # True"
+      },
+      {
+        "name": "if ... return early",
+        "text": "a special case can return straight away; the code after it handles the normal case.",
+        "example": "def price(age):\n    if age < 3:\n        return \"free\"\n    return \"8 euros\""
+      }
+    ],
+    "approach": [
+      "Write the helper `fix_teen(n)` first, in your head: a number is a teen if `n >= 13 and n <= 19`, but not 15 and not 16 (`n != 15 and n != 16`).",
+      "In `fix_teen`, return 0 for a teen; otherwise return `n` unchanged.",
+      "The main function just fixes each number and adds them: `fix_teen(a) + fix_teen(b) + fix_teen(c)`.",
+      "Put `def fix_teen(n):` below `no_teen_sum`, starting at the left edge (same indentation as the first `def`)."
+    ],
+    "solution": [
+      {
+        "code": "def no_teen_sum(a, b, c):",
+        "note": "Three integers."
+      },
+      {
+        "code": "    return fix_teen(a) + fix_teen(b) + fix_teen(c)",
+        "note": "Each number goes through the helper (teens become 0), then everything is added. Python finds `fix_teen` when this line runs, so the helper can be written below."
+      },
+      {
+        "code": "",
+        "note": "An empty line between the two functions, for readability."
+      },
+      {
+        "code": "def fix_teen(n):",
+        "note": "The helper: one number in, the fixed number out. It starts at the left edge, like `no_teen_sum`."
+      },
+      {
+        "code": "    if n >= 13 and n <= 19 and n != 15 and n != 16:",
+        "note": "From 13 to 19, but not 15 or 16: a teen."
+      },
+      {
+        "code": "        return 0",
+        "note": "Teens count as 0."
+      },
+      {
+        "code": "    return n",
+        "note": "Any other number stays as it is."
+      }
+    ]
+  },
+  "round_sum": {
+    "tests_added": [
+      {
+        "call": "round_sum(4, 6, 5)",
+        "expected": "20"
+      },
+      {
+        "call": "round_sum(4, 4, 6)",
+        "expected": "10"
+      },
+      {
+        "call": "round_sum(9, 4, 4)",
+        "expected": "10"
+      },
+      {
+        "call": "round_sum(0, 0, 1)",
+        "expected": "0"
+      },
+      {
+        "call": "round_sum(0, 9, 0)",
+        "expected": "10"
+      },
+      {
+        "call": "round_sum(10, 10, 19)",
+        "expected": "40"
+      },
+      {
+        "call": "round_sum(20, 30, 40)",
+        "expected": "90"
+      },
+      {
+        "call": "round_sum(45, 21, 30)",
+        "expected": "100"
+      },
+      {
+        "call": "round_sum(23, 11, 26)",
+        "expected": "60"
+      },
+      {
+        "call": "round_sum(23, 24, 25)",
+        "expected": "70"
+      },
+      {
+        "call": "round_sum(25, 24, 25)",
+        "expected": "80"
+      },
+      {
+        "call": "round_sum(11, 24, 36)",
+        "expected": "70"
+      },
+      {
+        "call": "round_sum(14, 12, 26)",
+        "expected": "50"
+      }
+    ],
+    "explain": "You get three whole numbers, `a`, `b` and `c`. Round each of them to a multiple of 10 (0, 10, 20, ...), then add up the three rounded numbers.\n\nThe rounding looks at the last digit of a number:\n\n- 5 or more: round up to the next multiple of 10 (15 becomes 20, 9 becomes 10)\n- less than 5: round down (12 becomes 10, 4 becomes 0)\n- a number that is already a multiple of 10 stays the same\n\nThe problem also asks you to write a helper function called round10(num) that rounds one number, and to call it 3 times. Write it below the main function, at the same indentation.\n\n**Worked example:** `round_sum(16, 17, 18)`: each of them rounds up to 20, and 20 + 20 + 20 = `60`.",
+    "functions": [
+      {
+        "name": "%",
+        "text": "gives the remainder of a division. `number % 10` is the last digit of a whole number.",
+        "example": "print(87 % 10)    # 7\nprint(40 % 10)    # 0"
+      },
+      {
+        "name": "a helper function",
+        "text": "a small function that does one job and is called from another function.",
+        "example": "def square(x):\n    return x * x\n\ndef sum_of_squares(p, q):\n    return square(p) + square(q)\n\nprint(sum_of_squares(2, 3))    # 13"
+      },
+      {
+        "name": "if ... return early",
+        "text": "return straight away in one case; the code after it handles the other case.",
+        "example": "def label(n):\n    if n < 0:\n        return \"negative\"\n    return \"not negative\""
+      }
+    ],
+    "approach": [
+      "Plan the helper `round10(num)`: the last digit is `num % 10`.",
+      "Taking the last digit away gives the multiple of 10 below: `num - last_digit` (for 17, that's 10).",
+      "If the last digit is 5 or more, return that plus 10; otherwise return it as it is.",
+      "The main function returns `round10(a) + round10(b) + round10(c)`, with `def round10(num):` written below it at the same indentation."
+    ],
+    "solution": [
+      {
+        "code": "def round_sum(a, b, c):",
+        "note": "Three integers."
+      },
+      {
+        "code": "    return round10(a) + round10(b) + round10(c)",
+        "note": "Round each number with the helper, then add them up."
+      },
+      {
+        "code": "",
+        "note": "An empty line between the two functions, for readability."
+      },
+      {
+        "code": "def round10(num):",
+        "note": "The helper: rounds one number to a multiple of 10."
+      },
+      {
+        "code": "    last_digit = num % 10",
+        "note": "The last digit (for 17 it's 7)."
+      },
+      {
+        "code": "    if last_digit >= 5:",
+        "note": "5 or more: round up."
+      },
+      {
+        "code": "        return num - last_digit + 10",
+        "note": "Down to the multiple of 10 below, then up to the next one (17 → 10 → 20)."
+      },
+      {
+        "code": "    return num - last_digit",
+        "note": "Less than 5: just drop the last digit (12 → 10)."
+      }
+    ]
+  },
+  "close_far": {
+    "tests_added": [
+      {
+        "call": "close_far(4, 5, 3)",
+        "expected": "False"
+      },
+      {
+        "call": "close_far(4, 3, 5)",
+        "expected": "False"
+      },
+      {
+        "call": "close_far(-1, 10, 0)",
+        "expected": "True"
+      },
+      {
+        "call": "close_far(0, -1, 10)",
+        "expected": "True"
+      },
+      {
+        "call": "close_far(10, 10, 8)",
+        "expected": "True"
+      },
+      {
+        "call": "close_far(10, 8, 9)",
+        "expected": "False"
+      },
+      {
+        "call": "close_far(8, 9, 10)",
+        "expected": "False"
+      },
+      {
+        "call": "close_far(8, 9, 7)",
+        "expected": "False"
+      },
+      {
+        "call": "close_far(8, 6, 9)",
+        "expected": "True"
+      }
+    ],
+    "explain": "You get three whole numbers, `a`, `b` and `c`. Two words are used:\n\n- \"close\": a number is close if it differs from `a` by 1 or less (it can also be equal to `a`).\n- \"far\": a number is far if it differs by 2 or more from BOTH of the other two numbers.\n\nThe answer is `True` if one of `b` and `c` is close and the other one is far. Otherwise it is `False`.\n\n**Worked example:** `close_far(1, 2, 10)`: 2 differs from 1 by 1, so 2 is close. 10 differs from 1 by 9 and from 2 by 8, both at least 2, so 10 is far. The answer is `True`. In `close_far(1, 2, 3)`, 3 differs from 2 by only 1, so it is not far: the answer is `False`.",
+    "functions": [
+      {
+        "name": "abs()",
+        "text": "gives the absolute value: the number without its minus sign. `abs(x - y)` is the distance between two numbers, in either order.",
+        "example": "print(abs(2 - 9))    # 7\nprint(abs(9 - 2))    # 7"
+      },
+      {
+        "name": "saving results in names",
+        "text": "work out a value once, give it a clear name, and use the name in your conditions.",
+        "example": "price = 80\nbudget = 100\nleft_over = budget - price\nprint(left_over >= 10)    # True"
+      },
+      {
+        "name": "( ) with and / or",
+        "text": "brackets group conditions: here, \"(this and that) or (something and else)\".",
+        "example": "x = 2\ny = 7\nprint((x < 5 and y > 5) or (x > 5 and y < 5))    # True"
+      }
+    ],
+    "approach": [
+      "Work out the three distances once: `ab = abs(a - b)`, `ac = abs(a - c)` and `bc = abs(b - c)`.",
+      "Case 1, `b` is close and `c` is far: `ab <= 1 and ac >= 2 and bc >= 2`.",
+      "Case 2, `c` is close and `b` is far: `ac <= 1 and ab >= 2 and bc >= 2`.",
+      "Return case 1 `or` case 2, each in brackets."
+    ],
+    "solution": [
+      {
+        "code": "def close_far(a, b, c):",
+        "note": "Three integers."
+      },
+      {
+        "code": "    ab = abs(a - b)",
+        "note": "Distance between `a` and `b`."
+      },
+      {
+        "code": "    ac = abs(a - c)",
+        "note": "Distance between `a` and `c`."
+      },
+      {
+        "code": "    bc = abs(b - c)",
+        "note": "Distance between `b` and `c`."
+      },
+      {
+        "code": "    b_close_c_far = ab <= 1 and ac >= 2 and bc >= 2",
+        "note": "`b` is close to `a`, and `c` is far from both `a` and `b`."
+      },
+      {
+        "code": "    c_close_b_far = ac <= 1 and ab >= 2 and bc >= 2",
+        "note": "The same with the roles swapped."
+      },
+      {
+        "code": "    return b_close_c_far or c_close_b_far",
+        "note": "Either situation is enough."
+      }
+    ]
+  },
+  "make_chocolate": {
+    "tests_added": [
+      {
+        "call": "make_chocolate(4, 1, 4)",
+        "expected": "4"
+      },
+      {
+        "call": "make_chocolate(4, 1, 5)",
+        "expected": "0"
+      },
+      {
+        "call": "make_chocolate(4, 1, 11)",
+        "expected": "-1"
+      },
+      {
+        "call": "make_chocolate(6, 1, 11)",
+        "expected": "6"
+      },
+      {
+        "call": "make_chocolate(6, 2, 7)",
+        "expected": "2"
+      },
+      {
+        "call": "make_chocolate(4, 5, 9)",
+        "expected": "4"
+      },
+      {
+        "call": "make_chocolate(4, 5, 10)",
+        "expected": "0"
+      },
+      {
+        "call": "make_chocolate(7, 1, 12)",
+        "expected": "7"
+      },
+      {
+        "call": "make_chocolate(7, 1, 13)",
+        "expected": "-1"
+      },
+      {
+        "call": "make_chocolate(7, 2, 13)",
+        "expected": "3"
+      },
+      {
+        "call": "make_chocolate(60, 100, 550)",
+        "expected": "50"
+      },
+      {
+        "call": "make_chocolate(1000, 1000000, 5000006)",
+        "expected": "6"
+      },
+      {
+        "call": "make_chocolate(2, 1000000, 100003)",
+        "expected": "-1"
+      }
+    ],
+    "explain": "You want to make a package of exactly `goal` kilos of chocolate. You have `small` small bars (1 kilo each) and `big` big bars (5 kilos each). Big bars always go in first, as many as fit without going over the goal; small bars then fill the rest.\n\nThe answer is how many small bars go in. If the goal can't be reached exactly with the bars you have, the answer is -1.\n\n**Worked example:** `make_chocolate(4, 1, 9)`: the one big bar gives 5 kilos, and 4 kilos are missing. You have 4 small bars, so the answer is `4`. `make_chocolate(4, 1, 10)`: after the big bar, 5 kilos are missing, but you only have 4 small bars, so the answer is -1.",
+    "functions": [
+      {
+        "name": "//",
+        "text": "divides and keeps only the whole-number part: how many times one number fits completely into another.",
+        "example": "print(17 // 5)    # 3"
+      },
+      {
+        "name": "min()",
+        "text": "gives the smallest of the values you pass to it.",
+        "example": "seats = 50\nfans = 72\nprint(min(seats, fans))    # 50"
+      },
+      {
+        "name": "if ... return early",
+        "text": "return one value when a condition is true, and a different one otherwise.",
+        "example": "def stock_left(stock, ordered):\n    if ordered <= stock:\n        return stock - ordered\n    return \"not enough\""
+      }
+    ],
+    "approach": [
+      "Use as many big bars as possible: as many as fit in the goal (`goal // 5`), but no more than you have: `big_used = min(big, goal // 5)`.",
+      "The kilos still missing: `needed = goal - big_used * 5`.",
+      "If you have enough small bars (`needed <= small`), return `needed`.",
+      "Otherwise it can't be done: return -1."
+    ],
+    "solution": [
+      {
+        "code": "def make_chocolate(small, big, goal):",
+        "note": "How many small bars (1 kilo), big bars (5 kilos), and the kilos we want."
+      },
+      {
+        "code": "    big_used = min(big, goal // 5)",
+        "note": "Big bars first: as many as fit in the goal, but not more than we own."
+      },
+      {
+        "code": "    needed = goal - big_used * 5",
+        "note": "Kilos still missing after the big bars."
+      },
+      {
+        "code": "    if needed <= small:",
+        "note": "Enough small bars to fill the gap?"
+      },
+      {
+        "code": "        return needed",
+        "note": "Yes: we need exactly this many small bars."
+      },
+      {
+        "code": "    return -1",
+        "note": "Not enough: the goal can't be reached."
+      }
+    ]
+  }
+}
