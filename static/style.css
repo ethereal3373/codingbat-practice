@@ -80,6 +80,12 @@ button {
 
 code, pre, textarea { font-family: var(--font-code); }
 
+/* Show code exactly as typed: no ligatures (otherwise >= looks like ≥ and != like ≠). */
+code, pre, textarea, .editor, .exercise-link, h1, table.results td, .solution-lines td.line {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+
 /* ---------------------------------------------------------- sidebar ---- */
 
 .sidebar {
