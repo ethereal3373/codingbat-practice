@@ -1,0 +1,557 @@
+{
+  "hello_name": {
+    "tests_added": [
+      {
+        "call": "hello_name('Kitten')",
+        "expected": "'Hello Kitten!'"
+      },
+      {
+        "call": "hello_name('Hello')",
+        "expected": "'Hello Hello!'"
+      },
+      {
+        "call": "hello_name('ho ho')",
+        "expected": "'Hello ho ho!'"
+      },
+      {
+        "call": "hello_name('')",
+        "expected": "'Hello !'"
+      }
+    ],
+    "explain": "You get a string `name`. The answer is a greeting: the word Hello, a space, the name, and an exclamation mark at the end.\n\n**Worked example:** `hello_name('Bob')` gives `'Hello Bob!'`. Watch the details: one space between \"Hello\" and the name, and the \"!\" right after the name with no space.",
+    "functions": [
+      {
+        "name": "+ with strings",
+        "text": "joins strings into a new one. Spaces only appear if you put them inside the quotes yourself.",
+        "example": "city = \"Rome\"\nprint(\"I love \" + city + \".\")    # I love Rome.\nprint(\"I love\" + city)          # I loveRome"
+      },
+      {
+        "name": "return",
+        "text": "sends the finished value back from the function.",
+        "example": "def shout(word):\n    return word.upper()\n\nprint(shout(\"hey\"))    # HEY"
+      }
+    ],
+    "approach": [
+      "The answer has three pieces: the text \"Hello \" (with the space), the name, and \"!\".",
+      "Join them with `+` in that order and return the result."
+    ],
+    "solution": [
+      {
+        "code": "def hello_name(name):",
+        "note": "The function gets a name as a string."
+      },
+      {
+        "code": "    return \"Hello \" + name + \"!\"",
+        "note": "Three pieces joined: \"Hello \" (the space is inside the quotes), the name, and \"!\"."
+      }
+    ]
+  },
+  "make_abba": {
+    "tests_added": [
+      {
+        "call": "make_abba('Ho', 'Yo')",
+        "expected": "'HoYoYoHo'"
+      },
+      {
+        "call": "make_abba('x', 'y')",
+        "expected": "'xyyx'"
+      },
+      {
+        "call": "make_abba('', 'y')",
+        "expected": "'yy'"
+      },
+      {
+        "call": "make_abba('ya', '')",
+        "expected": "'yaya'"
+      },
+      {
+        "call": "make_abba('', '')",
+        "expected": "''"
+      }
+    ],
+    "explain": "You get two strings, `a` and `b`. The answer is the four strings a, b, b, a written one after the other, with nothing in between.\n\n**Worked example:** `make_abba('Hi', 'Bye')`: 'Hi', then 'Bye', then 'Bye' again, then 'Hi' again, which gives `'HiByeByeHi'`.",
+    "functions": [
+      {
+        "name": "+ with strings",
+        "text": "joins strings into a new one. You can join many in a row, and the same string can appear more than once.",
+        "example": "x = \"tic\"\ny = \"tac\"\nprint(x + y + x)    # tictactic"
+      }
+    ],
+    "approach": [
+      "Join the strings in the order a, b, b, a with `+`.",
+      "Return the result."
+    ],
+    "solution": [
+      {
+        "code": "def make_abba(a, b):",
+        "note": "The function gets two strings."
+      },
+      {
+        "code": "    return a + b + b + a",
+        "note": "Join them in the order a, b, b, a."
+      }
+    ]
+  },
+  "make_tags": {
+    "tests_added": [
+      {
+        "call": "make_tags('b', 'Hello')",
+        "expected": "'<b>Hello</b>'"
+      },
+      {
+        "call": "make_tags('cite', 'i')",
+        "expected": "'<cite>i</cite>'"
+      },
+      {
+        "call": "make_tags('address', 'here')",
+        "expected": "'<address>here</address>'"
+      },
+      {
+        "call": "make_tags('i', '')",
+        "expected": "'<i></i>'"
+      }
+    ],
+    "explain": "You get two strings: `tag` (the name of an HTML tag, like 'i') and `word`. The answer puts the word between an opening tag and a closing tag:\n\n- the opening tag is the tag name between < and >, like <i>\n- the closing tag is the same, but with a / after the <, like </i>\n\n**Worked example:** `make_tags('cite', 'Yay')`: the opening tag is <cite>, then comes the word Yay, then the closing tag </cite>. The answer is `'<cite>Yay</cite>'`.",
+    "functions": [
+      {
+        "name": "+ with strings",
+        "text": "joins strings. Fixed text goes in quotes; names without quotes are replaced by their value.",
+        "example": "unit = \"kg\"\nprint(\"[\" + unit + \"]\")    # [kg]"
+      }
+    ],
+    "approach": [
+      "Build the opening tag: \"<\" + tag + \">\".",
+      "Build the closing tag: \"</\" + tag + \">\".",
+      "Join opening tag + word + closing tag, and return it."
+    ],
+    "solution": [
+      {
+        "code": "def make_tags(tag, word):",
+        "note": "The tag name and the word to wrap."
+      },
+      {
+        "code": "    return \"<\" + tag + \">\" + word + \"</\" + tag + \">\"",
+        "note": "Opening tag (<, tag, >), then the word, then the closing tag (</, tag, >)."
+      }
+    ]
+  },
+  "make_out_word": {
+    "tests_added": [
+      {
+        "call": "make_out_word('(())', 'Hi')",
+        "expected": "'((Hi))'"
+      },
+      {
+        "call": "make_out_word('HHoo', 'Hello')",
+        "expected": "'HHHellooo'"
+      },
+      {
+        "call": "make_out_word('abyz', 'YAY')",
+        "expected": "'abYAYyz'"
+      },
+      {
+        "call": "make_out_word('<<>>', '')",
+        "expected": "'<<>>'"
+      }
+    ],
+    "explain": "You get a string `out` that is always 4 characters long, and a string `word`. The answer puts the word in the middle of `out`: the first 2 characters of `out`, then the word, then the last 2 characters of `out`.\n\n**Worked example:** `make_out_word('[[]]', 'word')`: the first half is '[[' and the second half is ']]', so the answer is `'[[word]]'`.",
+    "functions": [
+      {
+        "name": "slicing  [:end]  and  [start:]",
+        "text": "`[:end]` takes the beginning of a string up to (not including) `end`; `[start:]` takes everything from `start` to the end.",
+        "example": "date = \"2026-12\"\nprint(date[:4])    # 2026\nprint(date[5:])    # 12"
+      },
+      {
+        "name": "+ with strings",
+        "text": "joins strings into a new one.",
+        "example": "print(\"up\" + \"stairs\")    # upstairs"
+      }
+    ],
+    "approach": [
+      "The first two characters of `out` are `out[:2]`.",
+      "The last two are `out[2:]` (everything from position 2 on).",
+      "Return `out[:2] + word + out[2:]`."
+    ],
+    "solution": [
+      {
+        "code": "def make_out_word(out, word):",
+        "note": "A 4-character string and a word."
+      },
+      {
+        "code": "    return out[:2] + word + out[2:]",
+        "note": "The first 2 characters of `out`, the word, then the rest of `out` (positions 2 and 3)."
+      }
+    ]
+  },
+  "extra_end": {
+    "tests_added": [
+      {
+        "call": "extra_end('Candy')",
+        "expected": "'dydydy'"
+      },
+      {
+        "call": "extra_end('Code')",
+        "expected": "'dedede'"
+      },
+      {
+        "call": "extra_end('xy')",
+        "expected": "'xyxyxy'"
+      },
+      {
+        "call": "extra_end('Hello there')",
+        "expected": "'rerere'"
+      }
+    ],
+    "explain": "You get a string `str` with at least 2 characters. Take its last 2 characters; the answer is those 2 characters written 3 times, one after the other.\n\n**Worked example:** `extra_end('Hello')`: the last 2 characters are 'lo', and three copies give `'lololo'`.",
+    "functions": [
+      {
+        "name": "negative positions",
+        "text": "count from the end of a string: -1 is the last character. A slice like `[-3:]` gives the last 3 characters.",
+        "example": "file = \"notes.txt\"\nprint(file[-1])     # t\nprint(file[-3:])    # txt"
+      },
+      {
+        "name": "* with strings",
+        "text": "repeats a string a number of times.",
+        "example": "print(\"na\" * 4)    # nananana"
+      }
+    ],
+    "approach": [
+      "Get the last 2 characters with `str[-2:]`.",
+      "Repeat them 3 times with `* 3` and return the result."
+    ],
+    "solution": [
+      {
+        "code": "def extra_end(str):",
+        "note": "The function gets a string of at least 2 characters."
+      },
+      {
+        "code": "    end = str[-2:]",
+        "note": "The last 2 characters (negative positions count from the end)."
+      },
+      {
+        "code": "    return end * 3",
+        "note": "Three copies, one after the other."
+      }
+    ]
+  },
+  "first_two": {
+    "tests_added": [
+      {
+        "call": "first_two('a')",
+        "expected": "'a'"
+      },
+      {
+        "call": "first_two('')",
+        "expected": "''"
+      },
+      {
+        "call": "first_two('Kitten')",
+        "expected": "'Ki'"
+      },
+      {
+        "call": "first_two('hi')",
+        "expected": "'hi'"
+      },
+      {
+        "call": "first_two('hiya')",
+        "expected": "'hi'"
+      }
+    ],
+    "explain": "You get a string `str`. The answer is its first 2 characters. If the string has fewer than 2 characters, the answer is the whole string, whatever is there (1 character, or nothing at all).\n\n**Worked example:** `first_two('Hello')` gives `'He'`. With `first_two('X')` there's only one character, so the answer is `'X'`.",
+    "functions": [
+      {
+        "name": "slicing  [:end]",
+        "text": "takes the beginning of a string, up to (not including) position `end`. If the string is shorter than that, you get the whole string: no error.",
+        "example": "fruit = \"banana\"\nprint(fruit[:3])    # ban\nprint(\"ok\"[:3])     # ok"
+      }
+    ],
+    "approach": [
+      "Take the first 2 characters with `str[:2]`.",
+      "There's no need for a special case: slicing a short (or empty) string just gives back what is there."
+    ],
+    "solution": [
+      {
+        "code": "def first_two(str):",
+        "note": "The function gets a string."
+      },
+      {
+        "code": "    return str[:2]",
+        "note": "Up to (not including) position 2: the first 2 characters. Shorter strings come back whole, without an error."
+      }
+    ]
+  },
+  "first_half": {
+    "tests_added": [
+      {
+        "call": "first_half('ab')",
+        "expected": "'a'"
+      },
+      {
+        "call": "first_half('')",
+        "expected": "''"
+      },
+      {
+        "call": "first_half('0123456789')",
+        "expected": "'01234'"
+      },
+      {
+        "call": "first_half('kitten')",
+        "expected": "'kit'"
+      }
+    ],
+    "explain": "You get a string `str` whose length is always an even number (2, 4, 6, ...). Cut it into two halves of the same length; the answer is the first half.\n\n**Worked example:** `first_half('WooHoo')`: the string has 6 characters, so each half has 3. The first half is `'Woo'`.",
+    "functions": [
+      {
+        "name": "len()",
+        "text": "gives the number of characters in a string.",
+        "example": "print(len(\"tomato\"))    # 6"
+      },
+      {
+        "name": "//",
+        "text": "divides and gives a whole number (no decimals). Positions in a string must be whole numbers.",
+        "example": "print(9 // 2)    # 4\nprint(9 / 2)     # 4.5"
+      },
+      {
+        "name": "slicing  [:end]",
+        "text": "takes the beginning of a string, up to (not including) position `end`.",
+        "example": "band = \"Beatles\"\nprint(band[:4])    # Beat"
+      }
+    ],
+    "approach": [
+      "Find the length of the string with `len(str)`.",
+      "Half of it is `len(str) // 2`. Use `//` (not `/`), because a position must be a whole number.",
+      "Return the beginning of the string up to that position: `str[:half]`."
+    ],
+    "solution": [
+      {
+        "code": "def first_half(str):",
+        "note": "The function gets a string of even length."
+      },
+      {
+        "code": "    half = len(str) // 2",
+        "note": "Half the length, as a whole number. (`/` would give a decimal like 3.0, which can't be used as a position.)"
+      },
+      {
+        "code": "    return str[:half]",
+        "note": "Everything before position `half`: the first half."
+      }
+    ]
+  },
+  "without_end": {
+    "tests_added": [
+      {
+        "call": "without_end('ab')",
+        "expected": "''"
+      },
+      {
+        "call": "without_end('abc')",
+        "expected": "'b'"
+      },
+      {
+        "call": "without_end('Chocolate!')",
+        "expected": "'hocolate'"
+      },
+      {
+        "call": "without_end('xyz')",
+        "expected": "'y'"
+      }
+    ],
+    "explain": "You get a string `str` with at least 2 characters. The answer is the same string without its first character and without its last character.\n\nIf the string has exactly 2 characters, nothing is left, so the answer is the empty string ''.\n\n**Worked example:** `without_end('Hello')`: remove 'H' at the start and 'o' at the end, and `'ell'` is left.",
+    "functions": [
+      {
+        "name": "slicing  [start:end]",
+        "text": "takes a piece of a string from `start` up to (not including) `end`. Negative positions count from the end: -1 is the last character.",
+        "example": "word = \"umbrella\"\nprint(word[2:5])     # bre\nprint(word[3:-1])    # rell"
+      }
+    ],
+    "approach": [
+      "Start the slice at position 1, which skips the first character.",
+      "End the slice at -1, which stops just before the last character.",
+      "Return `str[1:-1]`."
+    ],
+    "solution": [
+      {
+        "code": "def without_end(str):",
+        "note": "The function gets a string of at least 2 characters."
+      },
+      {
+        "code": "    return str[1:-1]",
+        "note": "From position 1 (skipping the first character) up to, but not including, the last character (-1)."
+      }
+    ]
+  },
+  "combo_string": {
+    "tests_added": [
+      {
+        "call": "combo_string('b', 'aaa')",
+        "expected": "'baaab'"
+      },
+      {
+        "call": "combo_string('aaa', '')",
+        "expected": "'aaa'"
+      },
+      {
+        "call": "combo_string('', 'bb')",
+        "expected": "'bb'"
+      },
+      {
+        "call": "combo_string('aaa', '1234')",
+        "expected": "'aaa1234aaa'"
+      },
+      {
+        "call": "combo_string('bb', 'a')",
+        "expected": "'abba'"
+      }
+    ],
+    "explain": "You get two strings, `a` and `b`, which never have the same length. One of them is shorter, the other longer. The answer is: the shorter string, then the longer one, then the shorter one again.\n\nEither of them can be the shorter one, and the shorter one may even be empty.\n\n**Worked example:** `combo_string('Hello', 'hi')`: 'hi' is the shorter, so the answer is 'hi' + 'Hello' + 'hi', which is `'hiHellohi'`.",
+    "functions": [
+      {
+        "name": "len()",
+        "text": "gives the number of characters in a string.",
+        "example": "print(len(\"cat\"))      # 3\nprint(len(\"horse\"))    # 5"
+      },
+      {
+        "name": "<",
+        "text": "compares two numbers: is the left one smaller?",
+        "example": "print(3 < 5)    # True"
+      },
+      {
+        "name": "if / else",
+        "text": "runs one block of code when a condition is `True`, and the other block when it is `False`.",
+        "example": "guests = 12\nif guests < 10:\n    print(\"small table\")\nelse:\n    print(\"big table\")"
+      },
+      {
+        "name": "+ with strings",
+        "text": "joins strings into a new one.",
+        "example": "print(\"[\" + \"note\" + \"]\")    # [note]"
+      }
+    ],
+    "approach": [
+      "Compare the lengths: `len(a) < len(b)` tells you whether `a` is the shorter one.",
+      "If it is, return `a + b + a`.",
+      "Otherwise `b` is the shorter one, so return `b + a + b`."
+    ],
+    "solution": [
+      {
+        "code": "def combo_string(a, b):",
+        "note": "Two strings of different lengths."
+      },
+      {
+        "code": "    if len(a) < len(b):",
+        "note": "Is `a` the shorter one?"
+      },
+      {
+        "code": "        return a + b + a",
+        "note": "Yes: short + long + short."
+      },
+      {
+        "code": "    else:",
+        "note": "Otherwise `b` is the shorter one."
+      },
+      {
+        "code": "        return b + a + b",
+        "note": "Again short + long + short."
+      }
+    ]
+  },
+  "non_start": {
+    "tests_added": [
+      {
+        "call": "non_start('a', 'b')",
+        "expected": "''"
+      },
+      {
+        "call": "non_start('ab', 'cd')",
+        "expected": "'bd'"
+      },
+      {
+        "call": "non_start('code', 'x')",
+        "expected": "'ode'"
+      },
+      {
+        "call": "non_start('x', 'ac')",
+        "expected": "'c'"
+      }
+    ],
+    "explain": "You get two strings, `a` and `b`, each with at least 1 character. Remove the first character from each of them, then put what is left of `a` and what is left of `b` together, `a` first.\n\n**Worked example:** `non_start('Hello', 'There')`: 'Hello' without its first character is 'ello', and 'There' without its first character is 'here'. Together: `'ellohere'`.",
+    "functions": [
+      {
+        "name": "slicing  [start:]",
+        "text": "takes everything from position `start` to the end of the string.",
+        "example": "code = \"#ff8800\"\nprint(code[1:])    # ff8800"
+      },
+      {
+        "name": "+ with strings",
+        "text": "joins strings into a new one.",
+        "example": "print(\"foot\" + \"ball\")    # football"
+      }
+    ],
+    "approach": [
+      "`a[1:]` is `a` without its first character.",
+      "`b[1:]` is `b` without its first character.",
+      "Join them with `+` and return the result."
+    ],
+    "solution": [
+      {
+        "code": "def non_start(a, b):",
+        "note": "Two strings, each at least 1 character long."
+      },
+      {
+        "code": "    return a[1:] + b[1:]",
+        "note": "Each string from position 1 on (skipping its first character), joined together."
+      }
+    ]
+  },
+  "left2": {
+    "tests_added": [
+      {
+        "call": "left2('code')",
+        "expected": "'deco'"
+      },
+      {
+        "call": "left2('cat')",
+        "expected": "'tca'"
+      },
+      {
+        "call": "left2('12345')",
+        "expected": "'34512'"
+      },
+      {
+        "call": "left2('Chocolate')",
+        "expected": "'ocolateCh'"
+      },
+      {
+        "call": "left2('bricks')",
+        "expected": "'icksbr'"
+      }
+    ],
+    "explain": "You get a string `str` with at least 2 characters. The answer takes the first 2 characters off the front and puts them at the end, keeping their order.\n\nIf the string has exactly 2 characters, moving them changes nothing.\n\n**Worked example:** `left2('Hello')`: the first 2 characters are 'He'. Move them to the end of 'llo' and you get `'lloHe'`.",
+    "functions": [
+      {
+        "name": "slicing  [:end]  and  [start:]",
+        "text": "`[:end]` takes the beginning up to (not including) `end`; `[start:]` takes everything from `start` to the end.",
+        "example": "time = \"0930\"\nprint(time[:2])    # 09\nprint(time[2:])    # 30"
+      },
+      {
+        "name": "+ with strings",
+        "text": "joins strings into a new one; the order matters.",
+        "example": "print(\"ball\" + \"foot\")    # ballfoot"
+      }
+    ],
+    "approach": [
+      "Split the string into the first 2 characters, `str[:2]`, and the rest, `str[2:]`.",
+      "Put them back together the other way round: the rest first, then the first 2.",
+      "Return `str[2:] + str[:2]`."
+    ],
+    "solution": [
+      {
+        "code": "def left2(str):",
+        "note": "The function gets a string of at least 2 characters."
+      },
+      {
+        "code": "    return str[2:] + str[:2]",
+        "note": "Everything from position 2 on, followed by the first 2 characters."
+      }
+    ]
+  }
+}
