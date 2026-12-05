@@ -1,0 +1,628 @@
+{
+  "first_last6": {
+    "tests_added": [
+      {
+        "call": "first_last6([6])",
+        "expected": "True"
+      },
+      {
+        "call": "first_last6([5])",
+        "expected": "False"
+      },
+      {
+        "call": "first_last6([3, 2, 1])",
+        "expected": "False"
+      },
+      {
+        "call": "first_last6([3, 6, 1])",
+        "expected": "False"
+      },
+      {
+        "call": "first_last6([3, 6])",
+        "expected": "True"
+      },
+      {
+        "call": "first_last6([1, 6, 6, 1])",
+        "expected": "False"
+      }
+    ],
+    "explain": "You get a list of whole numbers, `nums`, with at least one number in it. The answer is `True` if the first number is 6, or the last number is 6 (or both). A 6 somewhere in the middle doesn't matter.\n\nIf the list has only one number, that number is both the first and the last.\n\n**Worked example:** `first_last6([1, 2, 6])`: the last number is 6, so the answer is `True`. In `first_last6([13, 6, 1, 2, 3])` the 6 is in the middle, so the answer is `False`.",
+    "functions": [
+      {
+        "name": "list[0]  and  list[-1]",
+        "text": "`[0]` is the first item of a list, `[-1]` is the last one.",
+        "example": "queue = [\"Ann\", \"Bo\", \"Cy\"]\nprint(queue[0])     # Ann\nprint(queue[-1])    # Cy"
+      },
+      {
+        "name": "==  and  or",
+        "text": "`==` checks if two values are equal; `or` is `True` if at least one side is `True`.",
+        "example": "x = 4\nprint(x == 3 or x == 4)    # True"
+      },
+      {
+        "name": "return a condition",
+        "text": "a condition is already `True` or `False`, so a function can return it directly.",
+        "example": "def is_zero(n):\n    return n == 0"
+      }
+    ],
+    "approach": [
+      "The first number is `nums[0]` and the last is `nums[-1]`.",
+      "Check each one against 6: `nums[0] == 6` and `nums[-1] == 6`.",
+      "Either is enough, so join them with `or` and return the result."
+    ],
+    "solution": [
+      {
+        "code": "def first_last6(nums):",
+        "note": "The function gets a list with at least one number."
+      },
+      {
+        "code": "    return nums[0] == 6 or nums[-1] == 6",
+        "note": "First number is 6, or last number is 6. The whole condition is already `True` or `False`, so we return it directly."
+      }
+    ]
+  },
+  "same_first_last": {
+    "tests_added": [
+      {
+        "call": "same_first_last([])",
+        "expected": "False"
+      },
+      {
+        "call": "same_first_last([7])",
+        "expected": "True"
+      },
+      {
+        "call": "same_first_last([7, 7])",
+        "expected": "True"
+      },
+      {
+        "call": "same_first_last([7, 6])",
+        "expected": "False"
+      },
+      {
+        "call": "same_first_last([1, 2, 3, 4, 5, 1])",
+        "expected": "True"
+      }
+    ],
+    "explain": "You get a list of whole numbers, `nums`. The answer is `True` when two things are both true: the list is not empty, and its first number is equal to its last number.\n\nAn empty list has no first or last number, so the answer is `False`. A list with one number is `True`: that number is both the first and the last.\n\n**Worked example:** `same_first_last([1, 2, 3, 1])`: first 1, last 1, so the answer is `True`. `same_first_last([1, 2, 3])`: first 1, last 3, so the answer is `False`.",
+    "functions": [
+      {
+        "name": "len()",
+        "text": "gives the number of items in a list.",
+        "example": "print(len([4, 8, 15]))    # 3\nprint(len([]))           # 0"
+      },
+      {
+        "name": "list[0]  and  list[-1]",
+        "text": "the first and the last item. On an empty list they cause an error, because there is nothing to get.",
+        "example": "colors = [\"red\", \"green\"]\nprint(colors[0], colors[-1])    # red green"
+      },
+      {
+        "name": "if ... return early",
+        "text": "handle a special case at the start of the function: `return` ends the function right there.",
+        "example": "def first_letter(word):\n    if word == \"\":\n        return \"?\"\n    return word[0]"
+      }
+    ],
+    "approach": [
+      "Deal with the empty list first: if `len(nums) == 0`, return `False`. (Otherwise `nums[0]` would cause an error.)",
+      "For any other list, compare the first and last numbers: `nums[0] == nums[-1]`, and return that."
+    ],
+    "solution": [
+      {
+        "code": "def same_first_last(nums):",
+        "note": "The function gets a list of integers (it may be empty)."
+      },
+      {
+        "code": "    if len(nums) == 0:",
+        "note": "Empty list?"
+      },
+      {
+        "code": "        return False",
+        "note": "No first or last element: the answer is `False`."
+      },
+      {
+        "code": "    return nums[0] == nums[-1]",
+        "note": "Otherwise: `True` if the first and last numbers are equal."
+      }
+    ]
+  },
+  "make_pi": {
+    "tests_added": [],
+    "explain": "This function gets no input at all: the brackets after its name are empty. It must always give back the same thing: a list with three whole numbers, the first three digits of pi (3.14...), which are 3, 1 and 4, in that order.\n\nCodingBat writes it as {3, 1, 4}, the way some other languages write lists. In Python a list is written with square brackets.\n\n**Worked example:** `make_pi()` gives a list whose items are 3, then 1, then 4.",
+    "functions": [
+      {
+        "name": "a list  [ ]",
+        "text": "a list is written with square brackets, items separated by commas.",
+        "example": "dice = [1, 2, 3, 4, 5, 6]\nprint(dice)    # [1, 2, 3, 4, 5, 6]"
+      },
+      {
+        "name": "return",
+        "text": "sends a value back from the function. A function with no input can still return something.",
+        "example": "def lucky_numbers():\n    return [7, 13]\n\nprint(lucky_numbers())    # [7, 13]"
+      }
+    ],
+    "approach": [
+      "There is nothing to calculate: write the list with the three digits directly.",
+      "Return it: `return [3, 1, 4]`."
+    ],
+    "solution": [
+      {
+        "code": "def make_pi():",
+        "note": "No parameters: the brackets are empty."
+      },
+      {
+        "code": "    return [3, 1, 4]",
+        "note": "A list with the first three digits of pi, written with square brackets."
+      }
+    ]
+  },
+  "common_end": {
+    "tests_added": [
+      {
+        "call": "common_end([1, 2, 3], [2])",
+        "expected": "False"
+      },
+      {
+        "call": "common_end([1, 2, 3], [3])",
+        "expected": "True"
+      },
+      {
+        "call": "common_end([1], [1])",
+        "expected": "True"
+      },
+      {
+        "call": "common_end([1], [2])",
+        "expected": "False"
+      },
+      {
+        "call": "common_end([4, 5], [5, 4])",
+        "expected": "False"
+      },
+      {
+        "call": "common_end([7, 3, 2], [7, 1])",
+        "expected": "True"
+      }
+    ],
+    "explain": "You get two lists of whole numbers, `a` and `b`, each with at least one number. The answer is `True` if they start with the same number, or end with the same number (or both). Otherwise it is `False`.\n\nThe lists can have different lengths.\n\n**Worked example:** `common_end([1, 2, 3], [7, 3])`: they start differently (1 and 7) but both end with 3, so the answer is `True`. `common_end([1, 2, 3], [7, 3, 2])`: the starts are 1 and 7, the ends are 3 and 2, so the answer is `False`.",
+    "functions": [
+      {
+        "name": "list[0]  and  list[-1]",
+        "text": "the first and the last item of a list.",
+        "example": "week = [\"Mon\", \"Tue\", \"Sun\"]\nprint(week[0], week[-1])    # Mon Sun"
+      },
+      {
+        "name": "==  and  or",
+        "text": "`==` checks if two values are equal; `or` is `True` if at least one side is `True`.",
+        "example": "x = [5, 9]\ny = [5, 2]\nprint(x[1] == y[1] or x[0] == y[0])    # True"
+      },
+      {
+        "name": "return a condition",
+        "text": "a condition is already `True` or `False`, so a function can return it directly.",
+        "example": "def both_even(m, n):\n    return m % 2 == 0 and n % 2 == 0"
+      }
+    ],
+    "approach": [
+      "Compare the first numbers: `a[0] == b[0]`.",
+      "Compare the last numbers: `a[-1] == b[-1]`.",
+      "Either is enough: join them with `or` and return the result."
+    ],
+    "solution": [
+      {
+        "code": "def common_end(a, b):",
+        "note": "Two lists, each with at least one number."
+      },
+      {
+        "code": "    return a[0] == b[0] or a[-1] == b[-1]",
+        "note": "Same first number, or same last number. `[-1]` works for any length of list."
+      }
+    ]
+  },
+  "sum3": {
+    "tests_added": [
+      {
+        "call": "sum3([2, 1, 1])",
+        "expected": "4"
+      },
+      {
+        "call": "sum3([0, 0, 0])",
+        "expected": "0"
+      },
+      {
+        "call": "sum3([-1, 5, 2])",
+        "expected": "6"
+      },
+      {
+        "call": "sum3([1, 2, -3])",
+        "expected": "0"
+      }
+    ],
+    "explain": "You get a list `nums` that always holds exactly 3 whole numbers. The answer is the total you get by adding the three numbers together.\n\n**Worked example:** `sum3([5, 11, 2])`: 5 plus 11 plus 2 is 18, so the answer is `18`.",
+    "functions": [
+      {
+        "name": "list[position]",
+        "text": "gets one item of a list. Positions start at 0.",
+        "example": "ages = [30, 25, 41]\nprint(ages[1])    # 25"
+      },
+      {
+        "name": "+",
+        "text": "adds numbers.",
+        "example": "print(30 + 25 + 41)    # 96"
+      },
+      {
+        "name": "sum()",
+        "text": "adds up all the numbers in a list.",
+        "example": "print(sum([10, 20, 5]))    # 35"
+      }
+    ],
+    "approach": [
+      "The three numbers are `nums[0]`, `nums[1]` and `nums[2]`.",
+      "Add them with `+` and return the result.",
+      "Shortcut: `sum(nums)` adds all the items of a list."
+    ],
+    "solution": [
+      {
+        "code": "def sum3(nums):",
+        "note": "The function gets a list of exactly 3 integers."
+      },
+      {
+        "code": "    return nums[0] + nums[1] + nums[2]",
+        "note": "Add the items at positions 0, 1 and 2. (Shorter version: `return sum(nums)`.)"
+      }
+    ]
+  },
+  "rotate_left3": {
+    "tests_added": [
+      {
+        "call": "rotate_left3([0, 1, 2])",
+        "expected": "[1, 2, 0]"
+      },
+      {
+        "call": "rotate_left3([3, 3, 3])",
+        "expected": "[3, 3, 3]"
+      },
+      {
+        "call": "rotate_left3([-1, 9, 4])",
+        "expected": "[9, 4, -1]"
+      }
+    ],
+    "explain": "You get a list `nums` with exactly 3 whole numbers. The answer is a new list where every number has moved one place to the left, and the first number, which falls off the front, goes to the end.\n\n**Worked example:** `rotate_left3([1, 2, 3])`: 2 moves to the front, then 3, and the 1 goes to the end. The answer is `[2, 3, 1]`.",
+    "functions": [
+      {
+        "name": "list[position]",
+        "text": "gets one item of a list. Positions start at 0.",
+        "example": "team = [\"Ana\", \"Ben\", \"Cai\"]\nprint(team[2])    # Cai"
+      },
+      {
+        "name": "building a new list",
+        "text": "you can make a new list from any values, written between square brackets.",
+        "example": "x = [10, 20, 30]\nnew = [x[0], x[0]]\nprint(new)    # [10, 10]"
+      }
+    ],
+    "approach": [
+      "The numbers are `nums[0]`, `nums[1]` and `nums[2]`.",
+      "In the answer, the order is: the second, then the third, then the first.",
+      "Build that new list with square brackets and return it."
+    ],
+    "solution": [
+      {
+        "code": "def rotate_left3(nums):",
+        "note": "The function gets a list of exactly 3 integers."
+      },
+      {
+        "code": "    return [nums[1], nums[2], nums[0]]",
+        "note": "A new list: the 2nd item, the 3rd item, then the 1st item at the end."
+      }
+    ]
+  },
+  "reverse3": {
+    "tests_added": [
+      {
+        "call": "reverse3([2, 1, 0])",
+        "expected": "[0, 1, 2]"
+      },
+      {
+        "call": "reverse3([1, 2, 2])",
+        "expected": "[2, 2, 1]"
+      },
+      {
+        "call": "reverse3([-3, 0, 3])",
+        "expected": "[3, 0, -3]"
+      }
+    ],
+    "explain": "You get a list `nums` with exactly 3 whole numbers. The answer is a new list with the same numbers in the opposite order: the last one first, and the first one last.\n\n**Worked example:** `reverse3([5, 11, 9])`: backwards, the numbers are 9, 11, 5. The answer is `[9, 11, 5]`.",
+    "functions": [
+      {
+        "name": "list[position]",
+        "text": "gets one item of a list. Positions start at 0.",
+        "example": "steps = [\"wake\", \"eat\", \"go\"]\nprint(steps[1])    # eat"
+      },
+      {
+        "name": "building a new list",
+        "text": "you can make a new list from any values, written between square brackets.",
+        "example": "p = [4, 5, 6]\nprint([p[1], p[1], p[0]])    # [5, 5, 4]"
+      },
+      {
+        "name": "slicing  [::-1]",
+        "text": "gives a reversed copy of a list or a string.",
+        "example": "print([\"a\", \"b\", \"c\", \"d\"][::-1])    # ['d', 'c', 'b', 'a']"
+      }
+    ],
+    "approach": [
+      "The numbers are `nums[0]`, `nums[1]` and `nums[2]`.",
+      "Build a new list with them in the opposite order: position 2, then 1, then 0.",
+      "Return it. (Shortcut: `nums[::-1]` reverses a list of any length.)"
+    ],
+    "solution": [
+      {
+        "code": "def reverse3(nums):",
+        "note": "The function gets a list of exactly 3 integers."
+      },
+      {
+        "code": "    return [nums[2], nums[1], nums[0]]",
+        "note": "A new list: last item, middle item, first item. (Shorter version: `return nums[::-1]`.)"
+      }
+    ]
+  },
+  "max_end3": {
+    "tests_added": [
+      {
+        "call": "max_end3([11, 3, 3])",
+        "expected": "[11, 11, 11]"
+      },
+      {
+        "call": "max_end3([3, 11, 11])",
+        "expected": "[11, 11, 11]"
+      },
+      {
+        "call": "max_end3([2, 2, 2])",
+        "expected": "[2, 2, 2]"
+      },
+      {
+        "call": "max_end3([2, 11, 2])",
+        "expected": "[2, 2, 2]"
+      },
+      {
+        "call": "max_end3([0, 0, 1])",
+        "expected": "[1, 1, 1]"
+      },
+      {
+        "call": "max_end3([-1, 9, -5])",
+        "expected": "[-1, -1, -1]"
+      }
+    ],
+    "explain": "You get a list `nums` with exactly 3 whole numbers. Look only at the first and the last number, and pick the bigger of the two. The answer is a list of 3 numbers, all equal to that bigger number.\n\nThe middle number is not part of the choice, even if it is the biggest of all.\n\n**Worked example:** `max_end3([2, 11, 3])`: the first is 2 and the last is 3, so the bigger one is 3 (the 11 in the middle is ignored). The answer is `[3, 3, 3]`.",
+    "functions": [
+      {
+        "name": "max()",
+        "text": "gives the biggest of the values you pass to it.",
+        "example": "print(max(4, 9))    # 9"
+      },
+      {
+        "name": "list[0]  and  list[-1]",
+        "text": "the first and the last item of a list.",
+        "example": "heights = [160, 172, 181]\nprint(heights[0], heights[-1])    # 160 181"
+      },
+      {
+        "name": "building a new list",
+        "text": "a new list can hold the same value several times.",
+        "example": "fill = 0\nprint([fill, fill, fill, fill])    # [0, 0, 0, 0]"
+      }
+    ],
+    "approach": [
+      "Pick the bigger of the first and last numbers with `max(nums[0], nums[-1])`, and save it, for example as `biggest`.",
+      "Return a new list with that number three times: `[biggest, biggest, biggest]`."
+    ],
+    "solution": [
+      {
+        "code": "def max_end3(nums):",
+        "note": "The function gets a list of exactly 3 integers."
+      },
+      {
+        "code": "    biggest = max(nums[0], nums[-1])",
+        "note": "The bigger of the first and the last number. The middle one is ignored."
+      },
+      {
+        "code": "    return [biggest, biggest, biggest]",
+        "note": "A list with that number in all 3 places."
+      }
+    ]
+  },
+  "sum2": {
+    "tests_added": [
+      {
+        "call": "sum2([])",
+        "expected": "0"
+      },
+      {
+        "call": "sum2([1])",
+        "expected": "1"
+      },
+      {
+        "call": "sum2([4])",
+        "expected": "4"
+      },
+      {
+        "call": "sum2([4, 5, 6])",
+        "expected": "9"
+      },
+      {
+        "call": "sum2([-1, 5])",
+        "expected": "4"
+      }
+    ],
+    "explain": "You get a list `nums` of whole numbers, which can have any length. The answer is the total of its first 2 numbers.\n\nIf the list is shorter than 2: with only one number, the answer is that number; with no numbers at all, the answer is 0.\n\n**Worked example:** `sum2([1, 2, 3])`: the first two are 1 and 2, which add up to `3`. With `sum2([4])` there is only one number, so the answer is `4`.",
+    "functions": [
+      {
+        "name": "slicing a list  [:end]",
+        "text": "takes the beginning of a list, up to (not including) `end`. A shorter list gives back all of itself; an empty list gives an empty list.",
+        "example": "marks = [8, 6, 9, 7]\nprint(marks[:3])    # [8, 6, 9]\nprint([5][:3])      # [5]"
+      },
+      {
+        "name": "sum()",
+        "text": "adds up all the numbers in a list. The sum of an empty list is 0.",
+        "example": "print(sum([2, 3]))    # 5\nprint(sum([]))        # 0"
+      }
+    ],
+    "approach": [
+      "Take the first 2 numbers with `nums[:2]`. For shorter lists, this gives whatever is there: one number, or an empty list.",
+      "Add them up with `sum()`. An empty list adds up to 0, which is exactly the answer needed.",
+      "So `sum(nums[:2])` covers every case, and you return it."
+    ],
+    "solution": [
+      {
+        "code": "def sum2(nums):",
+        "note": "The function gets a list of any length."
+      },
+      {
+        "code": "    return sum(nums[:2])",
+        "note": "`nums[:2]` is the first 2 numbers (or fewer, if the list is shorter). `sum()` adds them; for an empty list it gives 0."
+      }
+    ]
+  },
+  "middle_way": {
+    "tests_added": [
+      {
+        "call": "middle_way([1, 2, 3], [3, 1, 4])",
+        "expected": "[2, 1]"
+      },
+      {
+        "call": "middle_way([1, 1, 1], [2, 2, 2])",
+        "expected": "[1, 2]"
+      },
+      {
+        "call": "middle_way([0, -5, 0], [9, 9, 9])",
+        "expected": "[-5, 9]"
+      }
+    ],
+    "explain": "You get two lists, `a` and `b`, each with exactly 3 whole numbers. Each list has one number in the middle. The answer is a new list with 2 numbers: the middle number of `a`, then the middle number of `b`.\n\n**Worked example:** `middle_way([1, 2, 3], [4, 5, 6])`: the middle of the first list is 2 and the middle of the second is 5, so the answer is `[2, 5]`.",
+    "functions": [
+      {
+        "name": "list[position]",
+        "text": "gets one item of a list. Positions start at 0, so in a list of 3 the positions are 0, 1, 2.",
+        "example": "podium = [\"gold\", \"silver\", \"bronze\"]\nprint(podium[0])    # gold"
+      },
+      {
+        "name": "building a new list",
+        "text": "a new list can be made from items of other lists.",
+        "example": "x = [1, 2]\ny = [8, 9]\nprint([x[0], y[0]])    # [1, 8]"
+      }
+    ],
+    "approach": [
+      "In a list of 3, the middle item is at position 1.",
+      "So the middle of `a` is `a[1]` and the middle of `b` is `b[1]`.",
+      "Return them together in a new list: `[a[1], b[1]]`."
+    ],
+    "solution": [
+      {
+        "code": "def middle_way(a, b):",
+        "note": "Two lists, each with exactly 3 integers."
+      },
+      {
+        "code": "    return [a[1], b[1]]",
+        "note": "Position 1 is the middle of a 3-item list. A new list with the middle of `a`, then the middle of `b`."
+      }
+    ]
+  },
+  "make_ends": {
+    "tests_added": [
+      {
+        "call": "make_ends([7])",
+        "expected": "[7, 7]"
+      },
+      {
+        "call": "make_ends([5, 2])",
+        "expected": "[5, 2]"
+      },
+      {
+        "call": "make_ends([1, 2, 3, 4, 5, 6])",
+        "expected": "[1, 6]"
+      }
+    ],
+    "explain": "You get a list `nums` with at least one whole number. The answer is a new list with exactly 2 numbers: the first number of `nums`, then the last number of `nums`.\n\nIf `nums` has only one number, it is both the first and the last, so it appears twice in the answer.\n\n**Worked example:** `make_ends([7, 4, 6, 2])`: the first is 7 and the last is 2, so the answer is `[7, 2]`.",
+    "functions": [
+      {
+        "name": "list[0]  and  list[-1]",
+        "text": "the first and the last item of a list. In a list with one item, both are that same item.",
+        "example": "route = [\"Home\", \"Park\", \"School\"]\nprint(route[0], route[-1])    # Home School\nprint([9][0], [9][-1])        # 9 9"
+      },
+      {
+        "name": "building a new list",
+        "text": "you can make a new list from any values, written between square brackets.",
+        "example": "a = 3\nb = 8\nprint([b, a])    # [8, 3]"
+      }
+    ],
+    "approach": [
+      "The first number is `nums[0]` and the last is `nums[-1]`.",
+      "Put them in a new list in that order and return it: `[nums[0], nums[-1]]`."
+    ],
+    "solution": [
+      {
+        "code": "def make_ends(nums):",
+        "note": "A list with at least one integer."
+      },
+      {
+        "code": "    return [nums[0], nums[-1]]",
+        "note": "A new list: the first item, then the last item. With one item, it appears twice."
+      }
+    ]
+  },
+  "has23": {
+    "tests_added": [
+      {
+        "call": "has23([2, 2])",
+        "expected": "True"
+      },
+      {
+        "call": "has23([3, 2])",
+        "expected": "True"
+      },
+      {
+        "call": "has23([3, 3])",
+        "expected": "True"
+      },
+      {
+        "call": "has23([4, 4])",
+        "expected": "False"
+      },
+      {
+        "call": "has23([9, 3])",
+        "expected": "True"
+      },
+      {
+        "call": "has23([1, 1])",
+        "expected": "False"
+      }
+    ],
+    "explain": "You get a list `nums` with exactly 2 whole numbers. The answer is `True` if at least one of them is a 2 or a 3. If neither number is 2 or 3, the answer is `False`.\n\n**Worked example:** `has23([4, 3])`: the second number is 3, so the answer is `True`. In `has23([4, 5])` there is no 2 and no 3, so the answer is `False`.",
+    "functions": [
+      {
+        "name": "in",
+        "text": "checks whether a value is somewhere in a list. The result is `True` or `False`.",
+        "example": "fruits = [\"apple\", \"pear\"]\nprint(\"pear\" in fruits)    # True\nprint(\"kiwi\" in fruits)    # False"
+      },
+      {
+        "name": "or",
+        "text": "joins two conditions; `True` if at least one is `True`.",
+        "example": "print(5 > 9 or 5 > 1)    # True"
+      },
+      {
+        "name": "return a condition",
+        "text": "a condition is already `True` or `False`, so a function can return it directly.",
+        "example": "def is_vowel(letter):\n    return letter in [\"a\", \"e\", \"i\", \"o\", \"u\"]"
+      }
+    ],
+    "approach": [
+      "`2 in nums` is `True` if there is a 2 anywhere in the list.",
+      "`3 in nums` does the same for 3.",
+      "Either one is enough: return `2 in nums or 3 in nums`."
+    ],
+    "solution": [
+      {
+        "code": "def has23(nums):",
+        "note": "A list of exactly 2 integers."
+      },
+      {
+        "code": "    return 2 in nums or 3 in nums",
+        "note": "`in` checks whether the value is in the list. One of the two being there is enough, so `or`."
+      }
+    ]
+  }
+}
