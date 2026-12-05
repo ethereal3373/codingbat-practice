@@ -10,10 +10,11 @@ What it serves:
   /static/...            the page's CSS and JavaScript
   /api/exercises         the exercises, tests, non-spoiler help, and your progress
   /api/spoiler           the solution approach or the solution (only when you ask)
-  /api/run               runs your code against the tests (and remembers solved exercises)
+  /api/run               runs your code against the tests, and scores the first full pass
 
 Your code is not saved: every exercise starts fresh from the empty function.
-Only the list of solved exercises is kept, in data/progress.json.
+Only the solved exercises and your best scores are kept, in data/progress.json.
+The scoring rules are in scoring.py.
 """
 
 import json
@@ -25,6 +26,8 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
+
+import scoring   # the scoring rules (scoring.py)
 
 HOST = "127.0.0.1"          # only reachable from this computer
 PORT = int(os.environ.get("PORT", 8765))    # PORT=... lets a test copy run beside the real one
@@ -100,17 +103,23 @@ def public_view(exercise):
 
 
 def load_progress():
-    """Your progress: the names of the exercises you have solved."""
+    """
+    Your progress: the exercises you have solved, and your best score for each.
+    (Exercises solved before scores existed are in "solved" without a score.)
+    """
+    saved = {}
     if PROGRESS_FILE.exists():
         saved = json.loads(PROGRESS_FILE.read_text(encoding="utf-8"))
-        return {"solved": saved.get("solved", [])}
-    return {"solved": []}
+    return {"solved": saved.get("solved", []),
+            "scores": saved.get("scores", {}),
+            "pass_score": scoring.PASS_SCORE}
 
 
 def save_progress(progress):
     # Write to a temporary file first, then replace: the file is never half-written.
     temporary = PROGRESS_FILE.with_suffix(".tmp")
-    temporary.write_text(json.dumps(progress, indent=2, ensure_ascii=False), encoding="utf-8")
+    to_save = {"solved": progress["solved"], "scores": progress["scores"]}
+    temporary.write_text(json.dumps(to_save, indent=2, ensure_ascii=False), encoding="utf-8")
     temporary.replace(PROGRESS_FILE)
 
 
@@ -240,13 +249,25 @@ class Handler(BaseHTTPRequestHandler):
             outcome = run_code(exercise["name"], code, exercise["tests"])
             all_passed = (outcome["error"] is None and
                           all(r is not None and r["passed"] for r in outcome["results"]))
+            # The page sends "attempt" (time, mistakes, spoilers used) until the
+            # exercise is solved once in this visit; the first full pass is scored.
+            attempt = data.get("attempt")
+            outcome["score"] = None
             with progress_lock:
                 progress = load_progress()
-                if all_passed and exercise["name"] not in progress["solved"]:
-                    progress["solved"].append(exercise["name"])
+                name = exercise["name"]
+                if all_passed:
+                    if name not in progress["solved"]:
+                        progress["solved"].append(name)
+                    if attempt is not None:
+                        outcome["score"] = scoring.compute_score(
+                            exercise["section"], float(attempt.get("seconds", 0)),
+                            int(attempt.get("mistakes", 0)), bool(attempt.get("used_solution")))
+                        progress["scores"][name] = scoring.better(
+                            progress["scores"].get(name), outcome["score"])
                     save_progress(progress)
             outcome["all_passed"] = all_passed
-            outcome["solved"] = progress["solved"]
+            outcome["progress"] = progress
             return self.send_json(outcome)
 
         self.send_json({"error": "not found"}, 404)
