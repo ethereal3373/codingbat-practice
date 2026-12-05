@@ -17,6 +17,7 @@ Only the list of solved exercises is kept, in data/progress.json.
 """
 
 import json
+import os
 import subprocess
 import sys
 import threading
@@ -26,7 +27,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 HOST = "127.0.0.1"          # only reachable from this computer
-PORT = 8765
+PORT = int(os.environ.get("PORT", 8765))    # PORT=... lets a test copy run beside the real one
 TIME_LIMIT = 3              # seconds before we stop your code (infinite loops)
 
 HERE = Path(__file__).parent
