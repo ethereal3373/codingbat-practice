@@ -1,0 +1,570 @@
+{
+  "count_evens": {
+    "tests_added": [
+      {
+        "call": "count_evens([2, 11, 9, 0])",
+        "expected": "2"
+      },
+      {
+        "call": "count_evens([2])",
+        "expected": "1"
+      },
+      {
+        "call": "count_evens([11, 9, 0, 1])",
+        "expected": "1"
+      },
+      {
+        "call": "count_evens([])",
+        "expected": "0"
+      },
+      {
+        "call": "count_evens([1])",
+        "expected": "0"
+      },
+      {
+        "call": "count_evens([-2, -1])",
+        "expected": "1"
+      }
+    ],
+    "explain": "You get a list of whole numbers, `nums`. The answer is how many of them are even. Even numbers are the ones that can be split into two equal whole halves: 0, 2, 4, 6, ... (and also negative ones like -2, -4).\n\n0 is even. An empty list has no even numbers, so the answer is 0.\n\n**Worked example:** `count_evens([2, 1, 2, 3, 4])`: the even numbers are 2, 2 and 4, so the answer is `3`.",
+    "functions": [
+      {
+        "name": "%",
+        "text": "gives the remainder of a division. A whole number is even when `number % 2` is 0.",
+        "example": "print(10 % 2)    # 0  (even)\nprint(7 % 2)     # 1  (odd)\nprint(17 % 5)    # 2"
+      },
+      {
+        "name": "for ... in list",
+        "text": "goes through the items of a list one by one.",
+        "example": "for temp in [21, 19, 23]:\n    print(temp)"
+      },
+      {
+        "name": "a counter",
+        "text": "a number that starts at 0 and goes up by 1 each time something happens.",
+        "example": "points = 0\npoints = points + 1\nprint(points)    # 1"
+      }
+    ],
+    "approach": [
+      "Start a counter at 0.",
+      "Go through the numbers with `for num in nums:`.",
+      "A number is even when `num % 2 == 0`. When it is, add 1 to the counter.",
+      "After the loop, return the counter."
+    ],
+    "solution": [
+      {
+        "code": "def count_evens(nums):",
+        "note": "The function gets a list of integers."
+      },
+      {
+        "code": "    evens = 0",
+        "note": "No even numbers found yet."
+      },
+      {
+        "code": "    for num in nums:",
+        "note": "Take the numbers one by one."
+      },
+      {
+        "code": "        if num % 2 == 0:",
+        "note": "Remainder 0 when divided by 2: the number is even (this works for 0 and negative numbers too)."
+      },
+      {
+        "code": "            evens = evens + 1",
+        "note": "One more even number."
+      },
+      {
+        "code": "    return evens",
+        "note": "How many in total."
+      }
+    ]
+  },
+  "big_diff": {
+    "tests_added": [
+      {
+        "call": "big_diff([10, 0, 1, 11])",
+        "expected": "11"
+      },
+      {
+        "call": "big_diff([5, 1, 6, 1, 9, 9])",
+        "expected": "8"
+      },
+      {
+        "call": "big_diff([7, 6, 8, 5])",
+        "expected": "3"
+      },
+      {
+        "call": "big_diff([7, 7, 6, 8, 5, 5, 6])",
+        "expected": "3"
+      },
+      {
+        "call": "big_diff([5])",
+        "expected": "0"
+      },
+      {
+        "call": "big_diff([-3, 4])",
+        "expected": "7"
+      }
+    ],
+    "explain": "You get a list `nums` with at least one whole number. Find the largest number in the list and the smallest number in the list. The answer is the largest minus the smallest: how far apart they are.\n\nIf all the numbers are the same (or there is only one), the largest and the smallest are the same, so the answer is 0.\n\n**Worked example:** `big_diff([10, 3, 5, 6])`: the largest is 10 and the smallest is 3. 10 minus 3 is `7`.",
+    "functions": [
+      {
+        "name": "max()  and  min()",
+        "text": "give the biggest or the smallest of the values you pass to them. They also work on a whole list.",
+        "example": "print(max(4, 9))           # 9\nprint(min(4, 9))           # 4\nprint(max([3, 12, 7]))     # 12"
+      },
+      {
+        "name": "for ... in list",
+        "text": "goes through the items of a list one by one.",
+        "example": "for score in [55, 80, 62]:\n    print(score)"
+      },
+      {
+        "name": "updating a value in a loop",
+        "text": "you can keep a \"best so far\" value and update it as you go through a list.",
+        "example": "longest = \"\"\nfor word in [\"hi\", \"hello\", \"hey\"]:\n    if len(word) > len(longest):\n        longest = word\nprint(longest)    # hello"
+      },
+      {
+        "name": "-",
+        "text": "subtracts one number from another.",
+        "example": "print(30 - 12)    # 18"
+      }
+    ],
+    "approach": [
+      "Start with the first number as both the largest and the smallest so far: `largest = nums[0]` and `smallest = nums[0]`.",
+      "Go through every number with `for num in nums:`.",
+      "Update both: `largest = max(largest, num)` and `smallest = min(smallest, num)`.",
+      "After the loop, return `largest - smallest`.",
+      "Shortcut: `max(nums) - min(nums)` does the same in one line."
+    ],
+    "solution": [
+      {
+        "code": "def big_diff(nums):",
+        "note": "A list with at least one integer."
+      },
+      {
+        "code": "    largest = nums[0]",
+        "note": "The biggest number seen so far: we start with the first one."
+      },
+      {
+        "code": "    smallest = nums[0]",
+        "note": "The smallest number seen so far."
+      },
+      {
+        "code": "    for num in nums:",
+        "note": "Look at every number."
+      },
+      {
+        "code": "        largest = max(largest, num)",
+        "note": "Keep whichever is bigger: the old largest or this number."
+      },
+      {
+        "code": "        smallest = min(smallest, num)",
+        "note": "Keep whichever is smaller."
+      },
+      {
+        "code": "    return largest - smallest",
+        "note": "The distance between them. (Shorter version: `return max(nums) - min(nums)`.)"
+      }
+    ]
+  },
+  "centered_average": {
+    "tests_added": [
+      {
+        "call": "centered_average([5, 3, 4, 6, 2])",
+        "expected": "4"
+      },
+      {
+        "call": "centered_average([5, 3, 4, 0, 100])",
+        "expected": "4"
+      },
+      {
+        "call": "centered_average([100, 0, 5, 3, 4])",
+        "expected": "4"
+      },
+      {
+        "call": "centered_average([4, 0, 100])",
+        "expected": "4"
+      },
+      {
+        "call": "centered_average([0, 2, 3, 4, 100])",
+        "expected": "3"
+      },
+      {
+        "call": "centered_average([1, 1, 100])",
+        "expected": "1"
+      },
+      {
+        "call": "centered_average([7, 7, 7])",
+        "expected": "7"
+      },
+      {
+        "call": "centered_average([1, 7, 8])",
+        "expected": "7"
+      },
+      {
+        "call": "centered_average([1, 1, 99, 99])",
+        "expected": "50"
+      },
+      {
+        "call": "centered_average([4, 4, 4, 4, 5])",
+        "expected": "4"
+      },
+      {
+        "call": "centered_average([6, 4, 8, 12, 3])",
+        "expected": "6"
+      }
+    ],
+    "explain": "You get a list `nums` with at least 3 whole numbers. Leave out the smallest number and the largest number, and calculate the average (the mean) of the numbers that are left. The answer is a whole number: any decimal part is dropped, which is what Python's whole-number division does.\n\nIf the smallest (or largest) value appears more than once, leave out only one copy of it.\n\nReminder: the average of some numbers is their total divided by how many numbers there are.\n\n**Worked example:** `centered_average([1, 2, 3, 4, 100])`: leave out 1 (smallest) and 100 (largest). 2, 3 and 4 are left; their total is 9, and there are 3 of them, so the average is `3`.",
+    "functions": [
+      {
+        "name": "sum()",
+        "text": "adds up all the numbers in a list.",
+        "example": "print(sum([10, 20, 30]))    # 60"
+      },
+      {
+        "name": "min()  and  max()  on a list",
+        "text": "give the smallest and the biggest item of a list.",
+        "example": "ages = [12, 40, 7]\nprint(min(ages), max(ages))    # 7 40"
+      },
+      {
+        "name": "len()",
+        "text": "gives the number of items in a list.",
+        "example": "print(len([\"a\", \"b\", \"c\", \"d\"]))    # 4"
+      },
+      {
+        "name": "//",
+        "text": "divides and keeps only the whole-number part.",
+        "example": "print(17 // 5)    # 3\nprint(17 / 5)     # 3.4"
+      }
+    ],
+    "approach": [
+      "Total of all numbers: `sum(nums)`.",
+      "Remove one smallest and one largest from that total: subtract `min(nums)` and `max(nums)`. (Subtracting removes exactly one copy, even if the value appears more than once.)",
+      "Two numbers were left out, so how many remain is `len(nums) - 2`.",
+      "Divide the reduced total by that, with `//` for a whole number, and return it."
+    ],
+    "solution": [
+      {
+        "code": "def centered_average(nums):",
+        "note": "A list with at least 3 integers."
+      },
+      {
+        "code": "    total = sum(nums) - min(nums) - max(nums)",
+        "note": "The total without one smallest and one largest value."
+      },
+      {
+        "code": "    return total // (len(nums) - 2)",
+        "note": "Divide by how many numbers are left (2 were removed). `//` gives a whole number. The brackets make Python subtract before dividing."
+      }
+    ]
+  },
+  "sum13": {
+    "tests_added": [
+      {
+        "call": "sum13([])",
+        "expected": "0"
+      },
+      {
+        "call": "sum13([13])",
+        "expected": "0"
+      },
+      {
+        "call": "sum13([13, 13])",
+        "expected": "0"
+      },
+      {
+        "call": "sum13([13, 1, 13])",
+        "expected": "0"
+      },
+      {
+        "call": "sum13([5, 7, 2])",
+        "expected": "14"
+      },
+      {
+        "call": "sum13([5, 13, 2])",
+        "expected": "5"
+      },
+      {
+        "call": "sum13([13, 2, 5])",
+        "expected": "5"
+      },
+      {
+        "call": "sum13([1, 2, 13, 2, 1, 13])",
+        "expected": "4"
+      },
+      {
+        "call": "sum13([1, 13, 13, 2, 3])",
+        "expected": "4"
+      }
+    ],
+    "explain": "You get a list of whole numbers, `nums`. The answer is the total of the numbers, with two kinds of numbers left out:\n\n- every 13\n- every number that comes right after a 13\n\nAn empty list gives 0. When two 13s are next to each other, the second one is left out anyway, and so is the number after it.\n\n**Worked example:** `sum13([5, 13, 2])`: the 13 is left out, and so is the 2 right after it. Only 5 is left, so the answer is `5`.",
+    "functions": [
+      {
+        "name": "for i in range(len(...))",
+        "text": "goes through every position of a list: 0, 1, 2, ...",
+        "example": "names = [\"Ada\", \"Linus\"]\nfor i in range(len(names)):\n    print(i, names[i])"
+      },
+      {
+        "name": "[i - 1]",
+        "text": "the item just before position `i`. Careful: at position 0, `[0 - 1]` means the LAST item.",
+        "example": "x = [4, 8, 15]\ni = 2\nprint(x[i - 1])    # 8"
+      },
+      {
+        "name": "continue",
+        "text": "skips the rest of the loop for this item and moves on to the next one.",
+        "example": "for n in [1, 2, 3]:\n    if n == 2:\n        continue\n    print(n)    # 1 / 3"
+      },
+      {
+        "name": "and",
+        "text": "joins conditions; `True` only if both are. Python stops early if the left side is `False`.",
+        "example": "i = 0\nprint(i > 0 and 10 // i > 1)    # False (10 // i is never done)"
+      }
+    ],
+    "approach": [
+      "Start a total at 0, and go through every position with `for i in range(len(nums)):`, so you can look at the number before.",
+      "If `nums[i]` is 13, skip it (`continue`).",
+      "If there is a number before it (`i > 0`) and that number, `nums[i - 1]`, is 13, skip this one too.",
+      "Otherwise add `nums[i]` to the total. Return the total after the loop."
+    ],
+    "solution": [
+      {
+        "code": "def sum13(nums):",
+        "note": "The function gets a list of integers."
+      },
+      {
+        "code": "    total = 0",
+        "note": "Nothing added yet (also the answer for an empty list)."
+      },
+      {
+        "code": "    for i in range(len(nums)):",
+        "note": "Every position, so we can also look at the number before."
+      },
+      {
+        "code": "        if nums[i] == 13:",
+        "note": "Unlucky 13..."
+      },
+      {
+        "code": "            continue",
+        "note": "...is skipped: go to the next position."
+      },
+      {
+        "code": "        if i > 0 and nums[i - 1] == 13:",
+        "note": "The number right before this one is 13. `i > 0` comes first so that position 0 never looks at `nums[-1]`."
+      },
+      {
+        "code": "            continue",
+        "note": "Skip this one too."
+      },
+      {
+        "code": "        total = total + nums[i]",
+        "note": "A normal number: add it."
+      },
+      {
+        "code": "    return total",
+        "note": "The total of the numbers that were kept."
+      }
+    ]
+  },
+  "sum67": {
+    "tests_added": [
+      {
+        "call": "sum67([1, 6, 2, 2, 7, 1, 6, 99, 99, 7])",
+        "expected": "2"
+      },
+      {
+        "call": "sum67([1, 6, 2, 6, 2, 7, 1, 6, 99, 99, 7])",
+        "expected": "2"
+      },
+      {
+        "call": "sum67([2, 7, 6, 2, 6, 7, 2, 7])",
+        "expected": "18"
+      },
+      {
+        "call": "sum67([2, 7, 6, 2, 6, 2, 7])",
+        "expected": "9"
+      },
+      {
+        "call": "sum67([1, 6, 7, 7])",
+        "expected": "8"
+      },
+      {
+        "call": "sum67([6, 7, 1, 6, 7, 7])",
+        "expected": "8"
+      },
+      {
+        "call": "sum67([6, 8, 1, 6, 7])",
+        "expected": "0"
+      },
+      {
+        "call": "sum67([])",
+        "expected": "0"
+      },
+      {
+        "call": "sum67([6, 7, 11])",
+        "expected": "11"
+      },
+      {
+        "call": "sum67([11, 6, 7, 11])",
+        "expected": "22"
+      },
+      {
+        "call": "sum67([2, 2, 6, 7, 7])",
+        "expected": "11"
+      }
+    ],
+    "explain": "You get a list of whole numbers, `nums`. The answer is the total of the numbers, except that some parts of the list are left out: each part starts at a 6 and goes up to and including the next 7. After that 7, numbers are added again as normal.\n\nEvery 6 is always followed, sooner or later, by a 7. Inside a left-out part, everything is ignored, even other 6s. A 7 that is not closing a left-out part is a normal number and is added. An empty list gives 0.\n\n**Worked example:** `sum67([1, 2, 2, 6, 99, 99, 7])`: 1 + 2 + 2 = 5, then the part 6, 99, 99, 7 is left out. The answer is `5`.",
+    "functions": [
+      {
+        "name": "a True/False flag",
+        "text": "a name holding `True` or `False` can remember what \"mode\" you are in while going through a list.",
+        "example": "inside_quote = False\nfor ch in 'say \"hi\" now':\n    if ch == '\"':\n        inside_quote = not inside_quote"
+      },
+      {
+        "name": "if / elif / else",
+        "text": "checks several conditions in order; only the first true one runs.",
+        "example": "t = 15\nif t > 25:\n    print(\"hot\")\nelif t > 10:\n    print(\"mild\")\nelse:\n    print(\"cold\")"
+      },
+      {
+        "name": "for ... in list",
+        "text": "goes through the items of a list one by one.",
+        "example": "for item in [\"pen\", \"cup\"]:\n    print(item)"
+      }
+    ],
+    "approach": [
+      "Keep a total (starting at 0) and a flag `skipping` that says whether you are inside a left-out part (starting at `False`).",
+      "Go through the numbers one by one.",
+      "If you are skipping: ignore the number, but if it is a 7, the part ends, so set `skipping` back to `False`.",
+      "If you are not skipping and the number is 6: a left-out part starts, so set `skipping = True` (and don't add the 6).",
+      "Otherwise, add the number to the total. Return the total at the end."
+    ],
+    "solution": [
+      {
+        "code": "def sum67(nums):",
+        "note": "The function gets a list of integers."
+      },
+      {
+        "code": "    total = 0",
+        "note": "Nothing added yet."
+      },
+      {
+        "code": "    skipping = False",
+        "note": "Are we inside a 6...7 part? Not at the start."
+      },
+      {
+        "code": "    for num in nums:",
+        "note": "Take the numbers one by one."
+      },
+      {
+        "code": "        if skipping:",
+        "note": "Inside a left-out part: this number is ignored."
+      },
+      {
+        "code": "            if num == 7:",
+        "note": "The 7 closes the part..."
+      },
+      {
+        "code": "                skipping = False",
+        "note": "...so from the next number on, we add again."
+      },
+      {
+        "code": "        elif num == 6:",
+        "note": "Not skipping, and a 6 appears: a left-out part starts here."
+      },
+      {
+        "code": "            skipping = True",
+        "note": "Start ignoring (the 6 itself is not added)."
+      },
+      {
+        "code": "        else:",
+        "note": "Not skipping and not a 6: a normal number."
+      },
+      {
+        "code": "            total = total + num",
+        "note": "Add it."
+      },
+      {
+        "code": "    return total",
+        "note": "The total without the 6...7 parts."
+      }
+    ]
+  },
+  "has22": {
+    "tests_added": [
+      {
+        "call": "has22([2, 2])",
+        "expected": "True"
+      },
+      {
+        "call": "has22([2])",
+        "expected": "False"
+      },
+      {
+        "call": "has22([])",
+        "expected": "False"
+      },
+      {
+        "call": "has22([3, 4, 2, 2])",
+        "expected": "True"
+      },
+      {
+        "call": "has22([4, 2, 4, 2, 2, 5])",
+        "expected": "True"
+      },
+      {
+        "call": "has22([1, 2])",
+        "expected": "False"
+      },
+      {
+        "call": "has22([2, 2, 4])",
+        "expected": "True"
+      },
+      {
+        "call": "has22([22])",
+        "expected": "False"
+      }
+    ],
+    "explain": "You get a list of whole numbers, `nums`. The answer is `True` if somewhere in the list there is a 2 with another 2 right next to it. Two 2s with something in between are not enough, and neither is the number 22, which is one number, not two 2s.\n\n**Worked example:** `has22([1, 2, 2])`: the last two numbers are 2 and 2, side by side, so the answer is `True`. In `has22([2, 1, 2])` there is a 1 between the 2s, so the answer is `False`.",
+    "functions": [
+      {
+        "name": "neighbours:  [i]  and  [i + 1]",
+        "text": "if `i` is a position, `i + 1` is the position right after it.",
+        "example": "cars = [\"red\", \"blue\", \"blue\"]\ni = 1\nprint(cars[i], cars[i + 1])    # blue blue"
+      },
+      {
+        "name": "for i in range(len(...) - 1)",
+        "text": "goes through every position except the last, so `i + 1` always exists.",
+        "example": "x = [5, 6, 7]\nfor i in range(len(x) - 1):\n    print(x[i], x[i + 1])    # 5 6 / 6 7"
+      },
+      {
+        "name": "return inside a loop",
+        "text": "`return` ends the whole function straight away, even in the middle of a loop.",
+        "example": "def has_zero(numbers):\n    for n in numbers:\n        if n == 0:\n            return True\n    return False"
+      }
+    ],
+    "approach": [
+      "Look at every pair of neighbours: positions `i` from 0 to the second-to-last, `range(len(nums) - 1)`.",
+      "If `nums[i] == 2 and nums[i + 1] == 2`, you found two 2s side by side: return `True`.",
+      "If the loop ends without finding a pair, return `False`."
+    ],
+    "solution": [
+      {
+        "code": "def has22(nums):",
+        "note": "The function gets a list of integers."
+      },
+      {
+        "code": "    for i in range(len(nums) - 1):",
+        "note": "Every position that has a neighbour after it."
+      },
+      {
+        "code": "        if nums[i] == 2 and nums[i + 1] == 2:",
+        "note": "This number and the next one are both 2."
+      },
+      {
+        "code": "            return True",
+        "note": "Found: stop here."
+      },
+      {
+        "code": "    return False",
+        "note": "No 2 next to a 2 anywhere (short and empty lists end up here directly)."
+      }
+    ]
+  }
+}
