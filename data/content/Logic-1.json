@@ -1,0 +1,845 @@
+{
+  "cigar_party": {
+    "tests_added": [
+      {
+        "call": "cigar_party(40, False)",
+        "expected": "True"
+      },
+      {
+        "call": "cigar_party(39, False)",
+        "expected": "False"
+      },
+      {
+        "call": "cigar_party(60, False)",
+        "expected": "True"
+      },
+      {
+        "call": "cigar_party(61, False)",
+        "expected": "False"
+      },
+      {
+        "call": "cigar_party(61, True)",
+        "expected": "True"
+      },
+      {
+        "call": "cigar_party(39, True)",
+        "expected": "False"
+      },
+      {
+        "call": "cigar_party(40, True)",
+        "expected": "True"
+      },
+      {
+        "call": "cigar_party(0, True)",
+        "expected": "False"
+      },
+      {
+        "call": "cigar_party(200, True)",
+        "expected": "True"
+      }
+    ],
+    "explain": "You get the number of cigars, `cigars`, and `is_weekend`, which is `True` on weekends. The answer says whether the squirrel party is a success.\n\n- On a normal day, the party is a success with 40 to 60 cigars. Both 40 and 60 are included.\n- On the weekend, there is no maximum: 40 or more cigars is a success.\n\nFewer than 40 cigars is never a success.\n\n**Worked example:** `cigar_party(70, True)`: it's the weekend, so there is no maximum, and 70 is at least 40. The answer is `True`. On a normal day, `cigar_party(70, False)` would be `False`, because 70 is more than 60.",
+    "functions": [
+      {
+        "name": ">=  and  <=",
+        "text": "\"bigger than or equal to\" and \"smaller than or equal to\". The result is `True` or `False`.",
+        "example": "age = 18\nprint(age >= 18)    # True\nprint(age <= 17)    # False"
+      },
+      {
+        "name": "and",
+        "text": "joins two conditions; `True` only if both are `True`. Good for \"between\" checks.",
+        "example": "hour = 14\nprint(hour >= 9 and hour <= 17)    # True"
+      },
+      {
+        "name": "if / else  with a boolean",
+        "text": "a `True`/`False` value can be the condition on its own.",
+        "example": "is_raining = False\nif is_raining:\n    print(\"coat\")\nelse:\n    print(\"t-shirt\")"
+      },
+      {
+        "name": "return a condition",
+        "text": "a condition is already `True` or `False`, so a function can return it directly.",
+        "example": "def can_vote(age):\n    return age >= 18"
+      }
+    ],
+    "approach": [
+      "Split the two situations with `if is_weekend:` and `else:`.",
+      "On the weekend, only the minimum matters: return `cigars >= 40`.",
+      "On a normal day, both limits matter: return `cigars >= 40 and cigars <= 60`."
+    ],
+    "solution": [
+      {
+        "code": "def cigar_party(cigars, is_weekend):",
+        "note": "The number of cigars, and whether it's the weekend."
+      },
+      {
+        "code": "    if is_weekend:",
+        "note": "`is_weekend` is already `True` or `False`, so it can be the condition."
+      },
+      {
+        "code": "        return cigars >= 40",
+        "note": "Weekend: just at least 40."
+      },
+      {
+        "code": "    else:",
+        "note": "A normal day."
+      },
+      {
+        "code": "        return cigars >= 40 and cigars <= 60",
+        "note": "Between 40 and 60, both included. (Python also accepts the short form `40 <= cigars <= 60`.)"
+      }
+    ]
+  },
+  "date_fashion": {
+    "tests_added": [
+      {
+        "call": "date_fashion(10, 2)",
+        "expected": "0"
+      },
+      {
+        "call": "date_fashion(2, 9)",
+        "expected": "0"
+      },
+      {
+        "call": "date_fashion(9, 9)",
+        "expected": "2"
+      },
+      {
+        "call": "date_fashion(10, 5)",
+        "expected": "2"
+      },
+      {
+        "call": "date_fashion(2, 2)",
+        "expected": "0"
+      },
+      {
+        "call": "date_fashion(3, 7)",
+        "expected": "1"
+      },
+      {
+        "call": "date_fashion(2, 7)",
+        "expected": "0"
+      },
+      {
+        "call": "date_fashion(6, 2)",
+        "expected": "0"
+      },
+      {
+        "call": "date_fashion(8, 3)",
+        "expected": "2"
+      },
+      {
+        "call": "date_fashion(3, 8)",
+        "expected": "2"
+      }
+    ],
+    "explain": "You get two numbers from 0 to 10: `you` (how stylish your clothes are) and `date` (how stylish your date's clothes are). The answer is a number: 0 means no table, 1 means maybe, 2 means yes.\n\n- If either of you has style 2 or less, the answer is 0. This rule wins over everything else.\n- Otherwise, if either of you has style 8 or more, the answer is 2.\n- In every other case the answer is 1.\n\n**Worked example:** `date_fashion(5, 10)`: nobody is at 2 or less, and your date is at 10 (8 or more), so the answer is `2`. But `date_fashion(10, 2)` is `0`: your date is at 2, and that rule wins.",
+    "functions": [
+      {
+        "name": "if / elif / else",
+        "text": "checks conditions in order and runs only the first one that is true. The order matters.",
+        "example": "score = 95\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelse:\n    print(\"C\")"
+      },
+      {
+        "name": "or",
+        "text": "joins two conditions; `True` if at least one is `True`.",
+        "example": "left = 3\nright = 12\nprint(left > 10 or right > 10)    # True"
+      },
+      {
+        "name": "<=  and  >=",
+        "text": "\"smaller than or equal to\" and \"bigger than or equal to\".",
+        "example": "print(5 <= 5)    # True\nprint(4 >= 7)    # False"
+      }
+    ],
+    "approach": [
+      "Check the \"no\" rule first, because it wins: if `you <= 2 or date <= 2`, return 0.",
+      "Then the \"yes\" rule: `elif you >= 8 or date >= 8`, return 2.",
+      "Everything else: `else`, return 1.",
+      "The order is important: with the \"yes\" rule first, `date_fashion(10, 2)` would wrongly give 2."
+    ],
+    "solution": [
+      {
+        "code": "def date_fashion(you, date):",
+        "note": "Two style values from 0 to 10."
+      },
+      {
+        "code": "    if you <= 2 or date <= 2:",
+        "note": "Checked first, because this rule beats the others."
+      },
+      {
+        "code": "        return 0",
+        "note": "No table."
+      },
+      {
+        "code": "    elif you >= 8 or date >= 8:",
+        "note": "Only checked if nobody is at 2 or less."
+      },
+      {
+        "code": "        return 2",
+        "note": "Yes."
+      },
+      {
+        "code": "    else:",
+        "note": "Everything in between."
+      },
+      {
+        "code": "        return 1",
+        "note": "Maybe."
+      }
+    ]
+  },
+  "squirrel_play": {
+    "tests_added": [
+      {
+        "call": "squirrel_play(90, False)",
+        "expected": "True"
+      },
+      {
+        "call": "squirrel_play(91, False)",
+        "expected": "False"
+      },
+      {
+        "call": "squirrel_play(100, True)",
+        "expected": "True"
+      },
+      {
+        "call": "squirrel_play(101, True)",
+        "expected": "False"
+      },
+      {
+        "call": "squirrel_play(59, True)",
+        "expected": "False"
+      },
+      {
+        "call": "squirrel_play(60, False)",
+        "expected": "True"
+      },
+      {
+        "call": "squirrel_play(60, True)",
+        "expected": "True"
+      },
+      {
+        "call": "squirrel_play(59, False)",
+        "expected": "False"
+      }
+    ],
+    "explain": "You get a temperature, `temp`, and `is_summer`, which is `True` in summer. The answer is `True` if the squirrels play.\n\n- Normally they play when the temperature is from 60 to 90, both included.\n- In summer the top limit is 100 instead of 90. The bottom limit stays 60.\n\n**Worked example:** `squirrel_play(95, False)`: it's not summer, so the top limit is 90, and 95 is too hot. The answer is `False`. `squirrel_play(95, True)` is `True`, because in summer the top limit is 100.",
+    "functions": [
+      {
+        "name": ">=  and  <=",
+        "text": "\"bigger than or equal to\" and \"smaller than or equal to\".",
+        "example": "volume = 7\nprint(volume >= 1 and volume <= 10)    # True"
+      },
+      {
+        "name": "a value chosen with if / else",
+        "text": "you can store a different value depending on a condition, and use it afterwards.",
+        "example": "is_member = True\nif is_member:\n    discount = 20\nelse:\n    discount = 0\nprint(discount)    # 20"
+      },
+      {
+        "name": "return a condition",
+        "text": "a condition is already `True` or `False`, so a function can return it directly.",
+        "example": "def is_teen(age):\n    return age >= 13 and age <= 19"
+      }
+    ],
+    "approach": [
+      "The only difference between summer and the rest of the year is the top limit. Choose it first: `upper = 100` in summer, `upper = 90` otherwise.",
+      "Then the rule is the same for both: return `temp >= 60 and temp <= upper`."
+    ],
+    "solution": [
+      {
+        "code": "def squirrel_play(temp, is_summer):",
+        "note": "A temperature and whether it's summer."
+      },
+      {
+        "code": "    if is_summer:",
+        "note": "Summer?"
+      },
+      {
+        "code": "        upper = 100",
+        "note": "The top limit in summer."
+      },
+      {
+        "code": "    else:",
+        "note": "Any other time of year."
+      },
+      {
+        "code": "        upper = 90",
+        "note": "The normal top limit."
+      },
+      {
+        "code": "    return temp >= 60 and temp <= upper",
+        "note": "Between 60 and the top limit, both included."
+      }
+    ]
+  },
+  "caught_speeding": {
+    "tests_added": [
+      {
+        "call": "caught_speeding(80, False)",
+        "expected": "1"
+      },
+      {
+        "call": "caught_speeding(81, False)",
+        "expected": "2"
+      },
+      {
+        "call": "caught_speeding(85, False)",
+        "expected": "2"
+      },
+      {
+        "call": "caught_speeding(85, True)",
+        "expected": "1"
+      },
+      {
+        "call": "caught_speeding(86, True)",
+        "expected": "2"
+      },
+      {
+        "call": "caught_speeding(75, True)",
+        "expected": "1"
+      },
+      {
+        "call": "caught_speeding(66, True)",
+        "expected": "1"
+      },
+      {
+        "call": "caught_speeding(40, False)",
+        "expected": "0"
+      },
+      {
+        "call": "caught_speeding(40, True)",
+        "expected": "0"
+      },
+      {
+        "call": "caught_speeding(90, False)",
+        "expected": "2"
+      },
+      {
+        "call": "caught_speeding(61, False)",
+        "expected": "1"
+      }
+    ],
+    "explain": "You get your `speed` and `is_birthday`, which is `True` on your birthday. The answer is a number: 0 = no ticket, 1 = small ticket, 2 = big ticket.\n\n- Speed 60 or less: 0\n- Speed 61 to 80: 1\n- Speed 81 or more: 2\n\nOn your birthday every limit is 5 higher: up to 65 is 0, 66 to 85 is 1, and 86 or more is 2.\n\n**Worked example:** `caught_speeding(65, False)`: 65 is between 61 and 80, so the answer is `1`. On your birthday, `caught_speeding(65, True)`, the first limit is 65, so the answer is `0`.",
+    "functions": [
+      {
+        "name": "if / elif / else",
+        "text": "checks conditions in order and runs only the first one that is true.",
+        "example": "kg = 23\nif kg <= 10:\n    print(\"light\")\nelif kg <= 20:\n    print(\"medium\")\nelse:\n    print(\"heavy\")"
+      },
+      {
+        "name": "changing a parameter",
+        "text": "inside a function you can give a parameter a new value, and use the new value afterwards.",
+        "example": "def with_tax(price, is_food):\n    if is_food:\n        price = price * 0.9\n    return price"
+      }
+    ],
+    "approach": [
+      "\"5 higher limits on your birthday\" has the same effect as \"5 lower speed\". So on your birthday, subtract 5 from the speed first.",
+      "Then check the normal limits in order: `if speed <= 60` return 0, `elif speed <= 80` return 1, `else` return 2.",
+      "With `elif`, the second check only runs when the speed is already above 60, so `speed <= 80` means \"61 to 80\"."
+    ],
+    "solution": [
+      {
+        "code": "def caught_speeding(speed, is_birthday):",
+        "note": "The speed, and whether it's your birthday."
+      },
+      {
+        "code": "    if is_birthday:",
+        "note": "Birthday?"
+      },
+      {
+        "code": "        speed = speed - 5",
+        "note": "Lowering the speed by 5 is the same as raising every limit by 5."
+      },
+      {
+        "code": "    if speed <= 60:",
+        "note": "Up to 60: fine."
+      },
+      {
+        "code": "        return 0",
+        "note": "No ticket."
+      },
+      {
+        "code": "    elif speed <= 80:",
+        "note": "Only reached if the speed is over 60, so this means 61 to 80."
+      },
+      {
+        "code": "        return 1",
+        "note": "Small ticket."
+      },
+      {
+        "code": "    else:",
+        "note": "81 or more."
+      },
+      {
+        "code": "        return 2",
+        "note": "Big ticket."
+      }
+    ]
+  },
+  "sorta_sum": {
+    "tests_added": [
+      {
+        "call": "sorta_sum(12, -3)",
+        "expected": "9"
+      },
+      {
+        "call": "sorta_sum(-3, 12)",
+        "expected": "9"
+      },
+      {
+        "call": "sorta_sum(4, 5)",
+        "expected": "9"
+      },
+      {
+        "call": "sorta_sum(4, 6)",
+        "expected": "20"
+      },
+      {
+        "call": "sorta_sum(14, 7)",
+        "expected": "21"
+      },
+      {
+        "call": "sorta_sum(14, 5)",
+        "expected": "20"
+      },
+      {
+        "call": "sorta_sum(0, 0)",
+        "expected": "0"
+      }
+    ],
+    "explain": "You get two whole numbers, `a` and `b`. Normally the answer is their sum. But sums from 10 to 19 (both included) are not allowed: when the sum lands there, the answer is 20 instead.\n\n**Worked example:** `sorta_sum(9, 4)`: 9 plus 4 is 13, which is between 10 and 19, so the answer is `20`. `sorta_sum(10, 11)` is 21, which is allowed, so the answer is `21`.",
+    "functions": [
+      {
+        "name": "variables",
+        "text": "store a result once and check it as many times as you like.",
+        "example": "width = 4\nheight = 3\narea = width * height\nprint(area)    # 12"
+      },
+      {
+        "name": ">=  and  <=  with and",
+        "text": "\"between\" checks: both limits must be true.",
+        "example": "month = 7\nprint(month >= 6 and month <= 8)    # True"
+      },
+      {
+        "name": "if ... return early",
+        "text": "a special case can return straight away; the code after it handles the normal case.",
+        "example": "def ticket_price(age):\n    if age < 5:\n        return 0\n    return 12"
+      }
+    ],
+    "approach": [
+      "Calculate the sum once and save it: `total = a + b`.",
+      "If `total >= 10 and total <= 19`, return 20.",
+      "Otherwise return `total`."
+    ],
+    "solution": [
+      {
+        "code": "def sorta_sum(a, b):",
+        "note": "Two integers."
+      },
+      {
+        "code": "    total = a + b",
+        "note": "The sum, saved so we can check it."
+      },
+      {
+        "code": "    if total >= 10 and total <= 19:",
+        "note": "In the forbidden range 10..19?"
+      },
+      {
+        "code": "        return 20",
+        "note": "Forbidden: answer 20 instead."
+      },
+      {
+        "code": "    return total",
+        "note": "Any other sum is fine."
+      }
+    ]
+  },
+  "alarm_clock": {
+    "tests_added": [
+      {
+        "call": "alarm_clock(6, False)",
+        "expected": "'10:00'"
+      },
+      {
+        "call": "alarm_clock(2, False)",
+        "expected": "'7:00'"
+      },
+      {
+        "call": "alarm_clock(0, True)",
+        "expected": "'off'"
+      },
+      {
+        "call": "alarm_clock(6, True)",
+        "expected": "'off'"
+      },
+      {
+        "call": "alarm_clock(1, True)",
+        "expected": "'10:00'"
+      },
+      {
+        "call": "alarm_clock(3, True)",
+        "expected": "'10:00'"
+      },
+      {
+        "call": "alarm_clock(5, True)",
+        "expected": "'10:00'"
+      }
+    ],
+    "explain": "You get a day of the week as a number, `day`: 0 is Sunday, 1 is Monday, 2 is Tuesday, ... and 6 is Saturday. So the weekend is 0 and 6, and weekdays are 1 to 5. You also get `vacation`, which is `True` when we're on vacation.\n\nThe answer is a string saying when the alarm rings:\n\n- Not on vacation: \"7:00\" on weekdays, \"10:00\" on weekends.\n- On vacation: \"10:00\" on weekdays, \"off\" on weekends.\n\n**Worked example:** `alarm_clock(0, False)`: day 0 is Sunday, a weekend day, and we're not on vacation, so the answer is `'10:00'`.",
+    "functions": [
+      {
+        "name": "storing a True/False result",
+        "text": "a condition can be saved under a name, and used later as a condition itself.",
+        "example": "month = 12\nis_winter = month == 12 or month == 1 or month == 2\nprint(is_winter)    # True"
+      },
+      {
+        "name": "if inside if",
+        "text": "an `if` can be placed inside another `if` (or `else`) block; indentation shows what belongs where.",
+        "example": "hungry = True\nhas_money = False\nif hungry:\n    if has_money:\n        print(\"buy lunch\")\n    else:\n        print(\"cook at home\")"
+      },
+      {
+        "name": "returning a string",
+        "text": "a function can return text, written in quotes.",
+        "example": "def greeting(hour):\n    if hour < 12:\n        return \"Good morning\"\n    return \"Hello\""
+      }
+    ],
+    "approach": [
+      "Work out once whether it's the weekend: `weekend = day == 0 or day == 6`.",
+      "Split on vacation with `if not vacation:` / `else:`.",
+      "Not on vacation: return \"10:00\" if `weekend`, otherwise \"7:00\".",
+      "On vacation: return \"off\" if `weekend`, otherwise \"10:00\"."
+    ],
+    "solution": [
+      {
+        "code": "def alarm_clock(day, vacation):",
+        "note": "A day number (0 = Sunday ... 6 = Saturday) and a boolean."
+      },
+      {
+        "code": "    weekend = day == 0 or day == 6",
+        "note": "`True` for Sunday or Saturday. The comparison result is stored under a name."
+      },
+      {
+        "code": "    if not vacation:",
+        "note": "A normal week."
+      },
+      {
+        "code": "        if weekend:",
+        "note": "Weekend..."
+      },
+      {
+        "code": "            return \"10:00\"",
+        "note": "...sleep a bit longer."
+      },
+      {
+        "code": "        else:",
+        "note": "Weekday..."
+      },
+      {
+        "code": "            return \"7:00\"",
+        "note": "...early alarm."
+      },
+      {
+        "code": "    else:",
+        "note": "On vacation."
+      },
+      {
+        "code": "        if weekend:",
+        "note": "Vacation weekend..."
+      },
+      {
+        "code": "            return \"off\"",
+        "note": "...no alarm at all."
+      },
+      {
+        "code": "        else:",
+        "note": "Vacation weekday..."
+      },
+      {
+        "code": "            return \"10:00\"",
+        "note": "...late alarm."
+      }
+    ]
+  },
+  "love6": {
+    "tests_added": [
+      {
+        "call": "love6(10, 4)",
+        "expected": "True"
+      },
+      {
+        "call": "love6(4, 10)",
+        "expected": "True"
+      },
+      {
+        "call": "love6(6, 6)",
+        "expected": "True"
+      },
+      {
+        "call": "love6(1, 6)",
+        "expected": "True"
+      },
+      {
+        "call": "love6(1, 8)",
+        "expected": "False"
+      },
+      {
+        "call": "love6(1, 7)",
+        "expected": "True"
+      },
+      {
+        "call": "love6(7, 5)",
+        "expected": "False"
+      },
+      {
+        "call": "love6(8, 2)",
+        "expected": "True"
+      },
+      {
+        "call": "love6(3, 3)",
+        "expected": "True"
+      },
+      {
+        "call": "love6(-6, 2)",
+        "expected": "False"
+      },
+      {
+        "call": "love6(13, 7)",
+        "expected": "True"
+      }
+    ],
+    "explain": "You get two whole numbers, `a` and `b`. The answer is `True` if 6 shows up in any of these ways:\n\n- `a` is 6, or `b` is 6\n- `a` and `b` added together make 6\n- the difference between them is 6 (the bigger one minus the smaller one, in either order)\n\nOtherwise the answer is `False`.\n\n**Worked example:** `love6(1, 5)`: neither number is 6, but 1 plus 5 makes 6, so the answer is `True`. `love6(10, 4)` is `True` too: 10 minus 4 is 6.",
+    "functions": [
+      {
+        "name": "abs()",
+        "text": "gives the absolute value: the number without its minus sign. So `abs(x - y)` is the distance between two numbers, whichever is bigger.",
+        "example": "print(abs(3 - 10))    # 7\nprint(abs(10 - 3))    # 7"
+      },
+      {
+        "name": "==  and  or",
+        "text": "`==` checks equality; `or` is `True` if at least one condition is `True`.",
+        "example": "n = 12\nprint(n == 10 or n == 12)    # True"
+      },
+      {
+        "name": "if ... return early",
+        "text": "you can check several things one after the other, returning as soon as one is true.",
+        "example": "def is_special(n):\n    if n == 0:\n        return True\n    if n == 100:\n        return True\n    return False"
+      }
+    ],
+    "approach": [
+      "First check the numbers themselves: if `a == 6 or b == 6`, return `True`.",
+      "Then check the sum and the difference: if `a + b == 6 or abs(a - b) == 6`, return `True`. `abs()` makes the difference work in both orders.",
+      "If none of that happened, return `False`."
+    ],
+    "solution": [
+      {
+        "code": "def love6(a, b):",
+        "note": "Two integers."
+      },
+      {
+        "code": "    if a == 6 or b == 6:",
+        "note": "Is one of the numbers itself a 6?"
+      },
+      {
+        "code": "        return True",
+        "note": "Yes: done."
+      },
+      {
+        "code": "    if a + b == 6 or abs(a - b) == 6:",
+        "note": "The sum, or the distance between them (always positive thanks to `abs()`)."
+      },
+      {
+        "code": "        return True",
+        "note": "6 again: done."
+      },
+      {
+        "code": "    return False",
+        "note": "No 6 anywhere."
+      }
+    ]
+  },
+  "in1to10": {
+    "tests_added": [
+      {
+        "call": "in1to10(1, False)",
+        "expected": "True"
+      },
+      {
+        "call": "in1to10(10, False)",
+        "expected": "True"
+      },
+      {
+        "call": "in1to10(0, False)",
+        "expected": "False"
+      },
+      {
+        "call": "in1to10(-1, False)",
+        "expected": "False"
+      },
+      {
+        "call": "in1to10(5, True)",
+        "expected": "False"
+      },
+      {
+        "call": "in1to10(1, True)",
+        "expected": "True"
+      },
+      {
+        "call": "in1to10(10, True)",
+        "expected": "True"
+      },
+      {
+        "call": "in1to10(9, True)",
+        "expected": "False"
+      },
+      {
+        "call": "in1to10(-1, True)",
+        "expected": "True"
+      },
+      {
+        "call": "in1to10(2, True)",
+        "expected": "False"
+      }
+    ],
+    "explain": "You get a whole number `n` and `outside_mode`, which is `True` or `False`.\n\n- When `outside_mode` is `False`: the answer is `True` if `n` is from 1 to 10, both included.\n- When `outside_mode` is `True`: the answer is `True` if `n` is 1 or less, or 10 or more. Notice that 1 and 10 themselves are `True` in both modes.\n\n**Worked example:** `in1to10(11, False)`: 11 is not between 1 and 10, so the answer is `False`. `in1to10(11, True)`: 11 is 10 or more, so the answer is `True`.",
+    "functions": [
+      {
+        "name": ">=  and  <=",
+        "text": "\"bigger than or equal to\" and \"smaller than or equal to\".",
+        "example": "print(10 >= 10)    # True\nprint(3 <= 2)      # False"
+      },
+      {
+        "name": "and  /  or",
+        "text": "`and`: both must be true (\"between\"); `or`: at least one must be true (\"outside\").",
+        "example": "t = 35\nprint(t >= 15 and t <= 25)    # False\nprint(t < 15 or t > 25)       # True"
+      },
+      {
+        "name": "if / else  with a boolean",
+        "text": "a `True`/`False` value can be the condition on its own.",
+        "example": "night = True\nif night:\n    print(\"lights on\")\nelse:\n    print(\"lights off\")"
+      }
+    ],
+    "approach": [
+      "Split the two modes with `if outside_mode:` and `else:`.",
+      "Outside mode: return `n <= 1 or n >= 10`.",
+      "Normal mode: return `n >= 1 and n <= 10`."
+    ],
+    "solution": [
+      {
+        "code": "def in1to10(n, outside_mode):",
+        "note": "A number and a boolean that picks the mode."
+      },
+      {
+        "code": "    if outside_mode:",
+        "note": "Outside mode?"
+      },
+      {
+        "code": "        return n <= 1 or n >= 10",
+        "note": "At either end: 1 or less, or 10 or more. One is enough, so `or`."
+      },
+      {
+        "code": "    else:",
+        "note": "Normal mode."
+      },
+      {
+        "code": "        return n >= 1 and n <= 10",
+        "note": "Between 1 and 10, both included: both must hold, so `and`."
+      }
+    ]
+  },
+  "near_ten": {
+    "tests_added": [
+      {
+        "call": "near_ten(31)",
+        "expected": "True"
+      },
+      {
+        "call": "near_ten(6)",
+        "expected": "False"
+      },
+      {
+        "call": "near_ten(10)",
+        "expected": "True"
+      },
+      {
+        "call": "near_ten(11)",
+        "expected": "True"
+      },
+      {
+        "call": "near_ten(21)",
+        "expected": "True"
+      },
+      {
+        "call": "near_ten(22)",
+        "expected": "True"
+      },
+      {
+        "call": "near_ten(23)",
+        "expected": "False"
+      },
+      {
+        "call": "near_ten(54)",
+        "expected": "False"
+      },
+      {
+        "call": "near_ten(155)",
+        "expected": "False"
+      },
+      {
+        "call": "near_ten(158)",
+        "expected": "True"
+      },
+      {
+        "call": "near_ten(3)",
+        "expected": "False"
+      },
+      {
+        "call": "near_ten(0)",
+        "expected": "True"
+      },
+      {
+        "call": "near_ten(2)",
+        "expected": "True"
+      },
+      {
+        "call": "near_ten(8)",
+        "expected": "True"
+      }
+    ],
+    "explain": "You get a whole number `num` that is 0 or more. Multiples of 10 are 0, 10, 20, 30, and so on. The answer is `True` if `num` is at most 2 away from one of them, either above or below.\n\nSo 18, 19, 20, 21 and 22 are all near 20, but 17 and 23 are not.\n\n**Worked example:** `near_ten(12)`: 12 is 2 above 10, so the answer is `True`. `near_ten(17)` is 3 above 10 and 3 below 20, so the answer is `False`.",
+    "functions": [
+      {
+        "name": "%",
+        "text": "gives the remainder of a division. `number % 10` is the last digit of a whole number.",
+        "example": "print(347 % 10)    # 7\nprint(50 % 10)     # 0"
+      },
+      {
+        "name": "<=  and  >=",
+        "text": "\"smaller than or equal to\" and \"bigger than or equal to\".",
+        "example": "print(4 <= 4)    # True"
+      },
+      {
+        "name": "or",
+        "text": "joins two conditions; `True` if at least one is `True`.",
+        "example": "digit = 9\nprint(digit == 0 or digit == 9)    # True"
+      }
+    ],
+    "approach": [
+      "Find the last digit with `num % 10`, which is how far `num` is above the multiple of 10 just below it.",
+      "If that is 0, 1 or 2 (`<= 2`), `num` is close to the multiple below.",
+      "If it is 8 or 9 (`>= 8`), `num` is 1 or 2 below the next multiple of 10.",
+      "Return `True` if either is the case: join them with `or`."
+    ],
+    "solution": [
+      {
+        "code": "def near_ten(num):",
+        "note": "A non-negative integer."
+      },
+      {
+        "code": "    last_digit = num % 10",
+        "note": "The remainder after dividing by 10: the last digit. For 158 it's 8."
+      },
+      {
+        "code": "    return last_digit <= 2 or last_digit >= 8",
+        "note": "0, 1, 2: just above a multiple of 10. 8, 9: just below the next one."
+      }
+    ]
+  }
+}
