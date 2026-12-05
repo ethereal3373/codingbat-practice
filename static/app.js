@@ -301,7 +301,7 @@ async function showSpoiler(exercise, kind) {
     const fullCode = lines.map((l) => l.code).join("\n");
     panel.innerHTML = `<h3>Solution</h3><pre>${highlightPython(fullCode).replace(/\n $/, "")}</pre>` +
       `<h3>Line by line</h3><table class="solution-lines">` +
-      lines.map((l) => `<tr><td class="line">${highlightPython(l.code).replace(/\n $/, "")}</td>` +
+      lines.filter((l) => l.code.trim() !== "").map((l) => `<tr><td class="line">${highlightPython(l.code).replace(/\n $/, "")}</td>` +
                        `<td class="note">${renderInline(l.note)}</td></tr>`).join("") +
       `</table>`;
   }
