@@ -160,6 +160,7 @@ code, pre, textarea, .editor, .exercise-link, h1, table.results td, .solution-li
 .exercise-link:hover { background: var(--border); }
 .exercise-link.active { background: var(--accent-soft); color: var(--accent); }
 .exercise-link .tick { color: var(--pass); font-family: var(--font-ui); }
+.exercise-link .cross { color: var(--fail); font-family: var(--font-ui); }
 
 /* ------------------------------------------------------------- main ---- */
 

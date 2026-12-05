@@ -113,9 +113,10 @@ function buildSidebar() {
     list.hidden = closed.includes(section.name);
 
     const drawTitle = () => {
-      const solved = section.exercises.filter((e) => state.progress.solved.includes(e.name)).length;
+      // The counter counts only the check marks.
+      const checked = section.exercises.filter((e) => markFor(e) === "check").length;
       title.innerHTML = `<span><span class="arrow">${list.hidden ? "▸" : "▾"}</span>${section.name}</span>` +
-                        `<span class="count">${solved}/${section.exercises.length}</span>`;
+                        `<span class="count">${checked}/${section.exercises.length}</span>`;
     };
     section.drawTitle = drawTitle;
 
@@ -142,14 +143,31 @@ function buildSidebar() {
   refreshSidebar();
 }
 
-/** Redraw the ticks and counters (after solving something). */
+/**
+ * The mark next to an exercise:
+ *   "check" - best score is pass_score (70) or more
+ *   "cross" - solved, but the best score is lower, or "-"
+ *   null    - not solved yet
+ * Exercises solved before scores existed have no score: they keep the check.
+ */
+function markFor(exercise) {
+  if (!state.progress.solved.includes(exercise.name)) return null;
+  const best = state.progress.scores[exercise.name];
+  if (best === undefined || best === null) return "check";
+  if (best === "-" || best < state.progress.pass_score) return "cross";
+  return "check";
+}
+
+/** Redraw the marks and counters (after solving something). */
 function refreshSidebar() {
   for (const section of state.sections) {
     section.drawTitle();
     for (const exercise of section.exercises) {
-      const solved = state.progress.solved.includes(exercise.name);
-      exercise.linkElement.innerHTML =
-        `<span>${exercise.name}</span>${solved ? '<span class="tick" title="Solved">✓</span>' : ""}`;
+      const mark = markFor(exercise);
+      const markHtml = mark === "check" ? '<span class="tick" title="Solved">✓</span>'
+                     : mark === "cross" ? '<span class="cross" title="Solved, but the score is too low for a check mark">✗</span>'
+                     : "";
+      exercise.linkElement.innerHTML = `<span>${exercise.name}</span>${markHtml}`;
       exercise.linkElement.classList.toggle("active", exercise === state.current);
     }
   }
