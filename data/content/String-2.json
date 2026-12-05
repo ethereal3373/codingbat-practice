@@ -1,0 +1,559 @@
+{
+  "double_char": {
+    "tests_added": [
+      {
+        "call": "double_char('')",
+        "expected": "''"
+      },
+      {
+        "call": "double_char('a')",
+        "expected": "'aa'"
+      },
+      {
+        "call": "double_char('Word!')",
+        "expected": "'WWoorrdd!!'"
+      },
+      {
+        "call": "double_char('!!')",
+        "expected": "'!!!!'"
+      },
+      {
+        "call": "double_char('Hi there')",
+        "expected": "'HHii  tthheerree'"
+      }
+    ],
+    "explain": "You get a string `str`. The answer is a new string where every character of the original appears twice in a row. Spaces and symbols are characters too, so they are doubled as well.\n\n**Worked example:** `double_char('The')`: T becomes TT, h becomes hh, e becomes ee. The answer is `'TThhee'`.",
+    "functions": [
+      {
+        "name": "for ... in string",
+        "text": "goes through the characters of a string one by one.",
+        "example": "for letter in \"abc\":\n    print(letter)    # a / b / c"
+      },
+      {
+        "name": "\"\"  (empty string)",
+        "text": "a string with nothing in it: a good start when you build a string piece by piece.",
+        "example": "line = \"\"\nline = line + \"*\"\nline = line + \"*\"\nprint(line)    # **"
+      },
+      {
+        "name": "+ with strings",
+        "text": "joins strings into a new one; you can join several at once.",
+        "example": "print(\"x\" + \"-\" + \"x\")    # x-x"
+      }
+    ],
+    "approach": [
+      "Start with an empty answer: `result = \"\"`.",
+      "Go through the characters with `for char in str:`.",
+      "For each character, add it twice to the answer: `result = result + char + char`.",
+      "Return `result`."
+    ],
+    "solution": [
+      {
+        "code": "def double_char(str):",
+        "note": "The function gets a string."
+      },
+      {
+        "code": "    result = \"\"",
+        "note": "The answer starts empty."
+      },
+      {
+        "code": "    for char in str:",
+        "note": "`char` is each character in turn, spaces and symbols included."
+      },
+      {
+        "code": "        result = result + char + char",
+        "note": "Add the character two times."
+      },
+      {
+        "code": "    return result",
+        "note": "The doubled string."
+      }
+    ]
+  },
+  "count_hi": {
+    "tests_added": [
+      {
+        "call": "count_hi('hi')",
+        "expected": "1"
+      },
+      {
+        "call": "count_hi('hiho')",
+        "expected": "1"
+      },
+      {
+        "call": "count_hi('hihihi')",
+        "expected": "3"
+      },
+      {
+        "call": "count_hi('h')",
+        "expected": "0"
+      },
+      {
+        "call": "count_hi('')",
+        "expected": "0"
+      },
+      {
+        "call": "count_hi('Hi')",
+        "expected": "0"
+      },
+      {
+        "call": "count_hi('xxhixx')",
+        "expected": "1"
+      },
+      {
+        "call": "count_hi('hhii')",
+        "expected": "1"
+      }
+    ],
+    "explain": "You get a string `str`. The answer is the number of times the two letters \"hi\" appear in it, right next to each other, anywhere: on their own, inside a word, or several times in a row.\n\nCapital letters are different from small letters, so \"Hi\" is not \"hi\".\n\n**Worked example:** `count_hi('ABChi hi')`: \"hi\" appears once right after ABC and once more at the end, so the answer is `2`.",
+    "functions": [
+      {
+        "name": "slicing  [i:i + 2]",
+        "text": "takes the 2 characters starting at position `i`.",
+        "example": "word = \"ocean\"\nprint(word[1:3])    # ce"
+      },
+      {
+        "name": "for i in range(len(...) - 1)",
+        "text": "goes through every position except the last one, so `i + 1` is always still inside the string.",
+        "example": "word = \"tree\"\nfor i in range(len(word) - 1):\n    print(word[i:i + 2])    # tr / re / ee"
+      },
+      {
+        "name": "a counter",
+        "text": "a number that starts at 0 and goes up by 1 each time something happens.",
+        "example": "laps = 0\nlaps = laps + 1\nprint(laps)    # 1"
+      },
+      {
+        "name": ".count()",
+        "text": "a string method that tells how many times some text appears in the string.",
+        "example": "print(\"banana\".count(\"an\"))    # 2"
+      }
+    ],
+    "approach": [
+      "Start a counter at 0.",
+      "Look at every pair of neighbouring characters: positions `i` from 0 to `len(str) - 2`, which is `range(len(str) - 1)`.",
+      "If the pair `str[i:i + 2]` is \"hi\", add 1 to the counter.",
+      "Return the counter. (Shortcut: `str.count(\"hi\")` gives the same answer here.)"
+    ],
+    "solution": [
+      {
+        "code": "def count_hi(str):",
+        "note": "The function gets a string."
+      },
+      {
+        "code": "    total = 0",
+        "note": "No \"hi\" found yet."
+      },
+      {
+        "code": "    for i in range(len(str) - 1):",
+        "note": "Every position where a pair of characters can start."
+      },
+      {
+        "code": "        if str[i:i + 2] == \"hi\":",
+        "note": "The 2 characters starting at `i`."
+      },
+      {
+        "code": "            total = total + 1",
+        "note": "Found one more \"hi\"."
+      },
+      {
+        "code": "    return total",
+        "note": "How many in total. (Shorter version: `return str.count(\"hi\")`.)"
+      }
+    ]
+  },
+  "cat_dog": {
+    "tests_added": [
+      {
+        "call": "cat_dog('catxxdogxxxdog')",
+        "expected": "False"
+      },
+      {
+        "call": "cat_dog('catxdogxdogxcat')",
+        "expected": "True"
+      },
+      {
+        "call": "cat_dog('catxdogxdogxca')",
+        "expected": "False"
+      },
+      {
+        "call": "cat_dog('dogdogcat')",
+        "expected": "False"
+      },
+      {
+        "call": "cat_dog('dogogcat')",
+        "expected": "True"
+      },
+      {
+        "call": "cat_dog('dog')",
+        "expected": "False"
+      },
+      {
+        "call": "cat_dog('cat')",
+        "expected": "False"
+      },
+      {
+        "call": "cat_dog('ca')",
+        "expected": "True"
+      },
+      {
+        "call": "cat_dog('')",
+        "expected": "True"
+      }
+    ],
+    "explain": "You get a string `str`. Find how many times \"cat\" appears in it, and how many times \"dog\" appears. The answer is `True` if those two numbers are equal, and `False` if they are different.\n\nIf neither word appears at all, both numbers are 0, which is equal, so the answer is `True`.\n\n**Worked example:** `cat_dog('1cat1cadodog')`: \"cat\" appears once (after the first 1), and \"dog\" appears once (at the end; \"cado\" and \"dodo\" are not \"dog\"). One and one: the answer is `True`.",
+    "functions": [
+      {
+        "name": "slicing  [i:i + 3]",
+        "text": "takes the 3 characters starting at position `i`.",
+        "example": "word = \"pancake\"\nprint(word[3:6])    # cak"
+      },
+      {
+        "name": "for i in range(len(...) - 2)",
+        "text": "goes through every position where 3 characters still fit.",
+        "example": "word = \"spoon\"\nfor i in range(len(word) - 2):\n    print(word[i:i + 3])    # spo / poo / oon"
+      },
+      {
+        "name": "two counters",
+        "text": "you can keep two separate counts at the same time.",
+        "example": "heads = 0\ntails = 0\nheads = heads + 1\nprint(heads, tails)    # 1 0"
+      },
+      {
+        "name": "return a comparison",
+        "text": "`==` already gives `True` or `False`, so a function can return it directly.",
+        "example": "def same_size(x, y):\n    return len(x) == len(y)"
+      }
+    ],
+    "approach": [
+      "Keep two counters, one for \"cat\" and one for \"dog\", both starting at 0.",
+      "Look at every group of 3 neighbouring characters: `for i in range(len(str) - 2):`, the group is `str[i:i + 3]`.",
+      "If the group is \"cat\", add 1 to the cat counter; if it is \"dog\", add 1 to the dog counter.",
+      "At the end, return whether the two counters are equal: `cats == dogs`."
+    ],
+    "solution": [
+      {
+        "code": "def cat_dog(str):",
+        "note": "The function gets a string."
+      },
+      {
+        "code": "    cats = 0",
+        "note": "How many \"cat\" so far."
+      },
+      {
+        "code": "    dogs = 0",
+        "note": "How many \"dog\" so far."
+      },
+      {
+        "code": "    for i in range(len(str) - 2):",
+        "note": "Every position where 3 characters fit."
+      },
+      {
+        "code": "        piece = str[i:i + 3]",
+        "note": "The 3 characters starting at `i`."
+      },
+      {
+        "code": "        if piece == \"cat\":",
+        "note": "Is it \"cat\"?"
+      },
+      {
+        "code": "            cats = cats + 1",
+        "note": "One more cat."
+      },
+      {
+        "code": "        if piece == \"dog\":",
+        "note": "Is it \"dog\"?"
+      },
+      {
+        "code": "            dogs = dogs + 1",
+        "note": "One more dog."
+      },
+      {
+        "code": "    return cats == dogs",
+        "note": "`True` if the two numbers are the same. (Shorter version: `return str.count(\"cat\") == str.count(\"dog\")`.)"
+      }
+    ]
+  },
+  "count_code": {
+    "tests_added": [
+      {
+        "call": "count_code('cozcop')",
+        "expected": "0"
+      },
+      {
+        "call": "count_code('cozfxxcope')",
+        "expected": "1"
+      },
+      {
+        "call": "count_code('abcxyz')",
+        "expected": "0"
+      },
+      {
+        "call": "count_code('code')",
+        "expected": "1"
+      },
+      {
+        "call": "count_code('ode')",
+        "expected": "0"
+      },
+      {
+        "call": "count_code('c')",
+        "expected": "0"
+      },
+      {
+        "call": "count_code('')",
+        "expected": "0"
+      },
+      {
+        "call": "count_code('AAcodeBBcoleCCccoreDD')",
+        "expected": "3"
+      },
+      {
+        "call": "count_code('AAcodeBBcoleCCccorfDD')",
+        "expected": "2"
+      },
+      {
+        "call": "count_code('coAcodeBcoleccoreDDcoxe')",
+        "expected": "4"
+      }
+    ],
+    "explain": "You get a string `str`. The answer is how many times a 4-letter pattern appears in it: the letters c, o, then any one character, then e. So \"code\", \"cope\", \"cooe\" and \"coze\" all count, but \"coz\" (too short) or \"codx\" (no e) do not.\n\n**Worked example:** `count_code('cozexxcope')`: \"coze\" at the start matches, and \"cope\" at the end matches, so the answer is `2`.",
+    "functions": [
+      {
+        "name": "slicing  [i:i + 2]  and  [position]",
+        "text": "`[i:i + 2]` takes 2 characters starting at `i`; `[i + 3]` is the single character 3 places after `i`.",
+        "example": "word = \"cookie\"\nprint(word[0:2])    # co\nprint(word[0 + 3])  # k"
+      },
+      {
+        "name": "for i in range(len(...) - 3)",
+        "text": "goes through every position where 4 characters still fit.",
+        "example": "word = \"moon\"\nfor i in range(len(word) - 3):\n    print(word[i:i + 4])    # moon"
+      },
+      {
+        "name": "and",
+        "text": "joins two conditions; `True` only if both are `True`.",
+        "example": "size = 8\nprint(size > 5 and size < 10)    # True"
+      },
+      {
+        "name": "a counter",
+        "text": "a number that starts at 0 and goes up by 1 each time something happens.",
+        "example": "found = 0\nfound = found + 1\nprint(found)    # 1"
+      }
+    ],
+    "approach": [
+      "Start a counter at 0.",
+      "Look at every position where 4 characters fit: `for i in range(len(str) - 3):`.",
+      "At position `i`, the first two characters must be \"co\" (`str[i:i + 2] == \"co\"`) and the character 3 places later must be \"e\" (`str[i + 3] == \"e\"`). The third character (`str[i + 2]`) can be anything, so don't check it.",
+      "When both checks are true, add 1. Return the counter at the end."
+    ],
+    "solution": [
+      {
+        "code": "def count_code(str):",
+        "note": "The function gets a string."
+      },
+      {
+        "code": "    total = 0",
+        "note": "Nothing found yet."
+      },
+      {
+        "code": "    for i in range(len(str) - 3):",
+        "note": "Every position where a 4-character pattern fits."
+      },
+      {
+        "code": "        if str[i:i + 2] == \"co\" and str[i + 3] == \"e\":",
+        "note": "Starts with \"co\" and ends with \"e\". The character in between (`str[i + 2]`) is not checked, because any letter is allowed."
+      },
+      {
+        "code": "            total = total + 1",
+        "note": "One more match."
+      },
+      {
+        "code": "    return total",
+        "note": "How many in total."
+      }
+    ]
+  },
+  "end_other": {
+    "tests_added": [
+      {
+        "call": "end_other('Hiabcx', 'bc')",
+        "expected": "False"
+      },
+      {
+        "call": "end_other('abc', 'abc')",
+        "expected": "True"
+      },
+      {
+        "call": "end_other('xyz', '12xyz')",
+        "expected": "True"
+      },
+      {
+        "call": "end_other('xyz', '12xyZ')",
+        "expected": "True"
+      },
+      {
+        "call": "end_other('12xyz', 'xyz')",
+        "expected": "True"
+      },
+      {
+        "call": "end_other('ab', 'ab12')",
+        "expected": "False"
+      },
+      {
+        "call": "end_other('yz', '12xz')",
+        "expected": "False"
+      },
+      {
+        "call": "end_other('Z', '12xz')",
+        "expected": "True"
+      }
+    ],
+    "explain": "You get two strings, `a` and `b`. The answer is `True` if one of them is the ending of the other: `b` is at the very end of `a`, or `a` is at the very end of `b`. Otherwise it is `False`.\n\nCapital and small letters are treated as the same here, so \"ABC\" and \"abc\" match. A string also counts as the ending of itself.\n\n**Worked example:** `end_other('AbC', 'HiaBc')`: ignoring capitals, these are 'abc' and 'hiabc', and 'hiabc' ends with 'abc'. The answer is `True`.",
+    "functions": [
+      {
+        "name": ".lower()",
+        "text": "gives a copy of the string with all letters in lowercase.",
+        "example": "print(\"HeLLo\".lower())    # hello"
+      },
+      {
+        "name": ".endswith()",
+        "text": "checks whether a string ends with some text. The result is `True` or `False`.",
+        "example": "print(\"report.pdf\".endswith(\".pdf\"))    # True\nprint(\"report.pdf\".endswith(\".doc\"))    # False"
+      },
+      {
+        "name": "or",
+        "text": "joins two conditions; `True` if at least one is `True`.",
+        "example": "print(False or True)    # True"
+      },
+      {
+        "name": "reusing a name",
+        "text": "you can store a changed version back under the same name.",
+        "example": "city = \"PARIS\"\ncity = city.lower()\nprint(city)    # paris"
+      }
+    ],
+    "approach": [
+      "Make both strings lowercase first, so capitals don't matter: `a = a.lower()` and `b = b.lower()`.",
+      "Check both directions: `a.endswith(b)` and `b.endswith(a)`.",
+      "Either one is enough, so return them joined with `or`."
+    ],
+    "solution": [
+      {
+        "code": "def end_other(a, b):",
+        "note": "Two strings."
+      },
+      {
+        "code": "    a = a.lower()",
+        "note": "Lowercase copy of `a`, so capital letters don't matter."
+      },
+      {
+        "code": "    b = b.lower()",
+        "note": "The same for `b`."
+      },
+      {
+        "code": "    return a.endswith(b) or b.endswith(a)",
+        "note": "`True` if `b` is at the end of `a`, or `a` is at the end of `b`."
+      }
+    ]
+  },
+  "xyz_there": {
+    "tests_added": [
+      {
+        "call": "xyz_there('xyz')",
+        "expected": "True"
+      },
+      {
+        "call": "xyz_there('.xyz')",
+        "expected": "False"
+      },
+      {
+        "call": "xyz_there('xyz.xyz')",
+        "expected": "True"
+      },
+      {
+        "call": "xyz_there('.xyz.xyz')",
+        "expected": "False"
+      },
+      {
+        "call": "xyz_there('abc.xxyz')",
+        "expected": "True"
+      },
+      {
+        "call": "xyz_there('12.xyz')",
+        "expected": "False"
+      },
+      {
+        "call": "xyz_there('12xyz')",
+        "expected": "True"
+      },
+      {
+        "call": "xyz_there('x.yz')",
+        "expected": "False"
+      },
+      {
+        "call": "xyz_there('')",
+        "expected": "False"
+      },
+      {
+        "call": "xyz_there('abc.xyzxyz')",
+        "expected": "True"
+      }
+    ],
+    "explain": "You get a string `str`. The answer is `True` if \"xyz\" appears somewhere in it without a period (.) right before it. If every \"xyz\" in the string has a period just before it, or there is no \"xyz\" at all, the answer is `False`.\n\nAn \"xyz\" at the very start of the string has nothing before it, so it is fine.\n\n**Worked example:** `xyz_there('abc.xyz')`: the only \"xyz\" has a period right before it, so the answer is `False`. In `xyz_there('xyz.abc')` the \"xyz\" is at the start, so the answer is `True`.",
+    "functions": [
+      {
+        "name": "slicing  [i:i + 3]",
+        "text": "takes the 3 characters starting at position `i`.",
+        "example": "word = \"window\"\nprint(word[2:5])    # ndo"
+      },
+      {
+        "name": "[i - 1]",
+        "text": "the character just before position `i`. Careful: at position 0, `[0 - 1]` is position -1, which means the LAST character.",
+        "example": "word = \"lamp\"\ni = 2\nprint(word[i - 1])    # a\nprint(word[0 - 1])    # p"
+      },
+      {
+        "name": "!=",
+        "text": "checks whether two values are different.",
+        "example": "print(\"a\" != \"b\")    # True"
+      },
+      {
+        "name": "or",
+        "text": "joins two conditions; `True` if at least one is `True`. Python stops as soon as the left side is `True`.",
+        "example": "n = 0\nprint(n == 0 or 10 / n > 1)    # True (10 / n is never done)"
+      },
+      {
+        "name": "return inside a loop",
+        "text": "`return` ends the whole function straight away, even in the middle of a loop.",
+        "example": "def find_seven(numbers):\n    for x in numbers:\n        if x == 7:\n            return True\n    return False"
+      }
+    ],
+    "approach": [
+      "Look at every position where 3 characters fit: `for i in range(len(str) - 2):`.",
+      "When `str[i:i + 3]` is \"xyz\", check what comes just before it.",
+      "It's a good \"xyz\" if it's at the very start (`i == 0`) or the character before it is not a period (`str[i - 1] != \".\"`). Check `i == 0` first: at position 0, `str[i - 1]` would look at the last character instead.",
+      "If you find a good one, return `True`. If the loop ends without one, return `False`."
+    ],
+    "solution": [
+      {
+        "code": "def xyz_there(str):",
+        "note": "The function gets a string."
+      },
+      {
+        "code": "    for i in range(len(str) - 2):",
+        "note": "Every position where 3 characters fit."
+      },
+      {
+        "code": "        if str[i:i + 3] == \"xyz\":",
+        "note": "Found an \"xyz\" starting at `i`."
+      },
+      {
+        "code": "            if i == 0 or str[i - 1] != \".\":",
+        "note": "At the very start, or not after a period. Because of `or`, `str[i - 1]` is only looked at when `i` is not 0."
+      },
+      {
+        "code": "                return True",
+        "note": "A good \"xyz\": done."
+      },
+      {
+        "code": "    return False",
+        "note": "No good \"xyz\" anywhere."
+      }
+    ]
+  }
+}
