@@ -73,8 +73,19 @@ def solution_pieces(solution_code):
         match = re.match(r"^(?:if|elif|while|return)\s+(.+?):?$", stripped)
         if match:
             pieces.add(match.group(1))
-    # A single name on its own (like `total`) gives nothing away.
-    return {p for p in pieces if len(normalize(p)) >= 4 and not p.isidentifier()}
+    # A single name on its own (like `total`) or a plain value (like "7:00",
+    # which the problem statement itself gives) gives nothing away.
+    return {p for p in pieces
+            if len(normalize(p)) >= 4 and not p.isidentifier() and not is_plain_value(p)}
+
+
+def is_plain_value(code):
+    """True for a fixed value like 20, "off" or [3, 1, 4]."""
+    try:
+        ast.literal_eval(code)
+        return True
+    except (ValueError, SyntaxError):
+        return False
 
 
 def check_spoilers(exercise, help_texts, solution_code):
