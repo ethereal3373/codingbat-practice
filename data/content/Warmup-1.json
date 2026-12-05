@@ -1,7 +1,10 @@
 {
   "sleep_in": {
     "tests_added": [
-      {"call": "sleep_in(True, True)", "expected": "True"}
+      {
+        "call": "sleep_in(True, True)",
+        "expected": "True"
+      }
     ],
     "explain": "The function receives two pieces of information. Each one is either `True` or `False`:\n\n- `weekday` tells you whether today is a weekday (Monday to Friday).\n- `vacation` tells you whether we are on vacation.\n\nWe get to sleep in on days that are not weekdays, and also on any day while we are on vacation. The function answers the question \"Do we sleep in today?\" with `True` (yes) or `False` (no).\n\n**Worked example:** `sleep_in(True, False)` means \"today is a weekday, and we are not on vacation\". That's an ordinary working day, so there is no sleeping in: the answer is `False`.",
     "functions": [
@@ -34,17 +37,34 @@
       "In every other case (`else`), return `False`."
     ],
     "solution": [
-      {"code": "def sleep_in(weekday, vacation):", "note": "The function gets two booleans: `weekday` and `vacation`."},
-      {"code": "    if not weekday or vacation:", "note": "`not weekday` is `True` on days that are not weekdays. With `or`, the condition is `True` if it's a day off, or we're on vacation, or both."},
-      {"code": "        return True", "note": "In that case we sleep in."},
-      {"code": "    else:", "note": "Every other case: a weekday without vacation."},
-      {"code": "        return False", "note": "No sleeping in. (Shorter version of the whole function: `return not weekday or vacation`.)"}
+      {
+        "code": "def sleep_in(weekday, vacation):",
+        "note": "The function gets two booleans: `weekday` and `vacation`."
+      },
+      {
+        "code": "    if not weekday or vacation:",
+        "note": "`not weekday` is `True` on days that are not weekdays. With `or`, the condition is `True` if it's a day off, or we're on vacation, or both."
+      },
+      {
+        "code": "        return True",
+        "note": "In that case we sleep in."
+      },
+      {
+        "code": "    else:",
+        "note": "Every other case: a weekday without vacation."
+      },
+      {
+        "code": "        return False",
+        "note": "No sleeping in. (Shorter version of the whole function: `return not weekday or vacation`.)"
+      }
     ]
   },
-
   "monkey_trouble": {
     "tests_added": [
-      {"call": "monkey_trouble(False, True)", "expected": "False"}
+      {
+        "call": "monkey_trouble(False, True)",
+        "expected": "False"
+      }
     ],
     "explain": "There are two monkeys, called a and b. You are told whether each monkey is smiling: `a_smile` is about monkey a, and `b_smile` is about monkey b. Each value is `True` (smiling) or `False` (not smiling).\n\nWe are in trouble in two situations: when both monkeys are smiling, and when neither of them is smiling. The function answers \"Are we in trouble?\" with `True` or `False`.\n\n**Worked example:** `monkey_trouble(True, False)` means monkey a is smiling and monkey b is not. Only one of them is smiling, which is neither of the two trouble situations, so the answer is `False`.",
     "functions": [
@@ -83,21 +103,50 @@
       "Shortcut you may notice afterwards: both situations mean \"the two values are the same\", so `a_smile == b_smile` gives the same answer."
     ],
     "solution": [
-      {"code": "def monkey_trouble(a_smile, b_smile):", "note": "The function gets two booleans, one for each monkey."},
-      {"code": "    if (a_smile and b_smile) or (not a_smile and not b_smile):", "note": "The first bracket is \"both smile\", the second is \"neither smiles\". `or` makes the whole condition `True` if either one is true."},
-      {"code": "        return True", "note": "One of the two trouble situations: we're in trouble."},
-      {"code": "    else:", "note": "Otherwise exactly one monkey is smiling."},
-      {"code": "        return False", "note": "No trouble. (Shorter version: `return a_smile == b_smile`, since trouble means both values are equal.)"}
+      {
+        "code": "def monkey_trouble(a_smile, b_smile):",
+        "note": "The function gets two booleans, one for each monkey."
+      },
+      {
+        "code": "    if (a_smile and b_smile) or (not a_smile and not b_smile):",
+        "note": "The first bracket is \"both smile\", the second is \"neither smiles\". `or` makes the whole condition `True` if either one is true."
+      },
+      {
+        "code": "        return True",
+        "note": "One of the two trouble situations: we're in trouble."
+      },
+      {
+        "code": "    else:",
+        "note": "Otherwise exactly one monkey is smiling."
+      },
+      {
+        "code": "        return False",
+        "note": "No trouble. (Shorter version: `return a_smile == b_smile`, since trouble means both values are equal.)"
+      }
     ]
   },
-
   "sum_double": {
     "tests_added": [
-      {"call": "sum_double(3, 3)", "expected": "12"},
-      {"call": "sum_double(0, 0)", "expected": "0"},
-      {"call": "sum_double(-1, 0)", "expected": "-1"},
-      {"call": "sum_double(-2, -2)", "expected": "-8"},
-      {"call": "sum_double(10, 1)", "expected": "11"}
+      {
+        "call": "sum_double(3, 3)",
+        "expected": "12"
+      },
+      {
+        "call": "sum_double(0, 0)",
+        "expected": "0"
+      },
+      {
+        "call": "sum_double(-1, 0)",
+        "expected": "-1"
+      },
+      {
+        "call": "sum_double(-2, -2)",
+        "expected": "-8"
+      },
+      {
+        "call": "sum_double(10, 1)",
+        "expected": "11"
+      }
     ],
     "explain": "You get two whole numbers, `a` and `b`. Usually the answer is simply the two numbers added together.\n\nThere is one exception: when the two numbers are the same, the answer is double their sum (twice as much).\n\n**Worked example:** `sum_double(2, 2)`. The numbers are the same, so this is the exception. Their sum is 4, and double 4 is 8. The answer is `8`.\n\nCompare with `sum_double(3, 2)`: the numbers are different, so the answer is just their sum, `5`.",
     "functions": [
@@ -129,11 +178,747 @@
       "Otherwise, return `total` as it is."
     ],
     "solution": [
-      {"code": "def sum_double(a, b):", "note": "The function gets two integers, `a` and `b`."},
-      {"code": "    total = a + b", "note": "Add them and keep the result in `total`. (We avoid the name `sum`, because it is already a built-in Python function.)"},
-      {"code": "    if a == b:", "note": "`==` checks whether the two numbers are equal."},
-      {"code": "        return total * 2", "note": "Same numbers: return double the sum."},
-      {"code": "    return total", "note": "Different numbers: return the sum. We don't need `else` here, because `return` already ended the function when the numbers were equal."}
+      {
+        "code": "def sum_double(a, b):",
+        "note": "The function gets two integers, `a` and `b`."
+      },
+      {
+        "code": "    total = a + b",
+        "note": "Add them and keep the result in `total`. (We avoid the name `sum`, because it is already a built-in Python function.)"
+      },
+      {
+        "code": "    if a == b:",
+        "note": "`==` checks whether the two numbers are equal."
+      },
+      {
+        "code": "        return total * 2",
+        "note": "Same numbers: return double the sum."
+      },
+      {
+        "code": "    return total",
+        "note": "Different numbers: return the sum. We don't need `else` here, because `return` already ended the function when the numbers were equal."
+      }
+    ]
+  },
+  "diff21": {
+    "tests_added": [
+      {
+        "call": "diff21(0)",
+        "expected": "21"
+      },
+      {
+        "call": "diff21(1)",
+        "expected": "20"
+      },
+      {
+        "call": "diff21(22)",
+        "expected": "2"
+      },
+      {
+        "call": "diff21(25)",
+        "expected": "8"
+      },
+      {
+        "call": "diff21(30)",
+        "expected": "18"
+      },
+      {
+        "call": "diff21(-10)",
+        "expected": "31"
+      },
+      {
+        "call": "diff21(50)",
+        "expected": "58"
+      }
+    ],
+    "explain": "You get a whole number `n`. The question is how far `n` is from 21: the distance between the two numbers, which is never negative. For example, 19 and 23 are both 2 away from 21.\n\n- If `n` is 21 or less, the answer is that distance.\n- If `n` is bigger than 21, the answer is double that distance.\n\n**Worked example:** `diff21(19)`: 19 is 2 away from 21, and it is not over 21, so the answer is `2`. With `diff21(25)`: 25 is 4 away from 21, but it is over 21, so the answer is double 4, which is `8`.",
+    "functions": [
+      {
+        "name": "abs()",
+        "text": "gives the absolute value of a number: the number without its minus sign. It is never negative.",
+        "example": "print(abs(-7))    # 7\nprint(abs(3))     # 3"
+      },
+      {
+        "name": "-  and  *",
+        "text": "subtract and multiply numbers.",
+        "example": "print(10 - 4)    # 6\nprint(6 * 2)     # 12"
+      },
+      {
+        "name": ">",
+        "text": "checks whether the number on the left is bigger than the one on the right. The result is `True` or `False`.",
+        "example": "speed = 130\nprint(speed > 120)    # True"
+      },
+      {
+        "name": "if / else",
+        "text": "runs one block of code when a condition is `True`, and the other block when it is `False`.",
+        "example": "minutes = 75\nif minutes > 60:\n    print(\"over an hour\")\nelse:\n    print(\"an hour or less\")"
+      }
+    ],
+    "approach": [
+      "Work out the distance between `n` and 21 with `abs(n - 21)`. Subtracting alone could give a negative number; `abs()` removes the minus sign.",
+      "Save that distance in a variable, for example `difference`, because you need it in both cases.",
+      "Check whether `n` is over 21 with `n > 21`. If it is, return `difference * 2`.",
+      "Otherwise, return `difference` as it is."
+    ],
+    "solution": [
+      {
+        "code": "def diff21(n):",
+        "note": "The function gets one integer, `n`."
+      },
+      {
+        "code": "    difference = abs(n - 21)",
+        "note": "`n - 21` can be negative (for example 19 - 21 is -2), so `abs()` turns it into the distance, which is always positive or zero."
+      },
+      {
+        "code": "    if n > 21:",
+        "note": "Is `n` over 21?"
+      },
+      {
+        "code": "        return difference * 2",
+        "note": "Yes: return double the distance."
+      },
+      {
+        "code": "    return difference",
+        "note": "No: return the distance. We only get here if the `return` above didn't run, so no `else` is needed."
+      }
+    ]
+  },
+  "parrot_trouble": {
+    "tests_added": [
+      {
+        "call": "parrot_trouble(True, 21)",
+        "expected": "True"
+      },
+      {
+        "call": "parrot_trouble(True, 20)",
+        "expected": "False"
+      },
+      {
+        "call": "parrot_trouble(True, 23)",
+        "expected": "True"
+      },
+      {
+        "call": "parrot_trouble(False, 23)",
+        "expected": "False"
+      },
+      {
+        "call": "parrot_trouble(True, 0)",
+        "expected": "True"
+      },
+      {
+        "call": "parrot_trouble(True, 12)",
+        "expected": "False"
+      },
+      {
+        "call": "parrot_trouble(False, 12)",
+        "expected": "False"
+      }
+    ],
+    "explain": "`talking` is `True` when the parrot is talking. `hour` is the time of day as a whole number, from 0 (midnight) to 23 (11 in the evening).\n\nWe are in trouble only when the parrot is talking at a bad time: early in the morning (before 7) or late in the evening (after 20). If the parrot is quiet, there is never any trouble.\n\n**Worked example:** `parrot_trouble(True, 6)`: the parrot is talking and it is 6 in the morning, which is before 7. That's trouble, so the answer is `True`. With `parrot_trouble(True, 7)` it is exactly 7, which is not before 7, so the answer is `False`.",
+    "functions": [
+      {
+        "name": "<  and  >",
+        "text": "compare two numbers: smaller than, bigger than. The result is `True` or `False`.",
+        "example": "price = 45\nprint(price < 50)    # True\nprint(price > 50)    # False"
+      },
+      {
+        "name": "and",
+        "text": "joins two conditions. The result is `True` only if both are `True`.",
+        "example": "has_key = True\ndoor_locked = True\nprint(has_key and door_locked)    # True"
+      },
+      {
+        "name": "or",
+        "text": "joins two conditions. The result is `True` if at least one of them is `True`.",
+        "example": "is_holiday = False\nis_sunday = True\nprint(is_holiday or is_sunday)    # True"
+      },
+      {
+        "name": "( ) in conditions",
+        "text": "brackets decide which part of a condition is worked out first, just like in maths.",
+        "example": "age = 70\nhas_ticket = False\nprint(has_ticket or (age > 65))    # True"
+      },
+      {
+        "name": "if / else",
+        "text": "runs one block of code when a condition is `True`, and the other block when it is `False`.",
+        "example": "rain_mm = 2\nif rain_mm > 0:\n    print(\"take an umbrella\")\nelse:\n    print(\"no umbrella\")"
+      }
+    ],
+    "approach": [
+      "First describe a bad time: the hour is before 7 or after 20. In Python: `hour < 7 or hour > 20`.",
+      "Trouble needs two things together: the parrot is talking, and it's a bad time. Join them with `and`.",
+      "Put the bad-time part in brackets: `talking and (hour < 7 or hour > 20)`. The brackets make Python work out the `or` first.",
+      "If that whole condition is true, return `True`; otherwise return `False`."
+    ],
+    "solution": [
+      {
+        "code": "def parrot_trouble(talking, hour):",
+        "note": "The function gets a boolean (`talking`) and an integer (`hour`)."
+      },
+      {
+        "code": "    if talking and (hour < 7 or hour > 20):",
+        "note": "The bracket is the bad time (before 7 or after 20). `and` means we need both: the parrot talking and a bad time."
+      },
+      {
+        "code": "        return True",
+        "note": "Talking at a bad time: trouble."
+      },
+      {
+        "code": "    else:",
+        "note": "Every other case: quiet parrot, or a normal hour."
+      },
+      {
+        "code": "        return False",
+        "note": "No trouble."
+      }
+    ]
+  },
+  "makes10": {
+    "tests_added": [
+      {
+        "call": "makes10(10, 1)",
+        "expected": "True"
+      },
+      {
+        "call": "makes10(1, 10)",
+        "expected": "True"
+      },
+      {
+        "call": "makes10(10, 10)",
+        "expected": "True"
+      },
+      {
+        "call": "makes10(5, 5)",
+        "expected": "True"
+      },
+      {
+        "call": "makes10(8, 3)",
+        "expected": "False"
+      },
+      {
+        "call": "makes10(0, 0)",
+        "expected": "False"
+      },
+      {
+        "call": "makes10(13, -3)",
+        "expected": "True"
+      },
+      {
+        "call": "makes10(11, 0)",
+        "expected": "False"
+      }
+    ],
+    "explain": "You get two whole numbers, `a` and `b`. The answer is `True` if at least one of these is true:\n\n- `a` is 10\n- `b` is 10\n- the two numbers added together make 10\n\nOtherwise the answer is `False`.\n\n**Worked example:** `makes10(1, 9)`: neither number is 10, but 1 plus 9 makes 10, so the answer is `True`. With `makes10(9, 9)`: neither number is 10, and 9 plus 9 is 18, so the answer is `False`.",
+    "functions": [
+      {
+        "name": "==",
+        "text": "checks whether two values are equal. The result is `True` or `False`.",
+        "example": "print(7 == 7)    # True\nprint(7 == 8)    # False"
+      },
+      {
+        "name": "+",
+        "text": "adds numbers. You can compare the result straight away.",
+        "example": "print(3 + 4 == 7)    # True"
+      },
+      {
+        "name": "or",
+        "text": "joins conditions. The result is `True` if at least one of them is `True`. You can join more than two.",
+        "example": "day = \"Sat\"\nprint(day == \"Sat\" or day == \"Sun\" or day == \"Mon\")    # True"
+      },
+      {
+        "name": "if / else",
+        "text": "runs one block of code when a condition is `True`, and the other block when it is `False`.",
+        "example": "coins = 3\nif coins == 0:\n    print(\"empty\")\nelse:\n    print(\"some coins\")"
+      }
+    ],
+    "approach": [
+      "Write the three situations as conditions: `a == 10`, `b == 10` and `a + b == 10`.",
+      "Any one of them is enough, so join all three with `or`.",
+      "If the joined condition is true, return `True`; otherwise return `False`."
+    ],
+    "solution": [
+      {
+        "code": "def makes10(a, b):",
+        "note": "The function gets two integers."
+      },
+      {
+        "code": "    if a == 10 or b == 10 or a + b == 10:",
+        "note": "Three checks joined with `or`: the whole condition is `True` if any one of them is `True`. Python adds `a + b` before comparing with `== 10`."
+      },
+      {
+        "code": "        return True",
+        "note": "At least one situation is true."
+      },
+      {
+        "code": "    else:",
+        "note": "None of them is true."
+      },
+      {
+        "code": "        return False",
+        "note": "So the answer is `False`."
+      }
+    ]
+  },
+  "near_hundred": {
+    "tests_added": [
+      {
+        "call": "near_hundred(110)",
+        "expected": "True"
+      },
+      {
+        "call": "near_hundred(111)",
+        "expected": "False"
+      },
+      {
+        "call": "near_hundred(100)",
+        "expected": "True"
+      },
+      {
+        "call": "near_hundred(150)",
+        "expected": "False"
+      },
+      {
+        "call": "near_hundred(189)",
+        "expected": "False"
+      },
+      {
+        "call": "near_hundred(190)",
+        "expected": "True"
+      },
+      {
+        "call": "near_hundred(200)",
+        "expected": "True"
+      },
+      {
+        "call": "near_hundred(210)",
+        "expected": "True"
+      },
+      {
+        "call": "near_hundred(211)",
+        "expected": "False"
+      },
+      {
+        "call": "near_hundred(0)",
+        "expected": "False"
+      },
+      {
+        "call": "near_hundred(-100)",
+        "expected": "False"
+      }
+    ],
+    "explain": "You get a whole number `n`. The answer is `True` when `n` is close to 100 or close to 200, where \"close\" means at most 10 away. Exactly 10 away still counts as close, so both 90 and 110 are close to 100. Otherwise the answer is `False`.\n\n**Worked example:** `near_hundred(93)`: 93 is 7 away from 100, which is not more than 10, so the answer is `True`. `near_hundred(89)` is 11 away from 100 and far away from 200, so the answer is `False`.",
+    "functions": [
+      {
+        "name": "abs()",
+        "text": "gives the absolute value of a number: the number without its minus sign. It is never negative.",
+        "example": "print(abs(-15))    # 15\nprint(abs(4))      # 4"
+      },
+      {
+        "name": "<=",
+        "text": "checks \"smaller than or equal to\". The result is `True` or `False`.",
+        "example": "bags = 2\nprint(bags <= 2)    # True\nprint(bags <= 1)    # False"
+      },
+      {
+        "name": "or",
+        "text": "joins two conditions. The result is `True` if at least one of them is `True`.",
+        "example": "is_member = False\nhas_coupon = True\nprint(is_member or has_coupon)    # True"
+      },
+      {
+        "name": "if / else",
+        "text": "runs one block of code when a condition is `True`, and the other block when it is `False`.",
+        "example": "battery = 8\nif battery <= 10:\n    print(\"low battery\")\nelse:\n    print(\"ok\")"
+      }
+    ],
+    "approach": [
+      "The distance between `n` and 100 is `abs(n - 100)`. `abs()` makes it positive whether `n` is below or above 100.",
+      "\"Close to 100\" means that distance is 10 or less: `abs(n - 100) <= 10`.",
+      "Do the same for 200: `abs(n - 200) <= 10`.",
+      "Either one is enough, so join them with `or`, and return `True` if it's true, `False` otherwise."
+    ],
+    "solution": [
+      {
+        "code": "def near_hundred(n):",
+        "note": "The function gets one integer, `n`."
+      },
+      {
+        "code": "    if abs(n - 100) <= 10 or abs(n - 200) <= 10:",
+        "note": "`abs(n - 100)` is how far `n` is from 100 (always positive). `<= 10` means \"at most 10 away\". The same check for 200, joined with `or`."
+      },
+      {
+        "code": "        return True",
+        "note": "Close to 100 or to 200."
+      },
+      {
+        "code": "    else:",
+        "note": "Far from both."
+      },
+      {
+        "code": "        return False",
+        "note": "So the answer is `False`."
+      }
+    ]
+  },
+  "pos_neg": {
+    "tests_added": [
+      {
+        "call": "pos_neg(1, 1, False)",
+        "expected": "False"
+      },
+      {
+        "call": "pos_neg(-1, -1, False)",
+        "expected": "False"
+      },
+      {
+        "call": "pos_neg(5, -5, False)",
+        "expected": "True"
+      },
+      {
+        "call": "pos_neg(1, -1, True)",
+        "expected": "False"
+      },
+      {
+        "call": "pos_neg(-1, 1, True)",
+        "expected": "False"
+      },
+      {
+        "call": "pos_neg(1, 1, True)",
+        "expected": "False"
+      },
+      {
+        "call": "pos_neg(-1, -1, True)",
+        "expected": "True"
+      },
+      {
+        "call": "pos_neg(0, -1, False)",
+        "expected": "False"
+      },
+      {
+        "call": "pos_neg(-6, 0, True)",
+        "expected": "False"
+      }
+    ],
+    "explain": "You get two whole numbers, `a` and `b`, and a third value, `negative`, which is `True` or `False`. It changes what you are asked:\n\n- When `negative` is `False`: the answer is `True` if one number is positive and the other one is negative (in either order).\n- When `negative` is `True`: the answer is `True` only if both numbers are negative.\n\nIn every other situation the answer is `False`. Remember that zero is neither positive nor negative.\n\n**Worked example:** `pos_neg(1, -1, False)`: `negative` is `False`, so the question is \"is one positive and one negative?\". 1 is positive and -1 is negative, so the answer is `True`. With `pos_neg(-4, -5, True)`: `negative` is `True`, so the question is \"are both negative?\". They are, so the answer is `True`.",
+    "functions": [
+      {
+        "name": "<  and  >",
+        "text": "compare a number with another, for example with 0. The result is `True` or `False`.",
+        "example": "temperature = -3\nprint(temperature < 0)    # True\nprint(temperature > 0)    # False"
+      },
+      {
+        "name": "and  /  or",
+        "text": "`and` is `True` only if both sides are `True`; `or` is `True` if at least one side is `True`.",
+        "example": "hungry = True\nhas_food = False\nprint(hungry and has_food)    # False\nprint(hungry or has_food)     # True"
+      },
+      {
+        "name": "( ) in conditions",
+        "text": "brackets group parts of a long condition, so it is worked out in the right order.",
+        "example": "x = 4\ny = 9\nprint((x > 3 and y > 3) or x == 0)    # True"
+      },
+      {
+        "name": "return a condition",
+        "text": "a condition is already `True` or `False`, so a function can return it directly.",
+        "example": "def is_adult(age):\n    return age >= 18\n\nprint(is_adult(20))    # True"
+      },
+      {
+        "name": "if / else",
+        "text": "runs one block of code when a condition is `True`, and the other block when it is `False`. A boolean on its own can be the condition.",
+        "example": "dark_mode = True\nif dark_mode:\n    print(\"black background\")\nelse:\n    print(\"white background\")"
+      }
+    ],
+    "approach": [
+      "Split the problem in two with `if negative:` and `else:`, because the question is different in each case.",
+      "When `negative` is `True`, both numbers must be negative: `a < 0 and b < 0`. Return that.",
+      "When `negative` is `False`, there are two good orders: `a` negative and `b` positive (`a < 0 and b > 0`), or `a` positive and `b` negative (`a > 0 and b < 0`).",
+      "Join those two with `or`, each in brackets, and return the result."
+    ],
+    "solution": [
+      {
+        "code": "def pos_neg(a, b, negative):",
+        "note": "Two integers, and a boolean that changes the question."
+      },
+      {
+        "code": "    if negative:",
+        "note": "`negative` is already `True` or `False`, so it can be the condition on its own."
+      },
+      {
+        "code": "        return a < 0 and b < 0",
+        "note": "Both must be negative. The comparison gives `True` or `False`, and we return it directly."
+      },
+      {
+        "code": "    else:",
+        "note": "`negative` is `False`: we want one positive and one negative."
+      },
+      {
+        "code": "        return (a < 0 and b > 0) or (a > 0 and b < 0)",
+        "note": "First bracket: `a` negative, `b` positive. Second bracket: the other way round. Either one is fine, so `or`. (Zero fails both, because 0 is not `> 0` and not `< 0`.)"
+      }
+    ]
+  },
+  "not_string": {
+    "tests_added": [
+      {
+        "call": "not_string('is not')",
+        "expected": "'not is not'"
+      },
+      {
+        "call": "not_string('not')",
+        "expected": "'not'"
+      },
+      {
+        "call": "not_string('no')",
+        "expected": "'not no'"
+      },
+      {
+        "call": "not_string('nothing')",
+        "expected": "'nothing'"
+      },
+      {
+        "call": "not_string('')",
+        "expected": "'not '"
+      }
+    ],
+    "explain": "You get a string, `str`. Usually the answer is the same string with the word \"not\" and a space put in front of it.\n\nBut if the string already starts with the three letters \"not\", give it back unchanged. This is only about the first three letters, so a word like 'nothing' also starts with \"not\".\n\n**Worked example:** `not_string('candy')`: 'candy' does not start with \"not\", so the answer is `'not candy'`. With `not_string('not bad')` the string already starts with \"not\", so the answer is the same string, `'not bad'`.",
+    "functions": [
+      {
+        "name": ".startswith()",
+        "text": "checks whether a string begins with some text. The result is `True` or `False`.",
+        "example": "filename = \"photo_2024.jpg\"\nprint(filename.startswith(\"photo\"))    # True\nprint(filename.startswith(\"video\"))    # False"
+      },
+      {
+        "name": "+ with strings",
+        "text": "joins two strings into a new one.",
+        "example": "first = \"sun\"\nsecond = \"flower\"\nprint(first + second)    # sunflower"
+      },
+      {
+        "name": "if / else",
+        "text": "runs one block of code when a condition is `True`, and the other block when it is `False`.",
+        "example": "answer = \"yes\"\nif answer == \"yes\":\n    print(\"great\")\nelse:\n    print(\"maybe later\")"
+      }
+    ],
+    "approach": [
+      "Check whether the string already begins with \"not\": `str.startswith(\"not\")`.",
+      "If it does, return `str` unchanged.",
+      "Otherwise, build the new string by joining \"not \" (with the space) in front: `\"not \" + str`, and return it."
+    ],
+    "solution": [
+      {
+        "code": "def not_string(str):",
+        "note": "The function gets a string. (CodingBat calls it `str`, which is also the name of Python's `str()` function. It works here, but in your own code a name like `text` is better.)"
+      },
+      {
+        "code": "    if str.startswith(\"not\"):",
+        "note": "`True` if the first letters are \"not\"."
+      },
+      {
+        "code": "        return str",
+        "note": "Already starts with \"not\": give it back unchanged."
+      },
+      {
+        "code": "    else:",
+        "note": "It doesn't start with \"not\"."
+      },
+      {
+        "code": "        return \"not \" + str",
+        "note": "Join \"not \" (with a space at the end) in front of the string."
+      }
+    ]
+  },
+  "missing_char": {
+    "tests_added": [
+      {
+        "call": "missing_char('kitten', 5)",
+        "expected": "'kitte'"
+      },
+      {
+        "call": "missing_char('Hi', 0)",
+        "expected": "'i'"
+      },
+      {
+        "call": "missing_char('Hi', 1)",
+        "expected": "'H'"
+      },
+      {
+        "call": "missing_char('code', 2)",
+        "expected": "'coe'"
+      },
+      {
+        "call": "missing_char('a', 0)",
+        "expected": "''"
+      }
+    ],
+    "explain": "You get a string `str` and a whole number `n`. The number is a position in the string, and positions are numbered from 0: position 0 is the first character, position 1 the second, and so on.\n\nThe answer is the string with the character at position `n` taken out. The other characters stay in the same order.\n\n**Worked example:** `missing_char('kitten', 1)`: the positions are k=0, i=1, t=2, t=3, e=4, n=5. Position 1 is 'i'. Take it out and you get `'ktten'`.",
+    "functions": [
+      {
+        "name": "slicing  [start:end]",
+        "text": "takes a piece of a string, from position `start` up to (but not including) position `end`. Leave one side empty to go to the beginning or the end.",
+        "example": "word = \"sunflower\"\nprint(word[0:3])    # sun\nprint(word[:3])     # sun\nprint(word[3:])     # flower\nprint(word[2:5])    # nfl"
+      },
+      {
+        "name": "+ with strings",
+        "text": "joins two strings into a new one.",
+        "example": "print(\"rain\" + \"bow\")    # rainbow"
+      }
+    ],
+    "approach": [
+      "Think of the answer as two pieces: everything before position `n`, and everything after it.",
+      "The part before is `str[:n]`. It stops just before position `n`, so the removed character is not included.",
+      "The part after starts one position later: `str[n + 1:]`.",
+      "Join the two pieces with `+` and return the result."
+    ],
+    "solution": [
+      {
+        "code": "def missing_char(str, n):",
+        "note": "A string and the position of the character to remove."
+      },
+      {
+        "code": "    front = str[:n]",
+        "note": "Everything before position `n` (the end of a slice is not included)."
+      },
+      {
+        "code": "    back = str[n + 1:]",
+        "note": "Everything after position `n`, until the end."
+      },
+      {
+        "code": "    return front + back",
+        "note": "Join the two pieces: the character at `n` is the only one missing."
+      }
+    ]
+  },
+  "front_back": {
+    "tests_added": [
+      {
+        "call": "front_back('aavJ')",
+        "expected": "'Java'"
+      },
+      {
+        "call": "front_back('hello')",
+        "expected": "'oellh'"
+      },
+      {
+        "call": "front_back('xyz')",
+        "expected": "'zyx'"
+      },
+      {
+        "call": "front_back('Chocolate')",
+        "expected": "'ehocolatC'"
+      },
+      {
+        "call": "front_back('')",
+        "expected": "''"
+      }
+    ],
+    "explain": "You get a string `str`. The answer is a new string where the first character and the last character have swapped places. Everything in between stays as it is.\n\nA string with only one character stays the same (its first and last character are the same one). An empty string '' also stays the same.\n\n**Worked example:** `front_back('code')`: the first character is 'c' and the last is 'e'. Swap them and keep 'od' in the middle: the answer is `'eodc'`.",
+    "functions": [
+      {
+        "name": "len()",
+        "text": "gives the number of characters in a string.",
+        "example": "print(len(\"pizza\"))    # 5\nprint(len(\"\"))         # 0"
+      },
+      {
+        "name": "[position]",
+        "text": "gets one character. Position 0 is the first; position -1 is the last.",
+        "example": "city = \"Paris\"\nprint(city[0])     # P\nprint(city[-1])    # s"
+      },
+      {
+        "name": "slicing  [start:end]",
+        "text": "takes a piece of a string from `start` up to (not including) `end`. Negative positions count from the end.",
+        "example": "city = \"Madrid\"\nprint(city[1:4])     # adr\nprint(city[2:-1])    # dri"
+      },
+      {
+        "name": "+ with strings",
+        "text": "joins strings into a new one.",
+        "example": "print(\"a\" + \"b\" + \"c\")    # abc"
+      },
+      {
+        "name": "if",
+        "text": "runs a block of code only when a condition is `True`.",
+        "example": "items = 0\nif items == 0:\n    print(\"the basket is empty\")"
+      }
+    ],
+    "approach": [
+      "Very short strings are special: if the length is 0 or 1, there is nothing to swap, so return the string as it is (`len(str) <= 1`).",
+      "Otherwise take the three parts: the first character `str[0]`, the middle `str[1:-1]` and the last character `str[-1]`.",
+      "Build the answer in the new order: last + middle + first, and return it."
+    ],
+    "solution": [
+      {
+        "code": "def front_back(str):",
+        "note": "The function gets a string."
+      },
+      {
+        "code": "    if len(str) <= 1:",
+        "note": "Empty or one character: nothing to swap. (Without this check, `str[0]` would cause an error on an empty string.)"
+      },
+      {
+        "code": "        return str",
+        "note": "Give it back unchanged."
+      },
+      {
+        "code": "    first = str[0]",
+        "note": "The first character."
+      },
+      {
+        "code": "    middle = str[1:-1]",
+        "note": "Everything except the first and the last character."
+      },
+      {
+        "code": "    last = str[-1]",
+        "note": "The last character (-1 counts from the end)."
+      },
+      {
+        "code": "    return last + middle + first",
+        "note": "The same pieces, with first and last swapped."
+      }
+    ]
+  },
+  "front3": {
+    "tests_added": [
+      {
+        "call": "front3('ab')",
+        "expected": "'ababab'"
+      },
+      {
+        "call": "front3('a')",
+        "expected": "'aaa'"
+      },
+      {
+        "call": "front3('')",
+        "expected": "''"
+      },
+      {
+        "call": "front3('Python')",
+        "expected": "'PytPytPyt'"
+      }
+    ],
+    "explain": "You get a string `str`. Its \"front\" is its first 3 characters, or the whole string if it is shorter than 3 characters. The answer is the front written 3 times, one after the other.\n\n**Worked example:** `front3('Java')`: the front is 'Jav', so the answer is `'JavJavJav'`. With `front3('ab')` the string is shorter than 3, so the front is the whole 'ab' and the answer is `'ababab'`.",
+    "functions": [
+      {
+        "name": "slicing  [:end]",
+        "text": "takes the beginning of a string, up to (not including) position `end`. If the string is shorter, you simply get the whole string: no error.",
+        "example": "animal = \"elephant\"\nprint(animal[:2])    # el\nshort = \"ox\"\nprint(short[:5])     # ox"
+      },
+      {
+        "name": "* with strings",
+        "text": "repeats a string a number of times.",
+        "example": "print(\"ha\" * 4)    # hahahaha"
+      }
+    ],
+    "approach": [
+      "Get the front with `str[:3]`. This also works for short strings: they just give back the whole string.",
+      "Save it in a variable, for example `front`.",
+      "Repeat it 3 times with `front * 3` and return it."
+    ],
+    "solution": [
+      {
+        "code": "def front3(str):",
+        "note": "The function gets a string."
+      },
+      {
+        "code": "    front = str[:3]",
+        "note": "The first 3 characters. If the string is shorter, this is the whole string."
+      },
+      {
+        "code": "    return front * 3",
+        "note": "`*` with a string repeats it: three copies, one after the other."
+      }
     ]
   }
 }
