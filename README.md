@@ -40,4 +40,4 @@ No packages to install: everything uses Python's standard library.
 | `static/` | The web page (HTML, CSS, JavaScript) |
 | `data/exercises.json` | The exercises, as on CodingBat |
 | `data/content/` | Extra tests, explanations and solutions, one file per section |
-| `data/progress.json` | Your saved code and solved exercises (created when you use the app) |
+| `data/progress.json` | Which exercises you solved (created when you solve the first one). Your code is not saved: each exercise starts fresh. |

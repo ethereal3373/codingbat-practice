@@ -10,8 +10,10 @@ What it serves:
   /static/...            the page's CSS and JavaScript
   /api/exercises         the exercises, tests, non-spoiler help, and your progress
   /api/spoiler           the solution approach or the solution (only when you ask)
-  /api/run               runs your code against the tests
-  /api/save              saves your code
+  /api/run               runs your code against the tests (and remembers solved exercises)
+
+Your code is not saved: every exercise starts fresh from the empty function.
+Only the list of solved exercises is kept, in data/progress.json.
 """
 
 import json
@@ -97,9 +99,11 @@ def public_view(exercise):
 
 
 def load_progress():
+    """Your progress: the names of the exercises you have solved."""
     if PROGRESS_FILE.exists():
-        return json.loads(PROGRESS_FILE.read_text(encoding="utf-8"))
-    return {"code": {}, "solved": []}
+        saved = json.loads(PROGRESS_FILE.read_text(encoding="utf-8"))
+        return {"solved": saved.get("solved", [])}
+    return {"solved": []}
 
 
 def save_progress(progress):
@@ -231,23 +235,15 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json({"error": "unknown exercise"}, 404)
         code = data.get("code", "")
 
-        if url.path == "/api/save":
-            with progress_lock:
-                progress = load_progress()
-                progress["code"][exercise["name"]] = code
-                save_progress(progress)
-            return self.send_json({"ok": True})
-
         if url.path == "/api/run":
             outcome = run_code(exercise["name"], code, exercise["tests"])
             all_passed = (outcome["error"] is None and
                           all(r is not None and r["passed"] for r in outcome["results"]))
             with progress_lock:
                 progress = load_progress()
-                progress["code"][exercise["name"]] = code
                 if all_passed and exercise["name"] not in progress["solved"]:
                     progress["solved"].append(exercise["name"])
-                save_progress(progress)
+                    save_progress(progress)
             outcome["all_passed"] = all_passed
             outcome["solved"] = progress["solved"]
             return self.send_json(outcome)

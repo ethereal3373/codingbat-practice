@@ -5,5 +5,5 @@ __pycache__/
 # Raw pages downloaded by fetch.py (only used to build data/exercises.json)
 cache/
 
-# Your personal progress (your code and solved exercises) stays on your computer
+# Your personal progress (solved exercises) stays on your computer
 data/progress.json

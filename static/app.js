@@ -6,10 +6,9 @@
 
 const state = {
   sections: [],          // from /api/exercises
-  progress: { code: {}, solved: [] },
+  progress: { solved: [] },
   current: null,         // the exercise on screen
   openHelp: null,        // which help panel is open ("explain", ...)
-  saveTimer: null,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -18,7 +17,6 @@ const editor = new CodeEditor({
   textarea: $("code"),
   highlight: $("highlight"),
   gutter: $("gutter"),
-  onChange: () => scheduleSave(),
   onRun: () => runCode(),
 });
 
@@ -132,7 +130,6 @@ function refreshSidebar() {
 // ------------------------------------------------------------- exercise --
 
 function openExercise(exercise) {
-  saveNow();                                  // keep what you typed in the previous one
   state.current = exercise;
   state.openHelp = null;
   localStorage.setItem("last-exercise", exercise.name);
@@ -147,10 +144,8 @@ function openExercise(exercise) {
   $("examples").innerHTML = exercise.examples.map((example) =>
     `${escapeHtml(example.call)} <span class="arrow">→</span> ${escapeHtml(example.expected)}`).join("\n");
 
-  // Your saved code, or the empty function to start from.
-  const saved = state.progress.code[exercise.name];
-  const starter = exercise.signature + "\n" + INDENT;
-  editor.setValue(saved !== undefined ? saved : starter);
+  // Every exercise starts fresh from the empty function.
+  editor.setValue(starterCode(exercise));
 
   closeHelp();
   $("output").innerHTML = "";
@@ -161,36 +156,19 @@ function openExercise(exercise) {
   editor.focus();
 }
 
+/** The empty function you start from: the signature and an indented line. */
+function starterCode(exercise) {
+  return exercise.signature + "\n" + INDENT;
+}
+
+/** Reset code: back to the empty function, straight away (no question). */
 function resetCode() {
-  if (!confirm("Replace your code with the empty function? Your current code will be lost.")) return;
-  editor.setValue(state.current.signature + "\n" + INDENT);
-  saveNow();
+  editor.setValue(starterCode(state.current));
+  $("output").innerHTML = "";
+  $("run-status").textContent = "";
+  $("run-status").className = "run-status";
   editor.focus();
 }
-
-// --------------------------------------------------------------- saving --
-
-function scheduleSave() {
-  clearTimeout(state.saveTimer);
-  state.saveTimer = setTimeout(saveNow, 600);
-}
-
-function saveNow() {
-  clearTimeout(state.saveTimer);
-  const exercise = state.current;
-  if (!exercise) return;
-  const code = editor.getValue();
-  if (state.progress.code[exercise.name] === code) return;   // nothing new
-  state.progress.code[exercise.name] = code;
-  fetch("/api/save", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: exercise.name, code }),
-    keepalive: true,
-  });
-}
-
-window.addEventListener("beforeunload", saveNow);
 
 // -------------------------------------------------------------- running --
 
@@ -203,7 +181,6 @@ async function runCode() {
   $("run-status").className = "run-status";
 
   const code = editor.getValue();
-  state.progress.code[exercise.name] = code;
   let outcome;
   try {
     const response = await fetch("/api/run", {
