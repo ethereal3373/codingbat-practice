@@ -6,10 +6,38 @@
 
 const state = {
   sections: [],          // from /api/exercises
-  progress: { solved: [] },
+  progress: { solved: [], scores: {}, pass_score: 70 },
   current: null,         // the exercise on screen
   openHelp: null,        // which help panel is open ("explain", ...)
+  attempt: null,         // this visit to the exercise: time, mistakes, spoilers (see newAttempt)
 };
+
+// ------------------------------------------------------------- attempt --
+// What the score is based on. Nothing of this is shown while you work:
+// only the final score appears, once all tests pass. Rules: scoring.py.
+
+function newAttempt() {
+  state.attempt = {
+    activeMs: 0,            // time spent with the app window active
+    lastTick: Date.now(),
+    mistakes: 0,            // Runs that didn't pass all tests
+    failedCodes: new Set(), // code that already failed (the same code again isn't a new mistake)
+    usedSolution: false,    // opened "solution approach" or "show solution"
+    solved: false,          // all tests passed once in this visit
+    score: null,
+  };
+}
+
+/** Every second: add the time that passed, but only while the window is visible and in front. */
+setInterval(() => {
+  const attempt = state.attempt;
+  if (!attempt) return;
+  const now = Date.now();
+  if (!attempt.solved && document.visibilityState === "visible" && document.hasFocus()) {
+    attempt.activeMs += now - attempt.lastTick;
+  }
+  attempt.lastTick = now;
+}, 1000);
 
 const $ = (id) => document.getElementById(id);
 
@@ -144,8 +172,9 @@ function openExercise(exercise) {
   $("examples").innerHTML = exercise.examples.map((example) =>
     `${escapeHtml(example.call)} <span class="arrow">→</span> ${escapeHtml(example.expected)}`).join("\n");
 
-  // Every exercise starts fresh from the empty function.
+  // Every exercise starts fresh from the empty function, with a new attempt.
   editor.setValue(starterCode(exercise));
+  newAttempt();
 
   closeHelp();
   $("output").innerHTML = "";
@@ -181,12 +210,19 @@ async function runCode() {
   $("run-status").className = "run-status";
 
   const code = editor.getValue();
+  const attempt = state.attempt;
+  // Until it's solved in this visit, send what the score is based on.
+  const attemptInfo = attempt.solved ? null : {
+    seconds: attempt.activeMs / 1000,
+    mistakes: attempt.mistakes,
+    used_solution: attempt.usedSolution,
+  };
   let outcome;
   try {
     const response = await fetch("/api/run", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: exercise.name, code }),
+      body: JSON.stringify({ name: exercise.name, code, attempt: attemptInfo }),
     });
     outcome = await response.json();
   } catch (error) {
@@ -196,10 +232,23 @@ async function runCode() {
     return;
   }
   button.disabled = false;
-  if (exercise !== state.current) return;     // you switched exercise meanwhile
+  if (outcome.progress) state.progress = outcome.progress;
+  if (exercise !== state.current || attempt !== state.attempt) {   // you switched exercise meanwhile
+    refreshSidebar();
+    return;
+  }
+
+  if (!attempt.solved) {
+    if (outcome.all_passed) {
+      attempt.solved = true;
+      attempt.score = outcome.score;
+    } else if (!attempt.failedCodes.has(code)) {
+      attempt.failedCodes.add(code);     // the same code run again isn't a new mistake
+      attempt.mistakes++;
+    }
+  }
 
   showResults(exercise, outcome);
-  state.progress.solved = outcome.solved;
   refreshSidebar();
 }
 
@@ -240,7 +289,10 @@ function showResults(exercise, outcome) {
 
   const statusLine = $("run-status");
   if (outcome.all_passed) {
-    statusLine.textContent = `All ${exercise.tests.length} tests passed ✓`;
+    // The score of this visit (only shown once it's solved).
+    const score = state.attempt && state.attempt.score;
+    const scoreText = score === null || score === undefined ? "" : ` · Score ${score}`;
+    statusLine.textContent = `All ${exercise.tests.length} tests passed ✓${scoreText}`;
     statusLine.className = "run-status pass";
   } else {
     statusLine.textContent = `${passed} of ${exercise.tests.length} tests passed`;
@@ -283,7 +335,11 @@ function toggleHelp(kind) {
       `<button class="primary" id="spoiler-yes">Show it</button>` +
       `<button class="ghost" id="spoiler-no">Not now</button></div></div>`;
     $("spoiler-no").addEventListener("click", closeHelp);
-    $("spoiler-yes").addEventListener("click", () => showSpoiler(exercise, kind));
+    $("spoiler-yes").addEventListener("click", () => {
+      // Seeing the approach or the solution before solving it: the score becomes "-".
+      if (state.attempt && !state.attempt.solved) state.attempt.usedSolution = true;
+      showSpoiler(exercise, kind);
+    });
   }
 }
 
