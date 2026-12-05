@@ -218,15 +218,6 @@ h1 {
 
 .ghost:hover { border-color: var(--muted); }
 .ghost.open { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-.ghost.spoiler::after {
-  content: "spoiler";
-  margin-left: 8px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
 .ghost.small { padding: 5px 12px; font-size: 13px; color: var(--muted); }
 
 .help-panel {
