@@ -184,15 +184,6 @@ h1 {
   margin: 4px 0 18px;
 }
 
-h2 {
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  font-weight: 600;
-  margin: 32px 0 10px;
-}
-
 .statement { font-size: 17px; margin: 0; white-space: pre-line; }
 
 .examples {
@@ -200,7 +191,7 @@ h2 {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 14px 18px;
-  margin: 0;
+  margin: 26px 0 0;
   font-size: 14.5px;
   line-height: 1.8;
   overflow-x: auto;
@@ -295,14 +286,8 @@ h2 {
 
 /* ----------------------------------------------------------- editor ---- */
 
-.editor-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-}
-.editor-head h2 { margin-bottom: 10px; }
-
 .editor {
+  margin-top: 32px;
   display: flex;
   background: var(--code-bg);
   border: 1px solid var(--border);
