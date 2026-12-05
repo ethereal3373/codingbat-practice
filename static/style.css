@@ -301,7 +301,6 @@ h2 {
   justify-content: space-between;
 }
 .editor-head h2 { margin-bottom: 10px; }
-.hint { color: var(--muted); font-size: 13px; }
 
 .editor {
   display: flex;
