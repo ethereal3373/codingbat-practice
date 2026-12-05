@@ -7,6 +7,7 @@ check.py - automatic quality checks. Run it with:   python check.py
 3. The non-spoiler help texts ("Explain the problem" and "Functions you need")
    don't give away the solution. This is an automatic scan; the texts are also
    read by hand, because no program can judge this perfectly.
+4. The scoring rules (scoring.py) give the expected scores in a few examples.
 
 At the end it prints a table per section and every problem found.
 """
@@ -21,7 +22,8 @@ import sys
 import tokenize
 from pathlib import Path
 
-import app   # reuse the app's own loading and running code
+import app       # reuse the app's own loading and running code
+import scoring   # the scoring rules
 
 HERE = Path(__file__).parent
 REQUIRED_FIELDS = ["tests_added", "explain", "functions", "approach", "solution"]
@@ -179,7 +181,41 @@ def check_exercise(exercise):
     return passed
 
 
+# (section, seconds, mistakes, used a spoiler, expected score, expected check mark)
+SCORING_EXAMPLES = [
+    ("Warmup-1",   60, 0, False, 100, True),    # fast, no mistakes
+    ("Warmup-1",  119, 0, False, 100, True),    # just inside the 2 free minutes
+    ("Warmup-1",  179, 0, False, 100, True),    # 59 seconds over: not a full minute yet
+    ("Warmup-1",  180, 0, False, 98, True),     # 2 min free + 1 full minute over
+    ("String-2",  420, 2, False, 74, True),     # the example: 7 minutes, 2 mistakes
+    ("Logic-1",   100, 3, False, 70, True),     # 3 mistakes: exactly the pass score
+    ("Logic-1",   100, 4, False, 60, False),    # 4 mistakes: below it
+    ("List-2",   9999, 0, False, 50, False),    # very slow: time costs at most 50
+    ("Logic-2",  9999, 9, False, 0, False),     # never below 0
+    ("List-1",     30, 0, True, "-", False),    # used the solution: no score
+]
+
+
+def check_scoring():
+    for section, seconds, mistakes, used, expected, check in SCORING_EXAMPLES:
+        got = scoring.compute_score(section, seconds, mistakes, used)
+        if got != expected:
+            problem("scoring", f"{section}, {seconds}s, {mistakes} mistakes, spoiler={used}: "
+                               f"got {got!r}, expected {expected!r}")
+        if scoring.has_check_mark(got) != check:
+            problem("scoring", f"score {got!r}: check mark should be {check}")
+    # The best score is kept, and any number beats "-".
+    for old, new, expected in [(None, 80, 80), (80, 60, 80), (60, 80, 80),
+                               ("-", 40, 40), (40, "-", 40), (None, "-", "-")]:
+        if scoring.better(old, new) != expected:
+            problem("scoring", f"better({old!r}, {new!r}) should be {expected!r}")
+    for section in json.loads(app.EXERCISES_FILE.read_text(encoding="utf-8"))["sections"]:
+        if section["name"] not in scoring.FREE_MINUTES:
+            problem("scoring", f"no free minutes set for {section['name']}")
+
+
 def main():
+    check_scoring()
     codingbat = json.loads(app.EXERCISES_FILE.read_text(encoding="utf-8"))
     loaded = {s["name"]: s for s in app.load_exercises()}
 
@@ -212,7 +248,7 @@ def main():
         for line in problems:
             print("  -", line)
         sys.exit(1)
-    print("All checks passed: every solution passes all its tests, no spoilers found in the hints.")
+    print("All checks passed: every solution passes all its tests, no spoilers found in the hints, scoring examples correct.")
 
 
 if __name__ == "__main__":
