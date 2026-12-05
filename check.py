@@ -73,7 +73,8 @@ def solution_pieces(solution_code):
         match = re.match(r"^(?:if|elif|while|return)\s+(.+?):?$", stripped)
         if match:
             pieces.add(match.group(1))
-    return {p for p in pieces if len(normalize(p)) >= 4}
+    # A single name on its own (like `total`) gives nothing away.
+    return {p for p in pieces if len(normalize(p)) >= 4 and not p.isidentifier()}
 
 
 def check_spoilers(exercise, help_texts, solution_code):
@@ -97,7 +98,9 @@ def check_spoilers(exercise, help_texts, solution_code):
     #     the parameter names and plain values (True, 8, 'abc', ...): no operators.
     allowed_names = {name, "True", "False", "None", *param_names}
     for span in re.findall(r"`([^`]+)`", explain):
-        for token in code_tokens(span):
+        # A minus sign that is part of a number (like -1) is a value, not an operator.
+        values_only = re.sub(r"(?<![\w)\]])-(?=\d)", "", span)
+        for token in code_tokens(values_only):
             if token.type == tokenize.NAME and token.string not in allowed_names:
                 problem(where, f"'Explain the problem' shows code {span!r} (uses {token.string!r})")
             if token.type == tokenize.OP and token.string not in "()[],:'\"":
