@@ -1,0 +1,773 @@
+{
+  "string_times": {
+    "tests_added": [
+      {
+        "call": "string_times('Hi', 0)",
+        "expected": "''"
+      },
+      {
+        "call": "string_times('Oh Boy!', 2)",
+        "expected": "'Oh Boy!Oh Boy!'"
+      },
+      {
+        "call": "string_times('x', 4)",
+        "expected": "'xxxx'"
+      },
+      {
+        "call": "string_times('', 4)",
+        "expected": "''"
+      },
+      {
+        "call": "string_times('Hello', 1)",
+        "expected": "'Hello'"
+      }
+    ],
+    "explain": "You get a string `str` and a whole number `n` (0 or more). The answer is one longer string made of `n` copies of `str`, one right after the other.\n\nIf `n` is 0 there are no copies at all, so the answer is the empty string ''.\n\n**Worked example:** `string_times('Hi', 3)`: three copies of 'Hi' one after the other give `'HiHiHi'`.",
+    "functions": [
+      {
+        "name": "for ... in range(n)",
+        "text": "repeats a block of code `n` times. (`range(n)` gives the numbers 0, 1, ..., n-1.)",
+        "example": "for i in range(3):\n    print(\"hello\")    # printed 3 times"
+      },
+      {
+        "name": "\"\"  (empty string)",
+        "text": "a string with nothing in it. A good starting value when you build a string piece by piece.",
+        "example": "message = \"\"\nprint(len(message))    # 0"
+      },
+      {
+        "name": "+ with strings",
+        "text": "joins two strings into a new one. You can store the result back in the same name to make it grow.",
+        "example": "sentence = \"I like\"\nsentence = sentence + \" tea\"\nprint(sentence)    # I like tea"
+      },
+      {
+        "name": "* with strings",
+        "text": "repeats a string a number of times.",
+        "example": "print(\"-\" * 5)    # -----"
+      }
+    ],
+    "approach": [
+      "Start with an empty string for the answer, for example `result = \"\"`.",
+      "Repeat `n` times with `for i in range(n):`.",
+      "Each time, add one copy of `str` to the end: `result = result + str`.",
+      "After the repeats, return `result`. (If `n` is 0, nothing is added and you return the empty string.)",
+      "Shortcut once it works: `str * n` gives the same answer in one go."
+    ],
+    "solution": [
+      {
+        "code": "def string_times(str, n):",
+        "note": "A string and how many copies we want."
+      },
+      {
+        "code": "    result = \"\"",
+        "note": "Start with an empty string; copies will be added to it."
+      },
+      {
+        "code": "    for i in range(n):",
+        "note": "Repeat the next line `n` times. (We don't need `i` itself, it just counts the turns.)"
+      },
+      {
+        "code": "        result = result + str",
+        "note": "Add one more copy to the end."
+      },
+      {
+        "code": "    return result",
+        "note": "After the repeats, give back the long string. (Shorter version: `return str * n`.)"
+      }
+    ]
+  },
+  "front_times": {
+    "tests_added": [
+      {
+        "call": "front_times('Ab', 4)",
+        "expected": "'AbAbAbAb'"
+      },
+      {
+        "call": "front_times('A', 4)",
+        "expected": "'AAAA'"
+      },
+      {
+        "call": "front_times('', 4)",
+        "expected": "''"
+      },
+      {
+        "call": "front_times('Abc', 0)",
+        "expected": "''"
+      },
+      {
+        "call": "front_times('Chocolate', 1)",
+        "expected": "'Cho'"
+      }
+    ],
+    "explain": "You get a string `str` and a whole number `n` (0 or more). The \"front\" of the string is its first 3 characters, or the whole string if it is shorter than 3 characters.\n\nThe answer is `n` copies of the front, one right after the other. If `n` is 0, the answer is the empty string ''.\n\n**Worked example:** `front_times('Chocolate', 2)`: the front is 'Cho', and two copies give `'ChoCho'`. With `front_times('Ab', 4)` the string is shorter than 3, so the front is 'Ab' and the answer is `'AbAbAbAb'`.",
+    "functions": [
+      {
+        "name": "slicing  [:end]",
+        "text": "takes the beginning of a string, up to (not including) position `end`. A short string just gives back all of itself, with no error.",
+        "example": "planet = \"Saturn\"\nprint(planet[:4])    # Satu\nprint(\"Io\"[:4])      # Io"
+      },
+      {
+        "name": "for ... in range(n)",
+        "text": "repeats a block of code `n` times.",
+        "example": "for i in range(2):\n    print(\"knock\")    # printed 2 times"
+      },
+      {
+        "name": "+ with strings",
+        "text": "joins two strings. Storing the result back in the same name makes the string grow.",
+        "example": "path = \"home\"\npath = path + \"/docs\"\nprint(path)    # home/docs"
+      }
+    ],
+    "approach": [
+      "Get the front with `str[:3]` and save it, for example in `front`.",
+      "Start the answer as an empty string: `result = \"\"`.",
+      "Repeat `n` times with `for i in range(n):`, adding `front` to `result` each time.",
+      "Return `result`."
+    ],
+    "solution": [
+      {
+        "code": "def front_times(str, n):",
+        "note": "A string and how many copies of its front we want."
+      },
+      {
+        "code": "    front = str[:3]",
+        "note": "The first 3 characters (or the whole string, if it's shorter)."
+      },
+      {
+        "code": "    result = \"\"",
+        "note": "The answer starts empty."
+      },
+      {
+        "code": "    for i in range(n):",
+        "note": "Repeat `n` times."
+      },
+      {
+        "code": "        result = result + front",
+        "note": "Add one copy of the front each time."
+      },
+      {
+        "code": "    return result",
+        "note": "Give back all the copies. (Shorter version: `return str[:3] * n`.)"
+      }
+    ]
+  },
+  "string_bits": {
+    "tests_added": [
+      {
+        "call": "string_bits('HiHiHo')",
+        "expected": "'HHH'"
+      },
+      {
+        "call": "string_bits('Greetings')",
+        "expected": "'Getns'"
+      },
+      {
+        "call": "string_bits('abc')",
+        "expected": "'ac'"
+      },
+      {
+        "call": "string_bits('a')",
+        "expected": "'a'"
+      },
+      {
+        "call": "string_bits('')",
+        "expected": "''"
+      }
+    ],
+    "explain": "You get a string `str`. The answer keeps every other character, starting with the first one: keep the 1st, skip the 2nd, keep the 3rd, skip the 4th, and so on.\n\n**Worked example:** `string_bits('Hello')`: H is kept, e is skipped, l is kept, the second l is skipped, o is kept. The answer is `'Hlo'`.",
+    "functions": [
+      {
+        "name": "len()",
+        "text": "gives the number of characters in a string.",
+        "example": "print(len(\"robot\"))    # 5"
+      },
+      {
+        "name": "for i in range(len(...))",
+        "text": "goes through every position of a string: 0, 1, 2, ... up to the last one.",
+        "example": "word = \"cat\"\nfor i in range(len(word)):\n    print(i, word[i])    # 0 c / 1 a / 2 t"
+      },
+      {
+        "name": "%",
+        "text": "gives the remainder of a division. A number is even when `number % 2` is 0.",
+        "example": "print(7 % 2)    # 1  (7 is odd)\nprint(8 % 2)    # 0  (8 is even)"
+      },
+      {
+        "name": "+ with strings",
+        "text": "joins two strings; storing the result back in the same name makes it grow.",
+        "example": "code = \"A\"\ncode = code + \"7\"\nprint(code)    # A7"
+      }
+    ],
+    "approach": [
+      "The characters to keep are at positions 0, 2, 4, ...: the even positions.",
+      "Start with an empty answer: `result = \"\"`.",
+      "Go through every position with `for i in range(len(str)):`.",
+      "If the position is even (`i % 2 == 0`), add that character, `str[i]`, to `result`.",
+      "Return `result`. (Shortcut you may learn later: `str[::2]` takes every second character.)"
+    ],
+    "solution": [
+      {
+        "code": "def string_bits(str):",
+        "note": "The function gets a string."
+      },
+      {
+        "code": "    result = \"\"",
+        "note": "The answer starts empty."
+      },
+      {
+        "code": "    for i in range(len(str)):",
+        "note": "`i` takes every position: 0, 1, 2, ... up to the last one."
+      },
+      {
+        "code": "        if i % 2 == 0:",
+        "note": "`i % 2` is 0 for even positions: 0, 2, 4, ..."
+      },
+      {
+        "code": "            result = result + str[i]",
+        "note": "Keep the character at that position."
+      },
+      {
+        "code": "    return result",
+        "note": "The kept characters, in order. (Shorter version: `return str[::2]`.)"
+      }
+    ]
+  },
+  "string_splosion": {
+    "tests_added": [
+      {
+        "call": "string_splosion('fade')",
+        "expected": "'ffafadfade'"
+      },
+      {
+        "call": "string_splosion('There')",
+        "expected": "'TThTheTherThere'"
+      },
+      {
+        "call": "string_splosion('Kitten')",
+        "expected": "'KKiKitKittKitteKitten'"
+      },
+      {
+        "call": "string_splosion('Bye')",
+        "expected": "'BByBye'"
+      },
+      {
+        "call": "string_splosion('x')",
+        "expected": "'x'"
+      }
+    ],
+    "explain": "You get a string `str` (never empty). The answer is a longer string made of growing beginnings of `str`, one after the other: the first 1 character, then the first 2 characters, then the first 3, and so on, until the whole string.\n\n**Worked example:** `string_splosion('Code')`: the beginnings are 'C', 'Co', 'Cod' and 'Code'. Put one after the other, they make `'CCoCodCode'`.",
+    "functions": [
+      {
+        "name": "for i in range(len(...))",
+        "text": "goes through the numbers 0, 1, 2, ... up to the length minus 1.",
+        "example": "word = \"dog\"\nfor i in range(len(word)):\n    print(i)    # 0 / 1 / 2"
+      },
+      {
+        "name": "slicing  [:end]",
+        "text": "takes the beginning of a string, up to (not including) position `end`.",
+        "example": "name = \"Brazil\"\nprint(name[:1])    # B\nprint(name[:4])    # Braz"
+      },
+      {
+        "name": "+ with strings",
+        "text": "joins two strings; storing the result back in the same name makes it grow.",
+        "example": "log = \"start\"\nlog = log + \"-end\"\nprint(log)    # start-end"
+      }
+    ],
+    "approach": [
+      "Start with an empty answer: `result = \"\"`.",
+      "Go through the numbers `i` from 0 to the length minus 1 with `for i in range(len(str)):`.",
+      "The beginning with `i + 1` characters is `str[:i + 1]` (the +1 is because a slice stops just before its end). Add it to `result`.",
+      "Return `result`."
+    ],
+    "solution": [
+      {
+        "code": "def string_splosion(str):",
+        "note": "The function gets a non-empty string."
+      },
+      {
+        "code": "    result = \"\"",
+        "note": "The answer starts empty."
+      },
+      {
+        "code": "    for i in range(len(str)):",
+        "note": "`i` goes 0, 1, 2, ... up to the length minus 1."
+      },
+      {
+        "code": "        result = result + str[:i + 1]",
+        "note": "Add the first `i + 1` characters: 1 character the first time, then 2, then 3..."
+      },
+      {
+        "code": "    return result",
+        "note": "All the growing beginnings, joined together."
+      }
+    ]
+  },
+  "last2": {
+    "tests_added": [
+      {
+        "call": "last2('hixxxhi')",
+        "expected": "1"
+      },
+      {
+        "call": "last2('xxaxxaxxaxx')",
+        "expected": "3"
+      },
+      {
+        "call": "last2('13121312')",
+        "expected": "1"
+      },
+      {
+        "call": "last2('11212')",
+        "expected": "1"
+      },
+      {
+        "call": "last2('13121311')",
+        "expected": "0"
+      },
+      {
+        "call": "last2('1717171')",
+        "expected": "2"
+      },
+      {
+        "call": "last2('xxxx')",
+        "expected": "2"
+      },
+      {
+        "call": "last2('hi')",
+        "expected": "0"
+      },
+      {
+        "call": "last2('h')",
+        "expected": "0"
+      },
+      {
+        "call": "last2('')",
+        "expected": "0"
+      }
+    ],
+    "explain": "You get a string `str`. Look at its last 2 characters: that's the pair you are looking for. The answer is how many times the same pair of characters appears in the rest of the string. The copy at the very end doesn't count.\n\nPairs may overlap: in 'xxxx' the pair 'xx' appears at the very start and again starting at the second character, so the answer is 2. A string shorter than 2 characters has no last pair, so the answer is 0.\n\n**Worked example:** `last2('hixxhi')`: the last two characters are 'hi'. Apart from the end, 'hi' appears once, at the start, so the answer is `1`.",
+    "functions": [
+      {
+        "name": "slicing with negative positions",
+        "text": "negative positions count from the end: `[-2:]` gives the last 2 characters.",
+        "example": "plate = \"AB123CD\"\nprint(plate[-2:])    # CD"
+      },
+      {
+        "name": "slicing  [i:i + 2]",
+        "text": "takes 2 characters starting at position `i`.",
+        "example": "dna = \"GATTACA\"\nprint(dna[2:4])    # TT\nprint(dna[4:6])    # AC"
+      },
+      {
+        "name": "for i in range(...)",
+        "text": "goes through the numbers from 0 up to (not including) the number in brackets. The number can be a calculation.",
+        "example": "for i in range(5 - 2):\n    print(i)    # 0 / 1 / 2"
+      },
+      {
+        "name": "a counter",
+        "text": "a number that starts at 0 and goes up by 1 each time something happens.",
+        "example": "goals = 0\ngoals = goals + 1\ngoals = goals + 1\nprint(goals)    # 2"
+      },
+      {
+        "name": "if ... return early",
+        "text": "a special case can be handled at the start of a function, and `return` ends the function right there.",
+        "example": "def safe_divide(x, y):\n    if y == 0:\n        return \"cannot divide\"\n    return x / y"
+      }
+    ],
+    "approach": [
+      "Handle the special case first: if `len(str) < 2`, return 0.",
+      "Save the last pair: `end = str[-2:]`.",
+      "Start a counter at 0.",
+      "Look at every pair except the one at the end: positions `i` from 0 to `len(str) - 3`, which is `range(len(str) - 2)`. The pair at position `i` is `str[i:i + 2]`.",
+      "Each time that pair equals `end`, add 1 to the counter. At the end, return the counter."
+    ],
+    "solution": [
+      {
+        "code": "def last2(str):",
+        "note": "The function gets a string."
+      },
+      {
+        "code": "    if len(str) < 2:",
+        "note": "Too short to have a last pair."
+      },
+      {
+        "code": "        return 0",
+        "note": "So the answer is 0."
+      },
+      {
+        "code": "    end = str[-2:]",
+        "note": "The last 2 characters: the pair we are looking for."
+      },
+      {
+        "code": "    count = 0",
+        "note": "How many times we've found it so far."
+      },
+      {
+        "code": "    for i in range(len(str) - 2):",
+        "note": "Every starting position except the last pair's own (which starts at `len(str) - 2`)."
+      },
+      {
+        "code": "        if str[i:i + 2] == end:",
+        "note": "The 2 characters starting at `i`: are they the same pair?"
+      },
+      {
+        "code": "            count = count + 1",
+        "note": "Found one more."
+      },
+      {
+        "code": "    return count",
+        "note": "The total."
+      }
+    ]
+  },
+  "array_count9": {
+    "tests_added": [
+      {
+        "call": "array_count9([])",
+        "expected": "0"
+      },
+      {
+        "call": "array_count9([4, 2, 4, 3, 1])",
+        "expected": "0"
+      },
+      {
+        "call": "array_count9([9, 2, 4, 3, 1])",
+        "expected": "1"
+      },
+      {
+        "call": "array_count9([9, 9, 9])",
+        "expected": "3"
+      },
+      {
+        "call": "array_count9([19, 99, 90])",
+        "expected": "0"
+      }
+    ],
+    "explain": "You get a list of whole numbers called `nums`. (CodingBat says \"array\"; in Python it's a list.) The answer is how many of the numbers in the list are exactly 9.\n\nOnly the number 9 itself matters: numbers like 19 or 99 are not 9. An empty list has no 9s, so the answer is 0.\n\n**Worked example:** `array_count9([1, 9, 9, 3, 9])`: the list contains three 9s, so the answer is `3`.",
+    "functions": [
+      {
+        "name": "for ... in list",
+        "text": "goes through the items of a list one by one.",
+        "example": "prices = [3, 8, 5]\nfor price in prices:\n    print(price)    # 3 / 8 / 5"
+      },
+      {
+        "name": "==",
+        "text": "checks whether two values are equal.",
+        "example": "print(4 == 4)    # True"
+      },
+      {
+        "name": "a counter",
+        "text": "a number that starts at 0 and goes up by 1 each time something happens.",
+        "example": "visitors = 0\nvisitors = visitors + 1\nprint(visitors)    # 1"
+      },
+      {
+        "name": ".count()",
+        "text": "a list method that tells how many times a value is in the list.",
+        "example": "letters = [\"a\", \"b\", \"a\"]\nprint(letters.count(\"a\"))    # 2"
+      }
+    ],
+    "approach": [
+      "Start a counter at 0, for example `nines = 0`.",
+      "Go through the numbers with `for num in nums:`.",
+      "If `num == 9`, add 1 to the counter.",
+      "After going through the whole list, return the counter.",
+      "Shortcut: `nums.count(9)` does all of this in one go."
+    ],
+    "solution": [
+      {
+        "code": "def array_count9(nums):",
+        "note": "The function gets a list of integers."
+      },
+      {
+        "code": "    nines = 0",
+        "note": "No 9s found yet."
+      },
+      {
+        "code": "    for num in nums:",
+        "note": "Take the numbers one by one."
+      },
+      {
+        "code": "        if num == 9:",
+        "note": "Is this one a 9?"
+      },
+      {
+        "code": "            nines = nines + 1",
+        "note": "Yes: one more."
+      },
+      {
+        "code": "    return nines",
+        "note": "How many 9s in total. (Shorter version: `return nums.count(9)`.)"
+      }
+    ]
+  },
+  "array_front9": {
+    "tests_added": [
+      {
+        "call": "array_front9([1, 2, 3, 9])",
+        "expected": "True"
+      },
+      {
+        "call": "array_front9([9, 2, 3])",
+        "expected": "True"
+      },
+      {
+        "call": "array_front9([1, 9])",
+        "expected": "True"
+      },
+      {
+        "call": "array_front9([5, 5])",
+        "expected": "False"
+      },
+      {
+        "call": "array_front9([9])",
+        "expected": "True"
+      },
+      {
+        "call": "array_front9([2])",
+        "expected": "False"
+      },
+      {
+        "call": "array_front9([])",
+        "expected": "False"
+      },
+      {
+        "call": "array_front9([3, 9, 2, 3, 3])",
+        "expected": "True"
+      }
+    ],
+    "explain": "You get a list of whole numbers called `nums`. Look only at the first 4 numbers of the list (or at all of them, if the list has fewer than 4). The answer is `True` if a 9 is among them, and `False` otherwise.\n\nA 9 further along the list, in 5th place or later, doesn't matter.\n\n**Worked example:** `array_front9([1, 2, 9, 3, 4])`: the first 4 numbers are 1, 2, 9, 3, and one of them is 9, so the answer is `True`. With `array_front9([1, 2, 3, 4, 9])` the 9 is in 5th place, so the answer is `False`.",
+    "functions": [
+      {
+        "name": "slicing a list  [:end]",
+        "text": "takes the beginning of a list. A shorter list just gives back all of itself, with no error.",
+        "example": "scores = [10, 7, 8, 6, 9]\nprint(scores[:2])    # [10, 7]\nprint([5][:3])       # [5]"
+      },
+      {
+        "name": "for ... in list",
+        "text": "goes through the items of a list one by one.",
+        "example": "for color in [\"red\", \"blue\"]:\n    print(color)"
+      },
+      {
+        "name": "return inside a loop",
+        "text": "`return` ends the whole function straight away, even in the middle of a loop.",
+        "example": "def first_big(numbers):\n    for x in numbers:\n        if x > 100:\n            return x\n    return None"
+      }
+    ],
+    "approach": [
+      "Take just the first 4 numbers with `nums[:4]` (this also works for shorter lists).",
+      "Go through them with `for num in nums[:4]:`.",
+      "As soon as one of them is 9, return `True`: no need to look further.",
+      "If the loop finishes without finding a 9, return `False` (this line goes after the loop, not inside it)."
+    ],
+    "solution": [
+      {
+        "code": "def array_front9(nums):",
+        "note": "The function gets a list of integers."
+      },
+      {
+        "code": "    for num in nums[:4]:",
+        "note": "Only the first 4 numbers (or fewer, if the list is shorter)."
+      },
+      {
+        "code": "        if num == 9:",
+        "note": "Is this one a 9?"
+      },
+      {
+        "code": "            return True",
+        "note": "Found one: stop and answer `True`."
+      },
+      {
+        "code": "    return False",
+        "note": "We only get here if no 9 was found in the first 4. Note the indentation: this is after the loop."
+      }
+    ]
+  },
+  "array123": {
+    "tests_added": [
+      {
+        "call": "array123([1, 1, 2, 1, 2, 1])",
+        "expected": "False"
+      },
+      {
+        "call": "array123([1, 2, 3, 1, 2, 3])",
+        "expected": "True"
+      },
+      {
+        "call": "array123([1, 2, 3])",
+        "expected": "True"
+      },
+      {
+        "call": "array123([1, 1, 1])",
+        "expected": "False"
+      },
+      {
+        "call": "array123([1, 2])",
+        "expected": "False"
+      },
+      {
+        "call": "array123([1])",
+        "expected": "False"
+      },
+      {
+        "call": "array123([])",
+        "expected": "False"
+      },
+      {
+        "call": "array123([3, 2, 1])",
+        "expected": "False"
+      },
+      {
+        "call": "array123([1, 2, 4, 3])",
+        "expected": "False"
+      }
+    ],
+    "explain": "You get a list of whole numbers called `nums`. The answer is `True` if somewhere in the list there is a 1, immediately followed by a 2, immediately followed by a 3: right next to each other and in that order. Otherwise the answer is `False`.\n\nThe three numbers must be neighbours: a 1, a 2 and a 3 spread around the list, or in a different order, are not enough.\n\n**Worked example:** `array123([1, 1, 2, 3, 1])`: the 2nd, 3rd and 4th numbers are 1, 2, 3, so the answer is `True`. In `array123([1, 1, 2, 4, 1])` the 2 is followed by a 4, so the answer is `False`.",
+    "functions": [
+      {
+        "name": "list[position]",
+        "text": "gets one item of a list. Position 0 is the first item.",
+        "example": "days = [\"Mon\", \"Tue\", \"Wed\"]\nprint(days[0])    # Mon\nprint(days[2])    # Wed"
+      },
+      {
+        "name": "neighbours:  [i]  and  [i + 1]",
+        "text": "if `i` is a position, `i + 1` is the position right after it.",
+        "example": "temps = [12, 15, 11]\ni = 0\nprint(temps[i], temps[i + 1])    # 12 15"
+      },
+      {
+        "name": "for i in range(...)",
+        "text": "goes through the numbers from 0 up to (not including) the number in brackets.",
+        "example": "for i in range(4 - 1):\n    print(i)    # 0 / 1 / 2"
+      },
+      {
+        "name": "and",
+        "text": "joins conditions; `True` only if all of them are `True`.",
+        "example": "x = 5\nprint(x > 0 and x < 10 and x != 7)    # True"
+      },
+      {
+        "name": "return inside a loop",
+        "text": "`return` ends the whole function straight away, even in the middle of a loop.",
+        "example": "def has_negative(numbers):\n    for x in numbers:\n        if x < 0:\n            return True\n    return False"
+      }
+    ],
+    "approach": [
+      "Try every position `i` where the 1 could be. The 3 would then be at `i + 2`, which must still be inside the list, so `i` goes up to `len(nums) - 3`: that's `range(len(nums) - 2)`.",
+      "At each position, check the three neighbours: `nums[i] == 1 and nums[i + 1] == 2 and nums[i + 2] == 3`.",
+      "If they match, return `True` straight away.",
+      "After the loop, return `False`: no match was found. (Lists with fewer than 3 numbers skip the loop and land here directly.)"
+    ],
+    "solution": [
+      {
+        "code": "def array123(nums):",
+        "note": "The function gets a list of integers."
+      },
+      {
+        "code": "    for i in range(len(nums) - 2):",
+        "note": "Every position where a 1-2-3 could start. Stopping 2 early means `nums[i + 2]` always exists."
+      },
+      {
+        "code": "        if nums[i] == 1 and nums[i + 1] == 2 and nums[i + 2] == 3:",
+        "note": "Three neighbours: 1, then 2, then 3."
+      },
+      {
+        "code": "            return True",
+        "note": "Found it: stop here."
+      },
+      {
+        "code": "    return False",
+        "note": "The loop finished without finding 1, 2, 3."
+      }
+    ]
+  },
+  "string_match": {
+    "tests_added": [
+      {
+        "call": "string_match('hello', 'he')",
+        "expected": "1"
+      },
+      {
+        "call": "string_match('he', 'hello')",
+        "expected": "1"
+      },
+      {
+        "call": "string_match('h', 'hello')",
+        "expected": "0"
+      },
+      {
+        "call": "string_match('', 'hello')",
+        "expected": "0"
+      },
+      {
+        "call": "string_match('aabbccdd', 'abbbxxd')",
+        "expected": "1"
+      },
+      {
+        "call": "string_match('aaxxaaxx', 'iaxxai')",
+        "expected": "3"
+      },
+      {
+        "call": "string_match('iaxxai', 'aaxxaaxx')",
+        "expected": "3"
+      }
+    ],
+    "explain": "You get two strings, `a` and `b`. Put them one above the other, both starting at their first character. At each position, look at the 2 characters that start there: one pair from `a` and one pair from `b`.\n\nThe answer is the number of positions where the two pairs are exactly the same. Positions where one of the strings has already ended (or has only 1 character left) don't take part.\n\n**Worked example:** `string_match('xxcaazz', 'xxbaaz')`. Position by position, the pairs are: 'xx' and 'xx' (same), 'xc' and 'xb', 'ca' and 'ba', 'aa' and 'aa' (same), 'az' and 'az' (same). That's 3 positions, so the answer is `3`.",
+    "functions": [
+      {
+        "name": "min()",
+        "text": "gives the smallest of the values you pass to it.",
+        "example": "print(min(8, 3))    # 3"
+      },
+      {
+        "name": "len()",
+        "text": "gives the number of characters in a string.",
+        "example": "print(len(\"orange\"))    # 6"
+      },
+      {
+        "name": "slicing  [i:i + 2]",
+        "text": "takes 2 characters starting at position `i`.",
+        "example": "word = \"python\"\nprint(word[1:3])    # yt"
+      },
+      {
+        "name": "for i in range(...)",
+        "text": "goes through the numbers from 0 up to (not including) the number in brackets.",
+        "example": "for i in range(6 - 1):\n    print(i)    # 0 / 1 / 2 / 3 / 4"
+      },
+      {
+        "name": "a counter",
+        "text": "a number that starts at 0 and goes up by 1 each time something happens.",
+        "example": "wins = 0\nwins = wins + 1\nprint(wins)    # 1"
+      }
+    ],
+    "approach": [
+      "Only positions inside both strings matter, so find the shorter length: `shorter = min(len(a), len(b))`.",
+      "A pair needs 2 characters, so the last useful start position is `shorter - 2`. Loop with `for i in range(shorter - 1):`.",
+      "At each position, compare the pairs: `a[i:i + 2] == b[i:i + 2]`.",
+      "Add 1 to a counter each time they're equal, and return the counter at the end."
+    ],
+    "solution": [
+      {
+        "code": "def string_match(a, b):",
+        "note": "The function gets two strings."
+      },
+      {
+        "code": "    shorter = min(len(a), len(b))",
+        "note": "We can only compare where both strings have characters."
+      },
+      {
+        "code": "    matches = 0",
+        "note": "No matching positions yet."
+      },
+      {
+        "code": "    for i in range(shorter - 1):",
+        "note": "Every position where a full pair fits in both strings."
+      },
+      {
+        "code": "        if a[i:i + 2] == b[i:i + 2]:",
+        "note": "The pair from `a` and the pair from `b` at the same position."
+      },
+      {
+        "code": "            matches = matches + 1",
+        "note": "Same pair: one more match."
+      },
+      {
+        "code": "    return matches",
+        "note": "The number of matching positions."
+      }
+    ]
+  }
+}
